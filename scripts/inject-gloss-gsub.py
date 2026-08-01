@@ -2,11 +2,9 @@
 """
 Inject GSUB calt rules into the English gloss font.
 
-This is the word-level counterpart of scripts/inject-gsub.py. The pinyin font
-only needs GSUB for 51 polyphonic characters; the English gloss font is built
-entirely out of GSUB: every vocabulary word is ligated into its pre-composed
-composite glyph (English word + Chinese gloss above), parked at a PUA
-codepoint by english.ts.
+The font is built entirely out of GSUB: every vocabulary word is ligated into
+its pre-composed composite glyph (English word + Chinese gloss above), parked
+at a PUA codepoint by index.ts.
 
 The GSUB table is built directly with fontTools otTables rather than through
 feaLib. feaLib compiles every chained-context rule to its own format-3

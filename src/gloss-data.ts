@@ -4,22 +4,19 @@ import type { GlossEntry } from './types.js'
 /**
  * English → Chinese gloss dictionary for the English gloss font.
  *
- * This is the word-level analogue of the pinyin dataset: instead of one
- * pinyin per hanzi codepoint, each entry maps an English word (lowercase
- * ASCII) to the Chinese word drawn above it. Because English words have no
- * codepoint of their own, every entry becomes a pre-composed composite glyph
- * at a PUA codepoint plus GSUB calt ligature rules (see src/gloss.ts and
- * scripts/inject-gloss-gsub.py).
+ * Each entry maps an English word (lowercase ASCII) to the Chinese word drawn
+ * above it. Because English words have no codepoint of their own, every entry
+ * becomes a pre-composed composite glyph at a PUA codepoint plus GSUB calt
+ * ligature rules (see src/gloss.ts and scripts/inject-gloss-gsub.py).
  *
  * Authoring rules (enforced by test/gloss.test.ts):
  * - `word` is lowercase a–z only; capitalized usage is handled by generated
  *   title-case variants, and inflected forms are separate entries (GSUB
  *   cannot stem: "loves" is not covered by "love").
- * - `alternates` model polysemy the same way src/polyphonic.ts models
- *   polyphony: a default gloss plus context-triggered readings. The only
- *   supported context is the immediately preceding word (`before`), which
- *   should itself be a vocabulary entry so the trigger also works after that
- *   word has been ligated by its own lookup.
+ * - `alternates` model polysemy: a default gloss plus context-triggered
+ *   senses. The only supported context is the immediately preceding word
+ *   (`before`), which should itself be a vocabulary entry so the trigger also
+ *   works after that word has been ligated by its own lookup.
  * - Articles, most prepositions, and auxiliary verbs with no stable Chinese
  *   equivalent (the/a/of/will/would…) are deliberately absent: glossing them
  *   is noise, and an unglossed word renders as plain English.

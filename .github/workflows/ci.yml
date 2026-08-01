@@ -25,7 +25,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Fetch test fonts
+      - name: Fetch base fonts
         run: bash ./test/fetch-fonts.bash
 
       - name: Type check
@@ -40,5 +40,36 @@ jobs:
       - name: Test
         run: npm test
 
-      - name: Build web application
-        run: npm run build:web
+  shaping:
+    # The full vocabulary build is slow and memory-hungry, so CI compiles the
+    # curated subset and shapes it with HarfBuzz to prove the GSUB rules
+    # (word ligation, boundary guards, context senses) still behave.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          pip install -r scripts/requirements.txt
+
+      - name: Fetch base fonts
+        run: bash ./test/fetch-fonts.bash
+
+      - name: Build curated-vocabulary font
+        run: npm run build:font -- --vocabulary curated
+
+      - name: Inject GSUB rules
+        run: npm run build:gsub
+
+      - name: Verify shaping
+        run: npm run verify:shaping

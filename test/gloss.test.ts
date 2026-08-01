@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { beforeAll, describe, expect, test } from 'vitest'
 import { CURATED_GLOSS_ENTRIES, GLOSS_ENTRIES } from '../src/gloss-data.js'
@@ -12,9 +13,10 @@ import {
   composeWordGlyph,
   titleCase,
 } from '../src/gloss.js'
-import ruby, { TextToSVG } from '../src/ruby.js'
+import { FontEngine, loadFont } from '../src/font.js'
 
-const fontsDir = path.resolve(import.meta.dirname, '../resources/fonts')
+const projectRoot = path.resolve(import.meta.dirname, '..')
+const fontsDir = path.join(projectRoot, 'resources/fonts')
 
 describe('gloss dataset', () => {
   test('words are unique lowercase ASCII', () => {
@@ -33,6 +35,22 @@ describe('gloss dataset', () => {
         expect(alt.gloss).toMatch(/^\p{Script=Han}+$/u)
       }
     }
+  })
+
+  test('curated vocabulary covers every word the shaping check needs', () => {
+    // CI shapes a curated-only build (`--vocabulary curated`), so every word
+    // verify-gloss-shaping.py looks up in the gloss map must be curated —
+    // otherwise the check fails with a KeyError instead of a real verdict.
+    const script = readFileSync(
+      path.join(projectRoot, 'scripts/verify-gloss-shaping.py'),
+      'utf-8',
+    )
+    const needed = [...script.matchAll(/gloss_map\["([a-z]+)"\]/g)].map(
+      (match) => match[1],
+    )
+    expect(needed.length).toBeGreaterThan(0)
+    const curated = new Set(CURATED_GLOSS_ENTRIES.map((entry) => entry.word))
+    expect(needed.filter((word) => !curated.has(word))).toEqual([])
   })
 
   test('alternate contexts reference vocabulary words', () => {
@@ -60,7 +78,7 @@ describe('buildGlossPlan()', () => {
     expect(plan.map).toHaveLength(GLOSS_ENTRIES.length)
   })
 
-  test('assigns unique PUA codepoints from U+E100, clear of the pinyin alternates', () => {
+  test('assigns unique PUA codepoints from U+E100', () => {
     const codepoints = plan.jobs.map((job) => job.codepoint)
     expect(new Set(codepoints).size).toBe(codepoints.length)
     let inSupplementary = 0
@@ -118,16 +136,12 @@ describe('buildGlossPlan()', () => {
 })
 
 describe('glyph composition', () => {
-  let baseEngine: TextToSVG
-  let glossEngine: TextToSVG
+  let baseEngine: FontEngine
+  let glossEngine: FontEngine
 
   beforeAll(() => {
-    baseEngine = ruby.loadFont(
-      path.join(fontsDir, 'PT_Sans-Narrow-Web-Regular.ttf'),
-    )
-    glossEngine = ruby.loadFont(
-      path.join(fontsDir, 'DroidSansFallbackFull.ttf'),
-    )
+    baseEngine = loadFont(path.join(fontsDir, 'PT_Sans-Narrow-Web-Regular.ttf'))
+    glossEngine = loadFont(path.join(fontsDir, 'DroidSansFallbackFull.ttf'))
   })
 
   test('composite advance covers both the word and the gloss', () => {
@@ -165,9 +179,7 @@ describe('glyph composition', () => {
       .getPath(
         '爱',
         0,
-        layout.glossTop +
-          (glossEngine.font.ascender / glossEngine.font.unitsPerEm) *
-            layout.glossFontSize,
+        layout.glossTop + glossEngine.ascenderAt(layout.glossFontSize),
         layout.glossFontSize,
       )
       .getBoundingBox()
