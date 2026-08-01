@@ -18,3 +18,12 @@ __pycache__/
 
 # ECDICT source corpus (~66 MB), fetched by scripts/generate-gloss-data.py
 data/english/ecdict.csv
+
+# site build output and its staged assets (npm run prepare:site)
+dist-site/
+site/public/
+
+# playwright
+test-results/
+playwright-report/
+.playwright/

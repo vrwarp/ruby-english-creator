@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ruby English Creator — English fonts with Chinese ruby</title>
+    <meta
+      name="description"
+      content="Build a font that draws the Chinese translation above each English word. Composes and compiles in your browser; downloads as TTF and WOFF2."
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="shell">
+        <a class="brand" href="./index.html"
+          >Ruby <span>English</span> Creator</a
+        >
+        <nav class="top-nav">
+          <a href="./index.html" aria-current="page">Creator</a>
+          <a href="./demo.html">Try it</a>
+          <a
+            href="https://github.com/vrwarp/ruby-english-creator"
+            rel="noopener"
+            >GitHub</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main class="shell">
+      <h1>An English font that carries its own translation</h1>
+      <p class="lede">
+        Ruby annotation normally puts a phonetic reading above a Chinese
+        character. This inverts it: the base text is English, the annotation is
+        Chinese, and it all lives inside the font file — no markup, no runtime,
+        no per-word tags. Build one below for whatever text you need, or
+        <a href="./demo.html">type in the pre-built font</a>.
+      </p>
+
+      <div class="card">
+        <div class="step-head">
+          <span class="step-num">1</span>
+          <h2>The text you want to gloss</h2>
+        </div>
+        <label for="text"
+          >Every word here that the dictionary knows becomes one composite
+          glyph. Building for your own text keeps the font small.</label
+        >
+        <textarea id="text" rows="4" spellcheck="false"></textarea>
+        <div class="row" style="margin-top: 0.75rem">
+          <span class="pill" id="vocab-stat">loading vocabulary…</span>
+          <button id="use-curated" class="secondary" type="button">
+            Use the whole curated list instead
+          </button>
+        </div>
+        <p
+          class="small muted"
+          id="unknown-words"
+          style="margin: 0.7rem 0 0"
+        ></p>
+      </div>
+
+      <div class="card">
+        <div class="step-head">
+          <span class="step-num">2</span>
+          <h2>Proportions</h2>
+        </div>
+        <div class="controls">
+          <div class="control">
+            <label for="baseFontSize"
+              >English size <output id="baseFontSize-out"></output
+            ></label>
+            <input
+              type="range"
+              id="baseFontSize"
+              min="24"
+              max="52"
+              step="1"
+              value="40"
+            />
+          </div>
+          <div class="control">
+            <label for="glossFontSize"
+              >Gloss size <output id="glossFontSize-out"></output
+            ></label>
+            <input
+              type="range"
+              id="glossFontSize"
+              min="12"
+              max="36"
+              step="1"
+              value="24"
+            />
+          </div>
+          <div class="control">
+            <label for="glossTop"
+              >Gloss top edge <output id="glossTop-out"></output
+            ></label>
+            <input
+              type="range"
+              id="glossTop"
+              min="0"
+              max="20"
+              step="1"
+              value="2"
+            />
+          </div>
+          <div class="control">
+            <label for="baselineY"
+              >English baseline <output id="baselineY-out"></output
+            ></label>
+            <input
+              type="range"
+              id="baselineY"
+              min="50"
+              max="76"
+              step="1"
+              value="64"
+            />
+          </div>
+          <div class="control">
+            <label for="pad">Side padding <output id="pad-out"></output></label>
+            <input type="range" id="pad" min="0" max="12" step="1" value="2" />
+          </div>
+        </div>
+
+        <h3 class="muted small" style="margin-bottom: 0.5rem">
+          Live composites (canvas units, drawn exactly as they will be compiled)
+        </h3>
+        <div class="glyph-strip" id="preview"></div>
+        <div class="row" style="margin-top: 0.75rem">
+          <button id="reset-layout" class="secondary" type="button">
+            Reset to defaults
+          </button>
+          <span class="small muted"
+            >Values map 1:1 to <code>DEFAULT_GLOSS_LAYOUT</code> in
+            <code>src/gloss.ts</code>.</span
+          >
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="step-head">
+          <span class="step-num">3</span>
+          <h2>Compile</h2>
+        </div>
+        <p class="small muted" style="margin-top: 0">
+          Composition and TTF assembly run here in the page. The GSUB rules are
+          built by the project's own
+          <code>scripts/inject-gloss-gsub.py</code> running under Pyodide — the
+          same script the command line uses, so the browser and the CLI emit the
+          same tables.
+        </p>
+        <div class="row">
+          <button id="compile" type="button" disabled>Compile font</button>
+          <label
+            for="fontName"
+            style="margin: 0; display: flex; align-items: center; gap: 0.5rem"
+          >
+            <span>Name</span>
+            <input
+              type="text"
+              id="fontName"
+              value="my-gloss"
+              style="width: 12rem"
+            />
+          </label>
+        </div>
+        <div class="bar hidden" id="compile-bar"><i></i></div>
+        <div class="log" id="log" aria-live="polite"></div>
+
+        <div id="result" class="hidden">
+          <h3>Type in your font</h3>
+          <div
+            id="result-box"
+            class="typebox"
+            data-font="custom"
+            contenteditable="true"
+            spellcheck="false"
+            role="textbox"
+            aria-multiline="true"
+          ></div>
+          <div class="row" style="margin-top: 0.9rem">
+            <button id="download-ttf" type="button">Download .ttf</button>
+            <button id="download-woff2" class="secondary" type="button">
+              Download .woff2
+            </button>
+            <button id="download-map" class="secondary" type="button">
+              gloss-map.json
+            </button>
+            <span class="pill" id="result-stat"></span>
+          </div>
+        </div>
+      </div>
+
+      <h2>How it works</h2>
+      <p>
+        English words have no codepoint of their own, so a word cannot simply
+        carry an annotation the way a hanzi can. The font is therefore built out
+        of substitutions:
+      </p>
+      <table class="facts">
+        <tr>
+          <td>Compose</td>
+          <td>
+            Each vocabulary word is drawn once — the word on the Latin baseline,
+            its Chinese gloss centred above — and parked at a Private Use Area
+            codepoint. The advance widens to fit whichever row is wider.
+          </td>
+        </tr>
+        <tr>
+          <td>Compile</td>
+          <td>
+            The composites plus plain ASCII are packaged as an SVG font and run
+            through <code>svg2ttf</code>. The full 25,490-word build is 51,083
+            glyphs and spills out of the BMP PUA into plane 15.
+          </td>
+        </tr>
+        <tr>
+          <td>Substitute</td>
+          <td>
+            GSUB <code>calt</code> ligature rules swap each typed word for its
+            composite, guarded on both sides so <code>love</code> never fires
+            inside <code>clove</code> or <code>lovely</code>, and
+            <code>sunday</code> is not read as <code>sun</code> +
+            <code>day</code>.
+          </td>
+        </tr>
+        <tr>
+          <td>Disambiguate</td>
+          <td>
+            Polysemous words carry context senses:
+            <code>river bank</code> glosses 河岸 while a standalone
+            <code>bank</code> glosses 银行.
+          </td>
+        </tr>
+      </table>
+
+      <h2>Or build it on the command line</h2>
+      <p class="small muted">
+        The browser build is capped by what a tab can hold; the full vocabulary
+        needs the CLI, which is the same pipeline with more memory.
+      </p>
+      <pre><code>git clone https://github.com/vrwarp/ruby-english-creator
+cd ruby-english-creator &amp;&amp; npm install
+pip install -r scripts/requirements.txt
+
+npm run build:font        # compose + compile (add --vocabulary curated to go fast)
+npm run build:gsub        # inject the GSUB rules, emit TTF + WOFF2
+npm run verify:shaping    # assert the rules behave, via HarfBuzz</code></pre>
+      <p class="small muted">
+        A pre-generated full-vocabulary font is committed in
+        <code>examples/</code>, and is what the
+        <a href="./demo.html">demo page</a> loads.
+      </p>
+    </main>
+
+    <footer class="site shell">
+      <p>
+        Apache-2.0 ·
+        <a href="https://github.com/vrwarp/ruby-english-creator" rel="noopener"
+          >source</a
+        >
+        · glosses from
+        <a href="https://github.com/skywind3000/ECDICT" rel="noopener"
+          >ECDICT</a
+        >
+        · fonts: PT Sans Narrow (OFL), Droid Sans Fallback (Apache-2.0) · forked
+        from
+        <a
+          href="https://github.com/edouard-lopez/ruby-font-creator"
+          rel="noopener"
+          >Ruby Font Creator</a
+        >
+      </p>
+    </footer>
+
+    <script type="module" src="./creator.ts"></script>
+  </body>
+</html>

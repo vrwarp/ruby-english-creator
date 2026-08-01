@@ -27,6 +27,10 @@ The curated dictionary in src/gloss-data.ts always wins: it is loaded here
 and its words are excluded from the generated output, along with a banned
 list of function words and known-ambiguous forms.
 
+Output order is corpus frequency (most useful first), not alphabetical: a
+size-capped build takes a prefix of the vocabulary, so the order is what
+decides which words survive in a smaller font.
+
 Usage:
     python3 scripts/generate-gloss-data.py [path/to/ecdict.csv]
 
@@ -162,7 +166,11 @@ def main():
                 taken[form] = gloss
                 n_inflected += 1
 
-    entries = [{'word': w, 'gloss': g} for w, g in sorted(taken.items())]
+    # Emitted most-useful-first, not alphabetically: `taken` was filled in
+    # corpus-frequency order (lemmas, then their inflected forms), and the
+    # size-capped builds (index.ts --limit) take a prefix of this list, so the
+    # order decides which words a smaller font keeps.
+    entries = [{'word': w, 'gloss': g} for w, g in taken.items()]
     with open(OUT_PATH, 'w', encoding='utf-8') as f:
         json.dump(entries, f, ensure_ascii=False, indent=2)
         f.write('\n')

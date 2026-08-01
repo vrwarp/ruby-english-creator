@@ -138,8 +138,9 @@ word the check looks up is in fact curated, so the two never drift apart.
 ## Code layout
 
 ```
-index.ts                        CLI: compose → SVG font → TTF, emit gloss-map + preview
+index.ts                        CLI: parse args, write TTF + gloss-map + preview
 src/
+  compile.ts                    vocabulary → SVG font → TTF (shared: CLI + browser)
   font.ts                       minimal opentype.js wrapper (widths + outlines)
   gloss.ts                      layout, composition, PUA assignment, gloss map
   gloss-data.ts                 curated vocabulary + merge with generated
@@ -147,11 +148,32 @@ src/
   types.ts                      GlossEntry / GlossAlternate
 scripts/
   generate-gloss-data.py        ECDICT → gloss-generated.json
-  inject-gloss-gsub.py          GSUB calt construction (fontTools)
+  inject-gloss-gsub.py          GSUB calt construction (fontTools; also runs in the browser)
   verify-gloss-shaping.py       HarfBuzz shaping assertions
+  prepare-site.js               stages site assets into site/public/
+site/
+  index.html + creator.ts       in-browser creator
+  demo.html + demo.ts           typing playground on the pre-built font
+  gsub.ts                       Pyodide bridge running inject-gloss-gsub.py
+  e2e/                          Playwright smoke tests of the built site
+examples/                       pre-generated fonts (committed)
 resources/fonts/                committed base + gloss fonts
 test/                           Vitest suites
 ```
+
+## The browser creator
+
+The site's creator is not a reimplementation. It imports `src/compile.ts` for
+composition and TTF assembly, and executes `scripts/inject-gloss-gsub.py`
+verbatim under Pyodide for the GSUB tables, so a font built in a tab is the
+same artifact the CLI produces for the same inputs. The only thing the browser
+changes is scale: it builds the words in your text rather than the whole
+dictionary, because a tab cannot hold a 51k-glyph SVG font.
+
+Pyodide (~10 MB runtime plus the fontTools and brotli wheels) loads from
+jsDelivr rather than being vendored — the upstream project committed a copy for
+offline PWA support, which is not a goal here. `VITE_PYODIDE_INDEX` points the
+build at a self-hosted copy instead; the e2e tests use it to run hermetically.
 
 ## Known limits
 
@@ -165,3 +187,16 @@ test/                           Vitest suites
 - **File size.** A full build is a large font by any normal standard — the
   glyph count is the vocabulary, not the alphabet. Subsetting to the text you
   actually need is the practical answer for web delivery.
+- **WOFF2 tops out at 30 MB decompressed.** Browsers refuse to expand a larger
+  one, so the full 54 MB vocabulary compresses to a tidy 3 MB file that then
+  fails to load with `Failed to convert WOFF 2.0 font to SFNT`. This is a hard
+  decoder limit, not something table hygiene can fix — the shipped web font is
+  capped at 12,000 words (24 MB expanded) and the full font ships as TTF only.
+  Both the builder and the GSUB injector warn when a build crosses the line.
+- **Composites duplicate outlines.** Each composite carries its own copy of
+  every letter and hanzi it draws, and lowercase and title-case are separate
+  pictures, which is where the size comes from. TrueType composite glyphs
+  referencing shared components would shrink this dramatically; svg2ttf cannot
+  emit them, so it would mean building `glyf` with fontTools instead. That is
+  the obvious next optimization and would raise the ceiling on what fits in a
+  web font.

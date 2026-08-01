@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Try it — Ruby English Creator</title>
+    <meta
+      name="description"
+      content="Type English and watch the Chinese translation appear above each word, drawn by the font itself."
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="shell">
+        <a class="brand" href="./index.html"
+          >Ruby <span>English</span> Creator</a
+        >
+        <nav class="top-nav">
+          <a href="./index.html">Creator</a>
+          <a href="./demo.html" aria-current="page">Try it</a>
+          <a
+            href="https://github.com/vrwarp/ruby-english-creator"
+            rel="noopener"
+            >GitHub</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main class="shell">
+      <h1>Type English. Read Chinese.</h1>
+      <p class="lede">
+        The box below uses the pre-generated <code>english-gloss</code> font and
+        nothing else — no JavaScript touches your text, no markup is inserted.
+        Every word the font knows is swapped for a single glyph that draws the
+        word with its Chinese translation above it.
+      </p>
+
+      <div id="loading" class="card">
+        <strong>Loading the font…</strong>
+        <p class="small muted" id="loading-note">
+          12,000 words, 1.7&nbsp;MB. One download, then it is cached.
+        </p>
+        <div class="bar"><i id="loading-bar"></i></div>
+      </div>
+
+      <div id="stage" class="hidden">
+        <div
+          id="typebox"
+          class="typebox"
+          data-font="gloss"
+          contenteditable="true"
+          spellcheck="false"
+          role="textbox"
+          aria-multiline="true"
+          aria-label="Type English text to see Chinese glosses"
+        ></div>
+
+        <div class="row" style="margin-top: 0.9rem">
+          <button id="toggle" class="secondary" type="button">
+            Show without glosses
+          </button>
+          <button id="clear" class="secondary" type="button">Clear</button>
+          <span class="pill" id="stat"></span>
+        </div>
+
+        <h2>Things worth trying</h2>
+        <div class="card">
+          <div class="row" id="samples"></div>
+          <p class="small muted" style="margin: 0.9rem 0 0">
+            Click any of these to drop it into the box.
+          </p>
+        </div>
+
+        <h2>What you are looking at</h2>
+        <table class="facts">
+          <tr>
+            <td>Substitution unit</td>
+            <td>
+              One glyph per word. <code>love</code> is four typed characters and
+              one rendered glyph — select the text and you still get
+              <code>love</code> back.
+            </td>
+          </tr>
+          <tr>
+            <td>Boundary guards</td>
+            <td>
+              <code>lovely</code> and <code>clove</code> do not trigger
+              <code>love</code>'s gloss; each is matched on its own or not at
+              all.
+            </td>
+          </tr>
+          <tr>
+            <td>Context senses</td>
+            <td>
+              <code>river bank</code> glosses 河岸, a bare
+              <code>bank</code> glosses 银行. <code>hot spring</code> glosses
+              温泉, <code>spring came</code> glosses 春天.
+            </td>
+          </tr>
+          <tr>
+            <td>Unknown words</td>
+            <td>
+              Anything outside this font's 12,000-word vocabulary — names,
+              jargon, typos — renders as plain English on the same baseline. The
+              full build knows 25,490 words but is too large for a browser to
+              load as WOFF2, so the web font keeps the most frequent half.
+            </td>
+          </tr>
+          <tr>
+            <td>Where it works</td>
+            <td>
+              Anywhere OpenType <code>calt</code> is applied. Turn contextual
+              alternates off and the same text reads as ordinary English.
+            </td>
+          </tr>
+        </table>
+
+        <p class="small muted">
+          Want a smaller font for just your own text, or different proportions?
+          <a href="./index.html">Build one in the browser.</a>
+        </p>
+      </div>
+    </main>
+
+    <footer class="site shell">
+      <p>
+        Apache-2.0 ·
+        <a href="https://github.com/vrwarp/ruby-english-creator" rel="noopener"
+          >source</a
+        >
+        · glosses from
+        <a href="https://github.com/skywind3000/ECDICT" rel="noopener"
+          >ECDICT</a
+        >
+        · fonts: PT Sans Narrow (OFL), Droid Sans Fallback (Apache-2.0)
+      </p>
+    </footer>
+
+    <script type="module" src="./demo.ts"></script>
+  </body>
+</html>

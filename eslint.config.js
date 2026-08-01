@@ -20,6 +20,22 @@ export default tseslint.config(
     },
   },
   {
-    ignores: ['build/', 'dist/', 'node_modules/', '**/*.timestamp-*'],
+    files: ['site/**/*.ts'],
+    languageOptions: {
+      globals: { ...globals.browser },
+    },
+  },
+  {
+    ignores: [
+      'build/',
+      'dist/',
+      'dist-site/',
+      'node_modules/',
+      // generated + vendored site assets (npm run prepare:site)
+      'site/public/',
+      'test-results/',
+      'playwright-report/',
+      '**/*.timestamp-*',
+    ],
   },
 )

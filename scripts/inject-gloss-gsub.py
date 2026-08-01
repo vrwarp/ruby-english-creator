@@ -75,6 +75,9 @@ MAX_WORDS_PER_LOOKUP = 600
 
 LETTER_CLASS = 1  # class of every letter in backtrack/lookahead ClassDefs
 
+# Browsers refuse to decompress a WOFF2 larger than this once expanded.
+WOFF2_DECOMPRESSED_LIMIT = 30 * 1024 * 1024
+
 
 def parse_codepoint(cp: str) -> int:
     return int(cp.replace("U+", ""), 16)
@@ -416,6 +419,20 @@ def main() -> None:
         font.flavor = "woff2"
         font.save(woff2_path)
         print(f"wrote: {woff2_path}")
+        # Browsers cap a WOFF2 at 30 MB *decompressed* (the woff2 decoder's
+        # hard limit), so a big vocabulary yields a file that compresses fine
+        # and then fails to load with "Failed to convert WOFF 2.0 font to
+        # SFNT". The TTF is unaffected.
+        ttf_size = os.path.getsize(output_path)
+        if ttf_size > WOFF2_DECOMPRESSED_LIMIT:
+            mib = 1024 * 1024
+            print(
+                f"Warning: {ttf_size / mib:.0f} MB uncompressed exceeds the "
+                f"{WOFF2_DECOMPRESSED_LIMIT / mib:.0f} MB WOFF2 decompression "
+                "limit browsers enforce — this WOFF2 will not load in a "
+                "browser. Rebuild with a smaller --limit for web use.",
+                file=sys.stderr,
+            )
     except Exception as exc:  # brotli may be unavailable
         print(f"Note: skipped WOFF2 ({exc})", file=sys.stderr)
 
