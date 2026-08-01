@@ -17,9 +17,12 @@ import type { GlossEntry } from './types.js'
  *   senses. The only supported context is the immediately preceding word
  *   (`before`), which should itself be a vocabulary entry so the trigger also
  *   works after that word has been ligated by its own lookup.
- * - Articles, most prepositions, and auxiliary verbs with no stable Chinese
- *   equivalent (the/a/of/will/would…) are deliberately absent: glossing them
- *   is noise, and an unglossed word renders as plain English.
+ * - Closed-class words — articles, prepositions, auxiliaries, modals,
+ *   coordinators, verb particles — are deliberately absent, and the list of
+ *   them lives in src/function-words.json. They carry grammar rather than
+ *   meaning, so a fixed gloss is either wrong ("in" is 在 / 过 / 对…来说
+ *   depending on the phrase) or empty (是 over "was" tells a reader nothing).
+ *   An unglossed word simply renders as plain English.
  *
  * The full vocabulary is this curated list merged with the generated
  * 9th-grade-level bulk dictionary (src/gloss-generated.json, distilled from
@@ -189,7 +192,6 @@ export const CURATED_GLOSS_ENTRIES: GlossEntry[] = [
   { word: 'their', gloss: '他们的' },
   { word: 'theirs', gloss: '他们的' },
   { word: 'this', gloss: '这个' },
-  { word: 'that', gloss: '那个' },
   { word: 'these', gloss: '这些' },
   { word: 'those', gloss: '那些' },
   { word: 'all', gloss: '所有' },
@@ -217,32 +219,13 @@ export const CURATED_GLOSS_ENTRIES: GlossEntry[] = [
   { word: 'where', gloss: '哪里' },
   { word: 'why', gloss: '为什么' },
   { word: 'how', gloss: '怎么' },
-  { word: 'which', gloss: '哪个' },
   { word: 'because', gloss: '因为' },
   { word: 'if', gloss: '如果' },
-  { word: 'but', gloss: '但是' },
   { word: 'not', gloss: '不' },
   { word: 'no', gloss: '不' },
   { word: 'yes', gloss: '是的' },
 
   // --- common verbs (with frequent inflected forms) ---
-  { word: 'be', gloss: '是' },
-  { word: 'is', gloss: '是' },
-  { word: 'are', gloss: '是' },
-  { word: 'am', gloss: '是' },
-  { word: 'was', gloss: '是' },
-  { word: 'were', gloss: '是' },
-  { word: 'been', gloss: '是' },
-  { word: 'have', gloss: '有' },
-  { word: 'has', gloss: '有' },
-  { word: 'had', gloss: '有' },
-  { word: 'do', gloss: '做' },
-  { word: 'does', gloss: '做' },
-  { word: 'did', gloss: '做' },
-  { word: 'done', gloss: '做完' },
-  { word: 'can', gloss: '能' },
-  { word: 'must', gloss: '必须' },
-  { word: 'should', gloss: '应该' },
   { word: 'make', gloss: '制作' },
   { word: 'makes', gloss: '制作' },
   { word: 'made', gloss: '制作' },
@@ -471,6 +454,11 @@ export const CURATED_GLOSS_ENTRIES: GlossEntry[] = [
   { word: 'loves', gloss: '爱' },
   { word: 'loved', gloss: '爱' },
   { word: 'loving', gloss: '爱' },
+  // Curated over the generated 相似的: "like" is the verb far more often than
+  // the preposition, and ECDICT's first sense is the preposition's.
+  { word: 'like', gloss: '喜欢' },
+  { word: 'likes', gloss: '喜欢' },
+  { word: 'liked', gloss: '喜欢' },
   { word: 'thank', gloss: '感谢' },
   { word: 'thanks', gloss: '感谢' },
   { word: 'help', gloss: '帮助' },
@@ -794,7 +782,6 @@ export const CURATED_GLOSS_ENTRIES: GlossEntry[] = [
   { word: 'deep', gloss: '深' },
   { word: 'wide', gloss: '宽' },
   { word: 'narrow', gloss: '窄' },
-  { word: 'near', gloss: '近' },
   { word: 'far', gloss: '远' },
   { word: 'true', gloss: '真实' },
   { word: 'false', gloss: '虚假' },
@@ -833,16 +820,12 @@ export const CURATED_GLOSS_ENTRIES: GlossEntry[] = [
   { word: 'already', gloss: '已经' },
   { word: 'soon', gloss: '很快' },
   { word: 'now', gloss: '现在' },
-  { word: 'then', gloss: '那时' },
   { word: 'here', gloss: '这里' },
-  { word: 'there', gloss: '那里' },
   { word: 'everywhere', gloss: '到处' },
   { word: 'very', gloss: '非常' },
   { word: 'really', gloss: '真的' },
   { word: 'only', gloss: '只有' },
-  { word: 'just', gloss: '只是' },
   { word: 'also', gloss: '也' },
-  { word: 'too', gloss: '也' },
   { word: 'even', gloss: '甚至' },
   { word: 'almost', gloss: '几乎' },
   { word: 'perhaps', gloss: '也许' },

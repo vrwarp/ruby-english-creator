@@ -1,75 +1,11 @@
 [
   {
-    "word": "in",
-    "gloss": "从事于"
-  },
-  {
-    "word": "for",
-    "gloss": "为"
-  },
-  {
-    "word": "with",
-    "gloss": "以"
-  },
-  {
-    "word": "on",
-    "gloss": "正起作用的"
-  },
-  {
-    "word": "from",
-    "gloss": "从"
-  },
-  {
-    "word": "about",
-    "gloss": "大约"
-  },
-  {
-    "word": "up",
-    "gloss": "向上的"
-  },
-  {
-    "word": "so",
-    "gloss": "如此"
-  },
-  {
-    "word": "out",
-    "gloss": "外面的"
-  },
-  {
-    "word": "than",
-    "gloss": "比"
-  },
-  {
-    "word": "like",
-    "gloss": "相似的"
-  },
-  {
-    "word": "well",
-    "gloss": "井"
-  },
-  {
     "word": "back",
     "gloss": "后面的"
   },
   {
     "word": "any",
     "gloss": "任何的"
-  },
-  {
-    "word": "through",
-    "gloss": "穿越"
-  },
-  {
-    "word": "down",
-    "gloss": "向下的"
-  },
-  {
-    "word": "after",
-    "gloss": "由于"
-  },
-  {
-    "word": "over",
-    "gloss": "结束"
   },
   {
     "word": "state",
@@ -108,14 +44,6 @@
     "gloss": "部分"
   },
   {
-    "word": "against",
-    "gloss": "反对"
-  },
-  {
-    "word": "such",
-    "gloss": "如此的"
-  },
-  {
     "word": "case",
     "gloss": "情形"
   },
@@ -144,20 +72,8 @@
     "gloss": "数"
   },
   {
-    "word": "off",
-    "gloss": "关着的"
-  },
-  {
     "word": "point",
     "gloss": "点"
-  },
-  {
-    "word": "without",
-    "gloss": "没有"
-  },
-  {
-    "word": "before",
-    "gloss": "在前"
   },
   {
     "word": "large",
@@ -166,10 +82,6 @@
   {
     "word": "million",
     "gloss": "百万"
-  },
-  {
-    "word": "under",
-    "gloss": "低于"
   },
   {
     "word": "area",
@@ -224,20 +136,12 @@
     "gloss": "两者的"
   },
   {
-    "word": "since",
-    "gloss": "自那时以后"
-  },
-  {
     "word": "provide",
     "gloss": "提供"
   },
   {
     "word": "service",
     "gloss": "服务"
-  },
-  {
-    "word": "around",
-    "gloss": "包围"
   },
   {
     "word": "important",
@@ -248,16 +152,8 @@
     "gloss": "离去"
   },
   {
-    "word": "until",
-    "gloss": "直到"
-  },
-  {
     "word": "game",
     "gloss": "比赛"
-  },
-  {
-    "word": "yet",
-    "gloss": "还"
   },
   {
     "word": "line",
@@ -408,10 +304,6 @@
     "gloss": "宴会"
   },
   {
-    "word": "within",
-    "gloss": "内部"
-  },
-  {
     "word": "grow",
     "gloss": "种植"
   },
@@ -464,20 +356,12 @@
     "gloss": "教育"
   },
   {
-    "word": "across",
-    "gloss": "越过"
-  },
-  {
     "word": "although",
     "gloss": "虽然"
   },
   {
     "word": "boy",
     "gloss": "男孩"
-  },
-  {
-    "word": "toward",
-    "gloss": "向"
   },
   {
     "word": "able",
@@ -552,10 +436,6 @@
     "gloss": "经历"
   },
   {
-    "word": "behind",
-    "gloss": "在后地"
-  },
-  {
     "word": "local",
     "gloss": "地方性的"
   },
@@ -606,10 +486,6 @@
   {
     "word": "require",
     "gloss": "需要"
-  },
-  {
-    "word": "along",
-    "gloss": "平行地"
   },
   {
     "word": "development",
@@ -802,10 +678,6 @@
   {
     "word": "official",
     "gloss": "官员"
-  },
-  {
-    "word": "whose",
-    "gloss": "谁的"
   },
   {
     "word": "matter",
@@ -1240,10 +1112,6 @@
     "gloss": "滴"
   },
   {
-    "word": "upon",
-    "gloss": "迫近"
-  },
-  {
     "word": "agency",
     "gloss": "代理机构"
   },
@@ -1368,10 +1236,6 @@
     "gloss": "事业"
   },
   {
-    "word": "despite",
-    "gloss": "轻视"
-  },
-  {
     "word": "central",
     "gloss": "中央的"
   },
@@ -1382,10 +1246,6 @@
   {
     "word": "treatment",
     "gloss": "治疗"
-  },
-  {
-    "word": "beyond",
-    "gloss": "超过"
   },
   {
     "word": "exactly",
@@ -1756,10 +1616,6 @@
     "gloss": "不同的"
   },
   {
-    "word": "rather",
-    "gloss": "宁可"
-  },
-  {
     "word": "guess",
     "gloss": "猜测"
   },
@@ -1834,10 +1690,6 @@
   {
     "word": "card",
     "gloss": "卡片"
-  },
-  {
-    "word": "above",
-    "gloss": "在上方"
   },
   {
     "word": "seat",
@@ -2104,10 +1956,6 @@
     "gloss": "必要的"
   },
   {
-    "word": "throughout",
-    "gloss": "到处"
-  },
-  {
     "word": "challenge",
     "gloss": "挑战"
   },
@@ -2218,10 +2066,6 @@
   {
     "word": "realise",
     "gloss": "实现"
-  },
-  {
-    "word": "whom",
-    "gloss": "谁"
   },
   {
     "word": "skin",
@@ -3520,10 +3364,6 @@
     "gloss": "联合收割机"
   },
   {
-    "word": "below",
-    "gloss": "在下面"
-  },
-  {
     "word": "voter",
     "gloss": "选民"
   },
@@ -4206,10 +4046,6 @@
   {
     "word": "regulation",
     "gloss": "规则"
-  },
-  {
-    "word": "being",
-    "gloss": "存在"
   },
   {
     "word": "ring",
@@ -5140,10 +4976,6 @@
     "gloss": "事件"
   },
   {
-    "word": "beside",
-    "gloss": "在旁边"
-  },
-  {
     "word": "limited",
     "gloss": "有限制的"
   },
@@ -5218,10 +5050,6 @@
   {
     "word": "cable",
     "gloss": "电缆"
-  },
-  {
-    "word": "towards",
-    "gloss": "向"
   },
   {
     "word": "expose",
@@ -7540,10 +7368,6 @@
     "gloss": "翻译"
   },
   {
-    "word": "whereas",
-    "gloss": "然而"
-  },
-  {
     "word": "terror",
     "gloss": "恐怖"
   },
@@ -8466,10 +8290,6 @@
   {
     "word": "survivor",
     "gloss": "生还者"
-  },
-  {
-    "word": "besides",
-    "gloss": "而且"
   },
   {
     "word": "psychologist",
@@ -11220,10 +11040,6 @@
     "gloss": "骑手"
   },
   {
-    "word": "amid",
-    "gloss": "在其间"
-  },
-  {
     "word": "precise",
     "gloss": "精确的"
   },
@@ -13828,10 +13644,6 @@
     "gloss": "通行费"
   },
   {
-    "word": "atop",
-    "gloss": "在顶上"
-  },
-  {
     "word": "embarrassed",
     "gloss": "尴尬的"
   },
@@ -14822,10 +14634,6 @@
   {
     "word": "timber",
     "gloss": "木材"
-  },
-  {
-    "word": "till",
-    "gloss": "直到"
   },
   {
     "word": "accurately",
@@ -17552,10 +17360,6 @@
     "gloss": "升"
   },
   {
-    "word": "underneath",
-    "gloss": "在下面"
-  },
-  {
     "word": "embassy",
     "gloss": "大使馆"
   },
@@ -18238,10 +18042,6 @@
   {
     "word": "align",
     "gloss": "排列"
-  },
-  {
-    "word": "doing",
-    "gloss": "行为"
   },
   {
     "word": "unaware",
@@ -31080,10 +30880,6 @@
     "gloss": "其他选项"
   },
   {
-    "word": "unto",
-    "gloss": "到"
-  },
-  {
     "word": "traverse",
     "gloss": "越过"
   },
@@ -40460,10 +40256,6 @@
     "gloss": "直到现代的"
   },
   {
-    "word": "having",
-    "gloss": "有"
-  },
-  {
     "word": "cans",
     "gloss": "装罐"
   },
@@ -40546,14 +40338,6 @@
   {
     "word": "hims",
     "gloss": "他"
-  },
-  {
-    "word": "liked",
-    "gloss": "相似的"
-  },
-  {
-    "word": "likes",
-    "gloss": "相似的"
   },
   {
     "word": "liking",

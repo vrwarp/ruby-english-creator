@@ -77,8 +77,8 @@ therefore gets extra sidebearing instead of an overlapping neighbour.
 
 The naive build draws each word as its own outline: 51,083 glyphs, every one
 carrying full copies of the letters and hanzi it shows. That is enormously
-redundant, because the vocabulary is mostly variations on itself — 14,560 of
-the 24,675 generated entries are inflected forms, so "science", "scientist",
+redundant, because the vocabulary is mostly variations on itself — 14,557 of
+the 24,621 generated entries are inflected forms, so "science", "scientist",
 "scientists" and "scientific" each redraw the same shapes, and every word
 exists twice over for its title-case variant.
 
@@ -123,7 +123,7 @@ Two things make this safe rather than clever:
 
 Composites start at **U+E100**, leaving U+E000–U+E0FF free for hand-added
 glyphs. Each vocabulary word claims two codepoints (lowercase and title-case),
-and each context sense claims two more. At the full ~25.5k-word vocabulary
+and each context sense claims two more. At the full ~25.4k-word vocabulary
 that is ~51k composites, which overflows the BMP PUA (ends U+F8FF) — the
 allocator then jumps to supplementary PUA-A (U+F0000–U+FFFFD) and svg2ttf
 emits a format-12 cmap subtable to address it.
@@ -237,6 +237,13 @@ build at a self-hosted copy instead; the e2e tests use it to run hermetically.
 - **Multi-word phrases are not glossed as units.** Only single words ligate;
   the context mechanism changes which _sense_ a word gets, not the span.
 - **Uppercase and hyphenated forms** fall through to plain English.
+- **Grammar is not glossed, and cannot be.** Closed-class words are excluded
+  by policy (`src/function-words.json`) because their Chinese equivalent is a
+  property of the construction, not the word. The same limit bites any word
+  whose part of speech is ambiguous — GSUB matches letters, so `well` (adverb
+  vs. discourse marker vs. water well) gets one gloss or none. Where a content
+  sense clearly dominates, the curated layer pins it (`like` → 喜欢); where
+  neither dominates, the word is left out.
 - **File size.** 7.8 MB is still a large font by normal standards — the glyph
   count is the vocabulary, not the alphabet. Subsetting to the text you
   actually need (what the browser creator does) is the answer when that

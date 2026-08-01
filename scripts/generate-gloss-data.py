@@ -24,8 +24,10 @@ ellipses (在...里) are skipped — which conveniently filters out most
 prepositions that have no stable standalone gloss.
 
 The curated dictionary in src/gloss-data.ts always wins: it is loaded here
-and its words are excluded from the generated output, along with a banned
-list of function words and known-ambiguous forms.
+and its words are excluded from the generated output, along with the closed-
+class function words listed in src/function-words.json (grammar, not
+vocabulary — see that file) and a few forms whose competing senses are both
+too common to guess at.
 
 Output order is corpus frequency (most useful first), not alphabetical: a
 size-capped build takes a prefix of the vocabulary, so the order is what
@@ -68,14 +70,25 @@ POS_RE = re.compile(
 )
 SEP_RE = re.compile(r'[,;，；、]')
 
-# Function words and known-ambiguous forms that must not receive a gloss.
-# ("may"/"march": lowercase is the auxiliary/verb, not the month; "lives" and
-# "left": competing senses too frequent — a wrong gloss is worse than none.)
-BANNED = {
-    'the', 'an', 'of', 'to', 'at', 'by', 'as', 'and', 'or', 'nor', 'via',
-    'per', 'will', 'would', 'could', 'shall', 'might', 'may', 'march',
-    'lives', 'left', 'wont', 'ought', 'been',
-}
+FUNCTION_WORDS_PATH = os.path.join(ROOT, 'src', 'function-words.json')
+
+# Forms whose competing senses are both too common for a fixed gloss to be
+# safe. ("may"/"march": lowercase is the auxiliary/verb, not the month.)
+AMBIGUOUS = {'march', 'may', 'lives', 'left', 'wont'}
+
+
+def function_words():
+    """The closed-class words that stay unglossed — see the file's own
+    _comment for why. Shared with test/gloss.test.ts so the vocabulary cannot
+    reacquire them on a regeneration."""
+    with open(FUNCTION_WORDS_PATH, encoding='utf-8') as f:
+        classes = json.load(f)
+    return {
+        word
+        for name, words in classes.items()
+        if not name.startswith('_')
+        for word in words
+    }
 
 # exchange-field codes that are real surface forms of the same lexeme
 EXCHANGE_CODES = {'p', 'd', 'i', '3', 's', 'r', 't'}
@@ -130,8 +143,11 @@ def main():
         subprocess.run(['curl', '-sSL', '-o', csv_path, ECDICT_URL],
                        check=True)
 
-    skip = curated_words() | BANNED
-    print(f'curated words (kept authoritative): {len(skip - BANNED)}')
+    curated = curated_words()
+    excluded = function_words() | AMBIGUOUS
+    skip = curated | excluded
+    print(f'curated words (kept authoritative): {len(curated)}')
+    print(f'unglossed by policy (function words + ambiguous): {len(excluded)}')
 
     lemmas = []
     with open(csv_path, newline='', encoding='utf-8') as f:

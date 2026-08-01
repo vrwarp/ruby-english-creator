@@ -100,7 +100,7 @@ npm run verify:shaping
 
 Then open `build/preview.html` in a browser to see the substitutions live.
 
-The whole thing takes about two minutes for the full 25,490-word vocabulary,
+The whole thing takes about two minutes for the full 25,414-word vocabulary,
 almost all of it in the GSUB stage. To iterate faster on layout or rules,
 build the curated subset — a few seconds, and it covers every case the shaping
 check exercises:
@@ -131,9 +131,9 @@ type.
 
 ## Vocabulary
 
-~25.5k surface forms in two layers:
+~25.4k surface forms in two layers:
 
-- **Curated** (`src/gloss-data.ts`, 815 entries): hand-checked glosses for the
+- **Curated** (`src/gloss-data.ts`, 793 entries): hand-checked glosses for the
   highest-frequency words plus worship vocabulary, and all polysemy
   alternates. Always wins on conflicts.
 - **Generated** (`src/gloss-generated.json`, committed): a 9th-grade reading
@@ -154,9 +154,24 @@ npm run generate-data   # auto-downloads the ~66 MB ecdict.csv into data/english
 
 Adding a word by hand means adding an entry to `CURATED_GLOSS_ENTRIES` in
 `src/gloss-data.ts`; the authoring rules are documented there and enforced by
-`test/gloss.test.ts`. Function words with no stable Chinese equivalent
-(the/a/of/will) are deliberately absent — an unglossed word simply renders as
-plain English.
+`test/gloss.test.ts`.
+
+### What is deliberately not glossed
+
+The font glosses vocabulary, not grammar. Closed-class words —
+articles, prepositions, auxiliaries and copulas, modals, coordinators, verb
+particles — are listed in [`src/function-words.json`](src/function-words.json)
+and excluded from both layers. Their Chinese equivalent depends on the
+construction around them, so a fixed gloss is either **wrong** (`in` is
+在 / 过 / 对…来说 by phrase; ECDICT's first sense gives 从事于) or **empty**
+(是 over `was` tells a reader nothing, and misleads where Chinese uses no
+copula at all). An unglossed word renders as plain English, which is the
+correct outcome for a word whose job is structural.
+
+Words that carry meaning stay glossed even when they are short and frequent:
+pronouns (他/我们), question words, negation (`not` → 不), demonstratives,
+quantifiers, time and frequency adverbs, and subordinators with a stable
+equivalent (`because` → 因为).
 
 ---
 
