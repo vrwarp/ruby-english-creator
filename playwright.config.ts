@@ -37,9 +37,13 @@ export default defineConfig({
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
-    command: 'npm run build:site && npx vite preview site --port 4173',
+    command: 'npm run build:site && npm run preview:site',
     url: 'http://127.0.0.1:4173/index.html',
     reuseExistingServer: !process.env.CI,
     timeout: 300_000,
+    // Without this the build and server say nothing, so a failure here is an
+    // unexplained 5-minute timeout rather than the error that caused it.
+    stdout: 'pipe',
+    stderr: 'pipe',
   },
 })
