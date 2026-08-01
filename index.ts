@@ -31,14 +31,6 @@ interface CliArguments {
   limit?: number
 }
 
-/**
- * Browsers refuse a WOFF2 whose decompressed font exceeds 30 MB (the woff2
- * decoder's hard ceiling), which the full vocabulary blows past — the TTF
- * still loads, but the WOFF2 is dead on arrival. Roughly 2.1 KB of font per
- * word, so this is the vocabulary size a web-deliverable font can afford.
- */
-const WEB_SAFE_WORD_LIMIT = 12000
-
 async function start(args: CliArguments): Promise<void> {
   const fontName = args.fontName ?? 'english-gloss'
   const baseFontPath =
@@ -58,16 +50,8 @@ async function start(args: CliArguments): Promise<void> {
   // size rather than an arbitrary slice.
   const entries = args.limit ? vocabulary.slice(0, args.limit) : vocabulary
 
-  if (entries.length > WEB_SAFE_WORD_LIMIT) {
-    console.warn(
-      `note: ${entries.length} words exceeds ~${WEB_SAFE_WORD_LIMIT}, so the ` +
-        `WOFF2 will be past the 30 MB decompressed limit browsers enforce. ` +
-        `The TTF is unaffected; pass --limit ${WEB_SAFE_WORD_LIMIT} for a web build.`,
-    )
-  }
-
-  console.log(`composing ${entries.length} words; running svg2ttf...`)
-  const { ttf, plan, asciiCount } = compileFont(
+  console.log(`planning ${entries.length} words; running svg2ttf...`)
+  const { ttf, plan, composites, asciiCount, componentCount } = compileFont(
     entries,
     baseEngine,
     glossEngine,
@@ -78,7 +62,13 @@ async function start(args: CliArguments): Promise<void> {
   const ttfPath = path.join(outDir, `${fontName}.ttf`)
   await writeFile(ttfPath, Buffer.from(ttf))
   console.log(
-    `wrote: ${ttfPath} (${asciiCount} ASCII + ${plan.jobs.length} composite glyphs)`,
+    `wrote: ${ttfPath} (${asciiCount} ASCII + ${componentCount} hanzi components)`,
+  )
+
+  const compositePath = path.join(outDir, 'composite-plan.json')
+  await writeFile(compositePath, JSON.stringify(composites))
+  console.log(
+    `wrote: ${compositePath} (${composites.composites.length} word glyphs to assemble)`,
   )
 
   const mapPath = path.join(outDir, 'gloss-map.json')
@@ -88,9 +78,7 @@ async function start(args: CliArguments): Promise<void> {
   const previewPath = path.join(outDir, 'preview.html')
   await writeFile(previewPath, buildPreviewHtml(fontName))
   console.log(`wrote: ${previewPath}`)
-  console.log(
-    `next: npm run build:gsub  (python3 scripts/inject-gloss-gsub.py ${ttfPath} ${mapPath})`,
-  )
+  console.log('next: npm run build:composites && npm run build:gsub')
 }
 
 function buildPreviewHtml(fontName: string): string {

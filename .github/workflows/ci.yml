@@ -70,6 +70,9 @@ jobs:
       - name: Build curated-vocabulary font
         run: npm run build:font -- --vocabulary curated
 
+      - name: Assemble composite glyphs
+        run: npm run build:composites
+
       - name: Inject GSUB rules
         run: npm run build:gsub
 

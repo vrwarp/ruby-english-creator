@@ -18,9 +18,7 @@ const publicDir = path.join(root, 'site/public')
 const COPIES = [
   ['resources/fonts/PT_Sans-Narrow-Web-Regular.ttf', 'fonts/base.ttf'],
   ['resources/fonts/DroidSansFallbackFull.ttf', 'fonts/gloss.ttf'],
-  // The web build, not the full one: browsers reject a WOFF2 over 30 MB
-  // decompressed, which the full vocabulary exceeds.
-  ['examples/english-gloss-web.woff2', 'fonts/english-gloss.woff2'],
+  ['examples/english-gloss.woff2', 'fonts/english-gloss.woff2'],
 ]
 
 async function main() {

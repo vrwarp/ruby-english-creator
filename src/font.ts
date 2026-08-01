@@ -1,5 +1,11 @@
 import opentype from 'opentype.js'
 
+/** One character and the pen position it is drawn at, in canvas units. */
+export interface CharPosition {
+  char: string
+  x: number
+}
+
 /**
  * Minimal outline engine over opentype.js.
  *
@@ -16,10 +22,45 @@ export class FontEngine {
   }
 
   /**
-   * Advance width of `text` at `fontSize`, in the same units the caller uses
-   * for `getPath` — i.e. canvas units, not font units.
+   * Pen position of each character of `text`, plus the total advance, in the
+   * same units the caller uses for `getPath` — i.e. canvas units.
    *
-   * Kerning defaults to on: composites bake the word's kerned outline into a
+   * This walks characters exactly the way opentype's `getPath` does (draw at
+   * the pen, then advance by the glyph width plus any kerning), so a string
+   * drawn in one call and the same string assembled character by character
+   * land on identical coordinates. The composite builder depends on that:
+   * it places one shared component per character and must reproduce what
+   * `composeWordGlyph` would have drawn.
+   */
+  layout(
+    text: string,
+    options: { fontSize?: number; kerning?: boolean } = {},
+  ): { positions: CharPosition[]; width: number } {
+    const fontSize = options.fontSize ?? 72
+    const kerning = options.kerning ?? true
+    const fontScale = (1 / this.font.unitsPerEm) * fontSize
+
+    const chars = [...text]
+    const glyphs = this.font.stringToGlyphs(text)
+    const positions: CharPosition[] = []
+    let x = 0
+    for (let i = 0; i < glyphs.length; i++) {
+      const glyph = glyphs[i]
+      positions.push({ char: chars[i] ?? '', x })
+      if (glyph.advanceWidth) {
+        x += glyph.advanceWidth * fontScale
+      }
+      if (kerning && i < glyphs.length - 1) {
+        x += this.font.getKerningValue(glyph, glyphs[i + 1]) * fontScale
+      }
+    }
+    return { positions, width: x }
+  }
+
+  /**
+   * Advance width of `text` at `fontSize`, in canvas units.
+   *
+   * Kerning defaults to on: a composite bakes the word's kerned layout into a
    * single glyph, so the measured width has to match the drawn width exactly
    * or the composite is mis-centred inside its advance.
    */
@@ -27,22 +68,7 @@ export class FontEngine {
     text: string,
     options: { fontSize?: number; kerning?: boolean } = {},
   ): number {
-    const fontSize = options.fontSize ?? 72
-    const kerning = options.kerning ?? true
-    const fontScale = (1 / this.font.unitsPerEm) * fontSize
-
-    let width = 0
-    const glyphs = this.font.stringToGlyphs(text)
-    for (let i = 0; i < glyphs.length; i++) {
-      const glyph = glyphs[i]
-      if (glyph.advanceWidth) {
-        width += glyph.advanceWidth * fontScale
-      }
-      if (kerning && i < glyphs.length - 1) {
-        width += this.font.getKerningValue(glyph, glyphs[i + 1]) * fontScale
-      }
-    }
-    return width
+    return this.layout(text, options).width
   }
 
   /** Distance from the font's ascender to its baseline at `fontSize`. */

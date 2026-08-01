@@ -9,6 +9,7 @@
   },
   "scripts": {
     "build:font": "NODE_OPTIONS=\"--max-old-space-size=14000\" tsx ./index.ts",
+    "build:composites": "python3 scripts/build-composites.py build/english-gloss.ttf build/composite-plan.json",
     "build:gsub": "python3 scripts/inject-gloss-gsub.py build/english-gloss.ttf build/gloss-map.json",
     "verify:shaping": "python3 scripts/verify-gloss-shaping.py build/english-gloss.ttf build/gloss-map.json",
     "generate-data": "python3 scripts/generate-gloss-data.py",

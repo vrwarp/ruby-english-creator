@@ -27,14 +27,18 @@ src/gloss-data.ts ──┐
                     ├─► buildGlossPlan()  ─► PUA assignment + gloss-map.json
 src/gloss-generated.json ┘        │
                                   ▼
-      resources/fonts/*.ttf ─► composeWordGlyph()  ─► composite outlines
-                                  │  (English word + Chinese gloss above)
+      resources/fonts/*.ttf ─► planWordComponents()  ─► composite-plan.json
+                                  │                     (where each character sits)
                                   ▼
-                            SVG font XML  ─► svg2ttf  ─► build/english-gloss.ttf
+                 component glyphs (ASCII + distinct hanzi)
+                            SVG font XML ─► svg2ttf ─► build/english-gloss.ttf
                                   │
                                   ▼
+                   scripts/build-composites.py (fontTools)
+                                  │  word glyph ⇒ refs to components
+                                  ▼
                    scripts/inject-gloss-gsub.py (fontTools)
-                                  │  GSUB calt: word ⇒ composite
+                                  │  GSUB calt: typed word ⇒ word glyph
                                   ▼
                    build/english-gloss.{ttf,woff2}
                                   │
@@ -42,14 +46,15 @@ src/gloss-generated.json ┘        │
                    scripts/verify-gloss-shaping.py (HarfBuzz)
 ```
 
-| Stage          | Code                                                  | Output                        |
-| :------------- | :---------------------------------------------------- | :---------------------------- |
-| Vocabulary     | `src/gloss-data.ts`, `scripts/generate-gloss-data.py` | word → gloss entries          |
-| PUA assignment | `buildGlossPlan()` in `src/gloss.ts`                  | glyph jobs + `gloss-map.json` |
-| Composition    | `composeWordGlyph()` in `src/gloss.ts`                | path data + advance per glyph |
-| Compilation    | `index.ts`                                            | `english-gloss.ttf`           |
-| Feature wiring | `scripts/inject-gloss-gsub.py`                        | GSUB `calt`, WOFF2            |
-| Verification   | `scripts/verify-gloss-shaping.py`                     | pass/fail per shaping case    |
+| Stage          | Code                                                  | Output                         |
+| :------------- | :---------------------------------------------------- | :----------------------------- |
+| Vocabulary     | `src/gloss-data.ts`, `scripts/generate-gloss-data.py` | word → gloss entries           |
+| PUA assignment | `buildGlossPlan()` in `src/gloss.ts`                  | glyph jobs + `gloss-map.json`  |
+| Planning       | `planWordComponents()` in `src/gloss.ts`              | character placements per word  |
+| Components     | `compileFont()` in `src/compile.ts`                   | component TTF + composite plan |
+| Assembly       | `scripts/build-composites.py`                         | word glyphs as composites      |
+| Feature wiring | `scripts/inject-gloss-gsub.py`                        | GSUB `calt`, WOFF2             |
+| Verification   | `scripts/verify-gloss-shaping.py`                     | pass/fail per shaping case     |
 
 ## Coordinate system
 
@@ -67,6 +72,52 @@ words would tower over glossed ones on the same line.
 Each composite's advance is `max(word width, gloss width) + 2 × pad`, with
 both rows centered inside it. A short word under a long gloss (`go` / 去)
 therefore gets extra sidebearing instead of an overlapping neighbour.
+
+## Why word glyphs are composites
+
+The naive build draws each word as its own outline: 51,083 glyphs, every one
+carrying full copies of the letters and hanzi it shows. That is enormously
+redundant, because the vocabulary is mostly variations on itself — 14,560 of
+the 24,675 generated entries are inflected forms, so "science", "scientist",
+"scientists" and "scientific" each redraw the same shapes, and every word
+exists twice over for its title-case variant.
+
+So the font is built in two layers:
+
+- **Components**: one glyph per ASCII character and one per distinct hanzi.
+  The full dictionary needs 2,917 of them. Hanzi components are drawn at gloss
+  size on the shared baseline and parked in supplementary PUA-B while the
+  build runs; `build-composites.py` unmaps them once the words reference them.
+- **Word glyphs**: TrueType composites, i.e. lists of `(component, dx, dy)`
+  records. Nothing is redrawn.
+
+The effect on the full vocabulary:
+
+|               |      Outlines per word | Composites |
+| :------------ | ---------------------: | ---------: |
+| TTF           |                  54 MB |     7.8 MB |
+| WOFF2         |    3.0 MB (unloadable) |     1.4 MB |
+| Compose stage | ~15 min, 360 MB of SVG |        4 s |
+
+A word glyph now averages ~107 bytes, so an inflected form costs about as much
+as the record listing its letters — which is why the dictionary can afford to
+carry every surface form separately (GSUB cannot stem, so it has to).
+
+The size collapse also retired a real constraint: the 54 MB build could not
+ship as WOFF2 at all, because browsers refuse to decompress one larger than
+30 MB expanded (`Failed to convert WOFF 2.0 font to SFNT`). At 7.8 MB the
+whole vocabulary fits comfortably, so there is one font rather than a desktop
+build and a cut-down web build.
+
+Two things make this safe rather than clever:
+
+- `planWordComponents` and `composeWordGlyph` must place characters
+  identically, since the first drives the font and the second drives the
+  preview. `test/gloss.test.ts` rebuilds a word from its components and
+  requires the exact same path data.
+- Component offsets are integers in font units, so a component can land up to
+  half a unit from where a redrawn outline would have — 0.05% of an em, and
+  measured bounding boxes match the reference to within 1 unit.
 
 ## PUA allocation
 
@@ -140,7 +191,7 @@ word the check looks up is in fact curated, so the two never drift apart.
 ```
 index.ts                        CLI: parse args, write TTF + gloss-map + preview
 src/
-  compile.ts                    vocabulary → SVG font → TTF (shared: CLI + browser)
+  compile.ts                    vocabulary → component TTF + composite plan (shared: CLI + browser)
   font.ts                       minimal opentype.js wrapper (widths + outlines)
   gloss.ts                      layout, composition, PUA assignment, gloss map
   gloss-data.ts                 curated vocabulary + merge with generated
@@ -148,6 +199,7 @@ src/
   types.ts                      GlossEntry / GlossAlternate
 scripts/
   generate-gloss-data.py        ECDICT → gloss-generated.json
+  build-composites.py           word glyphs from shared components (fontTools; also runs in the browser)
   inject-gloss-gsub.py          GSUB calt construction (fontTools; also runs in the browser)
   verify-gloss-shaping.py       HarfBuzz shaping assertions
   prepare-site.js               stages site assets into site/public/
@@ -164,11 +216,12 @@ test/                           Vitest suites
 ## The browser creator
 
 The site's creator is not a reimplementation. It imports `src/compile.ts` for
-composition and TTF assembly, and executes `scripts/inject-gloss-gsub.py`
-verbatim under Pyodide for the GSUB tables, so a font built in a tab is the
-same artifact the CLI produces for the same inputs. The only thing the browser
-changes is scale: it builds the words in your text rather than the whole
-dictionary, because a tab cannot hold a 51k-glyph SVG font.
+the components and the plan, and executes `scripts/build-composites.py` and
+`scripts/inject-gloss-gsub.py` verbatim under Pyodide, so a font built in a tab
+is the same artifact the CLI produces for the same inputs. The only thing the
+browser changes is scale: it builds the words in your text rather than the
+whole dictionary, since GSUB compilation over 25k words is a minute and a half
+of CPU no matter where it runs.
 
 Pyodide (~10 MB runtime plus the fontTools and brotli wheels) loads from
 jsDelivr rather than being vendored — the upstream project committed a copy for
@@ -184,19 +237,13 @@ build at a self-hosted copy instead; the e2e tests use it to run hermetically.
 - **Multi-word phrases are not glossed as units.** Only single words ligate;
   the context mechanism changes which _sense_ a word gets, not the span.
 - **Uppercase and hyphenated forms** fall through to plain English.
-- **File size.** A full build is a large font by any normal standard — the
-  glyph count is the vocabulary, not the alphabet. Subsetting to the text you
-  actually need is the practical answer for web delivery.
-- **WOFF2 tops out at 30 MB decompressed.** Browsers refuse to expand a larger
-  one, so the full 54 MB vocabulary compresses to a tidy 3 MB file that then
-  fails to load with `Failed to convert WOFF 2.0 font to SFNT`. This is a hard
-  decoder limit, not something table hygiene can fix — the shipped web font is
-  capped at 12,000 words (24 MB expanded) and the full font ships as TTF only.
-  Both the builder and the GSUB injector warn when a build crosses the line.
-- **Composites duplicate outlines.** Each composite carries its own copy of
-  every letter and hanzi it draws, and lowercase and title-case are separate
-  pictures, which is where the size comes from. TrueType composite glyphs
-  referencing shared components would shrink this dramatically; svg2ttf cannot
-  emit them, so it would mean building `glyf` with fontTools instead. That is
-  the obvious next optimization and would raise the ceiling on what fits in a
-  web font.
+- **File size.** 7.8 MB is still a large font by normal standards — the glyph
+  count is the vocabulary, not the alphabet. Subsetting to the text you
+  actually need (what the browser creator does) is the answer when that
+  matters.
+- **WOFF2 tops out at 30 MB decompressed.** No longer binding at 7.8 MB, but
+  it is a hard decoder limit rather than something table hygiene can fix, so
+  it caps how far the vocabulary can grow in a web-delivered font. The GSUB
+  injector warns if a build crosses it.
+- **GSUB compilation is now the slow stage**, ~100 s of the ~2 min full build,
+  since composing no longer costs anything worth measuring.
