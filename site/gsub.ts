@@ -1,13 +1,16 @@
 /**
- * Runs scripts/inject-gloss-gsub.py in the browser.
+ * Runs the project's two fontTools stages in the browser: assembling word
+ * glyphs from shared components, then injecting the GSUB rules.
  *
- * The script is inlined at build time and executed by fontTools under Pyodide,
- * unmodified — the browser creator and the command line therefore emit the
- * same GSUB tables from the same source. Pyodide and its wheels come from the
- * jsDelivr CDN on first use (~10 MB, cached by the browser afterwards) rather
- * than being committed to the repository.
+ * Both scripts are inlined at build time and executed unmodified under
+ * Pyodide, so the browser creator and the command line emit the same font
+ * from the same source. Pyodide and its wheels come from the jsDelivr CDN on
+ * first use (~10 MB, cached by the browser afterwards) rather than being
+ * committed to the repository.
  */
+import buildCompositesSource from '../scripts/build-composites.py?raw'
 import injectGlossGsubSource from '../scripts/inject-gloss-gsub.py?raw'
+import type { CompositePlan } from '../src/compile.js'
 import type { GlossMapEntry } from '../src/gloss.js'
 
 const PYODIDE_VERSION = '0.26.4'
@@ -68,50 +71,77 @@ export function prewarm(log: Logger = () => {}): Promise<Pyodide> {
   return pyodidePromise
 }
 
-export interface GsubResult {
+export interface AssembleResult {
   ttf: Uint8Array
   /** Absent when brotli is unavailable in the runtime. */
   woff2: Uint8Array | null
   output: string
 }
 
-/**
- * Injects `calt` rules into a compiled TTF and returns the font in both
- * formats, exactly as `npm run build:gsub` would on the command line.
- */
-export async function injectGsub(
-  ttf: Uint8Array,
-  glossMap: GlossMapEntry[],
-  log: Logger,
-): Promise<GsubResult> {
-  const pyodide = await prewarm(log)
-
-  pyodide.FS.writeFile('/font.ttf', ttf)
-  pyodide.FS.writeFile('/gloss-map.json', JSON.stringify(glossMap))
-  pyodide.globals.set('__gloss_gsub_source', injectGlossGsubSource)
-
-  log('building GSUB lookups with fontTools…')
-  const output = String(
+/** Runs one of the project's scripts as `__main__` with the given argv. */
+function runScript(
+  pyodide: Pyodide,
+  globalName: string,
+  source: string,
+  argv: string[],
+): string {
+  pyodide.globals.set(globalName, source)
+  return String(
     pyodide.runPython(`
 import io, sys, contextlib
 
-argv = sys.argv
-sys.argv = ["inject-gloss-gsub.py", "/font.ttf", "/gloss-map.json", "/out.ttf"]
-captured = io.StringIO()
+_saved_argv = sys.argv
+sys.argv = ${JSON.stringify(argv)}
+_captured = io.StringIO()
 try:
-    with contextlib.redirect_stdout(captured), contextlib.redirect_stderr(captured):
-        exec(compile(__gloss_gsub_source, "inject-gloss-gsub.py", "exec"),
+    with contextlib.redirect_stdout(_captured), contextlib.redirect_stderr(_captured):
+        exec(compile(${globalName}, ${JSON.stringify(argv[0])}, "exec"),
              {"__name__": "__main__"})
 except SystemExit as exit_status:
     if exit_status.code:
         raise
 finally:
-    sys.argv = argv
-captured.getvalue()
+    sys.argv = _saved_argv
+_captured.getvalue()
 `),
   )
+}
 
-  const result: GsubResult = {
+/**
+ * Assembles the word glyphs from components and injects the `calt` rules,
+ * returning the font in both formats — exactly what
+ * `npm run build:composites && npm run build:gsub` produces on the command
+ * line, from the same two scripts.
+ */
+export async function assembleFont(
+  ttf: Uint8Array,
+  composites: CompositePlan,
+  glossMap: GlossMapEntry[],
+  log: Logger,
+): Promise<AssembleResult> {
+  const pyodide = await prewarm(log)
+
+  pyodide.FS.writeFile('/font.ttf', ttf)
+  pyodide.FS.writeFile('/composite-plan.json', JSON.stringify(composites))
+  pyodide.FS.writeFile('/gloss-map.json', JSON.stringify(glossMap))
+
+  log('assembling word glyphs from shared components…')
+  let output = runScript(
+    pyodide,
+    '__build_composites_source',
+    buildCompositesSource,
+    ['build-composites.py', '/font.ttf', '/composite-plan.json', '/out.ttf'],
+  )
+
+  log('building GSUB lookups with fontTools…')
+  output += runScript(pyodide, '__gloss_gsub_source', injectGlossGsubSource, [
+    'inject-gloss-gsub.py',
+    '/out.ttf',
+    '/gloss-map.json',
+    '/out.ttf',
+  ])
+
+  const result: AssembleResult = {
     ttf: pyodide.FS.readFile('/out.ttf'),
     woff2: null,
     output,

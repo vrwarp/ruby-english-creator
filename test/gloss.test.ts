@@ -11,6 +11,8 @@ import {
   buildGlossPlan,
   composeAsciiGlyph,
   composeWordGlyph,
+  glossBaseline,
+  planWordComponents,
   titleCase,
 } from '../src/gloss.js'
 import { FontEngine, loadFont } from '../src/font.js'
@@ -187,6 +189,61 @@ describe('glyph composition', () => {
     expect(glossOnly.y2).toBeLessThan(
       layout.baselineY - layout.baseFontSize / 2,
     )
+  })
+
+  test('components reproduce the composed outline exactly', () => {
+    // The font places one shared glyph per character instead of redrawing
+    // them, which is only safe while the planned positions agree with what
+    // composeWordGlyph would have drawn. Rebuild the outline from the parts
+    // and require an identical path.
+    const layout = DEFAULT_GLOSS_LAYOUT
+    for (const [word, gloss] of [
+      ['love', '爱'],
+      ['hallelujah', '哈利路亚'],
+      ['go', '去'],
+      ['worship', '敬拜'],
+    ] as const) {
+      const reference = composeWordGlyph(
+        baseEngine,
+        glossEngine,
+        word,
+        gloss,
+        layout,
+      )
+      const planned = planWordComponents(
+        baseEngine,
+        glossEngine,
+        word,
+        gloss,
+        layout,
+      )
+      expect(planned.advance).toBe(reference.advance)
+      expect(planned.parts).toHaveLength(word.length + [...gloss].length)
+
+      // Drawing the word in one call runs contours together ("…36ZM12.8"),
+      // drawing it character by character separates them; the coordinates are
+      // what must match.
+      const normalize = (d: string) =>
+        d.replace(/\s+/g, ' ').replace(/Z /g, 'Z')
+
+      const rebuilt = planned.parts
+        .map((part) => {
+          const engine = part.row === 'base' ? baseEngine : glossEngine
+          const size =
+            part.row === 'base' ? layout.baseFontSize : layout.glossFontSize
+          const baseline =
+            part.row === 'base'
+              ? layout.baselineY
+              : glossBaseline(glossEngine, layout)
+          return engine.font
+            .getPath(part.char, part.x, baseline, size)
+            .toPathData(2)
+        })
+        .join(' ')
+        .trim()
+
+      expect(normalize(rebuilt)).toBe(normalize(reference.d))
+    }
   })
 
   test('ASCII glyphs render on the shared baseline', () => {

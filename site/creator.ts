@@ -17,7 +17,7 @@ import {
   type GlossMapEntry,
 } from '../src/gloss.js'
 import type { GlossEntry } from '../src/types.js'
-import { injectGsub, prewarm } from './gsub.js'
+import { assembleFont, prewarm } from './gsub.js'
 
 const ASSETS = import.meta.env.BASE_URL
 const BASE_FONT_URL = `${ASSETS}fonts/base.ttf`
@@ -207,10 +207,10 @@ async function compile(): Promise<void> {
     // Pyodide's boot is the long pole; start it while glyphs compose.
     void prewarm(log).catch(() => {})
 
-    log(`composing ${entries.length} words…`)
+    log(`planning ${entries.length} words…`)
     await yieldToPaint()
 
-    const { ttf, plan, asciiCount } = compileFont(
+    const { ttf, plan, composites, asciiCount, componentCount } = compileFont(
       entries,
       state.baseEngine!,
       state.glossEngine!,
@@ -220,11 +220,14 @@ async function compile(): Promise<void> {
         onProgress: (done, total) => progress(0.7 * (done / total)),
       },
     )
-    log(`compiled ${asciiCount} ASCII + ${plan.jobs.length} composite glyphs`)
+    log(
+      `${asciiCount} ASCII + ${componentCount} hanzi components carry ` +
+        `${composites.composites.length} word glyphs`,
+    )
     progress(0.75)
     await yieldToPaint()
 
-    const injected = await injectGsub(ttf, plan.map, log)
+    const injected = await assembleFont(ttf, composites, plan.map, log)
     for (const line of injected.output.split('\n')) {
       if (line.trim()) log(line.trim())
     }

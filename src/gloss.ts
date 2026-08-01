@@ -93,6 +93,75 @@ export function composeWordGlyph(
   return { d: `${wordPath} ${glossPath}`.trim(), advance }
 }
 
+/** Baseline of the Chinese gloss row, in canvas units. */
+export function glossBaseline(
+  glossEngine: FontEngine,
+  layout: GlossLayout = DEFAULT_GLOSS_LAYOUT,
+): number {
+  return baselineFor(glossEngine, layout.glossTop, layout.glossFontSize)
+}
+
+/** One character of a composite, placed by reference rather than redrawn. */
+export interface GlyphComponentRef {
+  char: string
+  /** Which row it belongs to — decides its size and baseline. */
+  row: 'base' | 'gloss'
+  /** Pen position in canvas units. */
+  x: number
+}
+
+export interface ComposedComponents {
+  parts: GlyphComponentRef[]
+  advance: number
+}
+
+/**
+ * The component form of `composeWordGlyph`: instead of one merged outline, it
+ * returns where each character sits, so the font can place a single shared
+ * glyph per character rather than carrying its own copy of every letter and
+ * hanzi it draws.
+ *
+ * This is what makes the vocabulary affordable. "scientist" and "scientists"
+ * share every component; a word's marginal cost drops from a full set of
+ * outlines to a handful of component records. Positions match
+ * `composeWordGlyph` exactly (test/gloss.test.ts asserts it), so the two
+ * builds are visually identical.
+ */
+export function planWordComponents(
+  baseEngine: FontEngine,
+  glossEngine: FontEngine,
+  text: string,
+  gloss: string,
+  layout: GlossLayout = DEFAULT_GLOSS_LAYOUT,
+): ComposedComponents {
+  const word = baseEngine.layout(text, {
+    fontSize: layout.baseFontSize,
+    kerning: true,
+  })
+  const glossRow = glossEngine.layout(gloss, {
+    fontSize: layout.glossFontSize,
+    kerning: true,
+  })
+  const advance = Math.max(word.width, glossRow.width) + 2 * layout.pad
+  const wordOrigin = (advance - word.width) / 2
+  const glossOrigin = (advance - glossRow.width) / 2
+
+  const parts: GlyphComponentRef[] = [
+    ...word.positions.map((position) => ({
+      char: position.char,
+      row: 'base' as const,
+      x: wordOrigin + position.x,
+    })),
+    ...glossRow.positions.map((position) => ({
+      char: position.char,
+      row: 'gloss' as const,
+      x: glossOrigin + position.x,
+    })),
+  ]
+
+  return { parts, advance }
+}
+
 /**
  * Composes a plain character glyph (letters, digits, punctuation) on the
  * same reduced baseline, so unglossed text lines up with the composites.

@@ -1,43 +1,33 @@
 # Pre-generated fonts
 
 Example output, committed so the fonts can be used (and the demo page served)
-without building anything.
+without building anything. Both are the full 25,490-word vocabulary with the
+complete GSUB machinery: word ligation, boundary guards, and context senses.
 
-| File                      | Vocabulary   | Size            | For                                          |
-| :------------------------ | :----------- | :-------------- | :------------------------------------------- |
-| `english-gloss.ttf`       | 25,490 words | 54 MB           | Desktop install, print, video, subtitle burn-in |
-| `english-gloss-web.woff2` | 12,000 words | 1.7 MB (24 MB decompressed) | Web pages — this is what the demo page loads |
+| File                  | Size    | For                                             |
+| :-------------------- | :------ | :---------------------------------------------- |
+| `english-gloss.ttf`   | 7.8 MB  | Desktop install, print, video, subtitle burn-in  |
+| `english-gloss.woff2` | 1.4 MB  | Web pages — this is what the demo page loads     |
 
-Both carry the full GSUB `calt` machinery: word ligation, boundary guards, and
-context senses.
-
-## Why the web font is smaller
-
-Browsers refuse to decompress a WOFF2 larger than **30 MB expanded**, which
-the full vocabulary blows past — it compresses to a perfectly reasonable 3 MB
-and then fails to load with `Failed to convert WOFF 2.0 font to SFNT`. The TTF
-has no such limit, which is why the full font ships in that format only.
-
-The vocabulary is ordered most-useful-first (curated entries, then generated
-ones by corpus frequency), so the 12,000-word web build is a prefix rather
-than an arbitrary slice: it keeps the words you are most likely to type.
+A font carrying 51,083 glyphs in 7.8 MB is only possible because word glyphs
+are TrueType composites: each one references shared component glyphs rather
+than carrying its own copy of every letter and hanzi it draws. Built as
+independent outlines the same vocabulary came to 54 MB, which also put the
+WOFF2 past the 30 MB decompressed ceiling browsers enforce — it compressed
+fine and then failed to load. See PROJECT.md for the details.
 
 ## Rebuilding them
 
 ```bash
-# full font (several minutes, wants ~8 GB of RAM)
-npm run build:font
-npm run build:gsub
-cp build/english-gloss.ttf examples/
+npm run build:font        # draw components, plan words
+npm run build:composites  # assemble word glyphs from components
+npm run build:gsub        # inject GSUB, emit TTF + WOFF2
+npm run verify:shaping    # assert the rules behave
 
-# web font
-npm run build:font -- --limit 12000 --fontName english-gloss-web --out build/web
-python3 scripts/inject-gloss-gsub.py build/web/english-gloss-web.ttf build/web/gloss-map.json
-cp build/web/english-gloss-web.woff2 examples/
+cp build/english-gloss.ttf build/english-gloss.woff2 examples/
 ```
 
-`--limit` takes a prefix of the vocabulary; the builder warns when a build is
-too large for the WOFF2 ceiling.
+About two minutes end to end, nearly all of it in the GSUB stage.
 
 ## Converting between formats
 
@@ -45,12 +35,12 @@ The formats are interchangeable — nothing is lost either way:
 
 ```bash
 python3 -c "from fontTools.ttLib import TTFont; f=TTFont('examples/english-gloss.ttf'); f.flavor='woff2'; f.save('english-gloss.woff2')"
-python3 -c "from fontTools.ttLib import TTFont; f=TTFont('examples/english-gloss-web.woff2'); f.flavor=None; f.save('english-gloss-web.ttf')"
+python3 -c "from fontTools.ttLib import TTFont; f=TTFont('examples/english-gloss.woff2'); f.flavor=None; f.save('english-gloss.ttf')"
 ```
 
 ## Licensing
 
 Generated from PT Sans Narrow (SIL OFL 1.1) and Droid Sans Fallback
 (Apache-2.0); glosses derive from [ECDICT](https://github.com/skywind3000/ECDICT)
-(MIT). Outlines from the source fonts are embedded in the composites, so
+(MIT). Outlines from the source fonts are embedded in the components, so
 redistribution follows those licenses.

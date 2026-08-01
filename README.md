@@ -36,16 +36,17 @@ a font for your own text in the browser. Pre-generated fonts are committed in
 English words have no codepoint of their own, so the font is built almost
 entirely out of GSUB:
 
-1. **Compose.** Every vocabulary word becomes one pre-composed outline — the
-   English word on the Latin baseline, its Chinese gloss centered above it —
-   and is parked at a Private Use Area codepoint (`src/gloss.ts`). The
-   composite's advance widens to fit whichever row is wider, so a four-hanzi
-   gloss over a short word never bleeds into its neighbours. Plain ASCII
-   glyphs are drawn on the same reduced baseline so unglossed words line up.
-2. **Compile.** The composites plus ASCII are packaged as an SVG font and run
-   through `svg2ttf` (`index.ts`). At full vocabulary that is ~51k glyphs,
-   which overflows the BMP Private Use Area and spills into plane 15 via a
-   format-12 cmap.
+1. **Draw the components.** One glyph per ASCII character and one per distinct
+   hanzi — about 2,900 glyphs for the whole dictionary — compiled into a TTF
+   via `svg2ttf` (`src/compile.ts`).
+2. **Assemble the words.** Every vocabulary word becomes one glyph built from
+   _references_ to those components: the English word on the Latin baseline,
+   its Chinese gloss centred above (`scripts/build-composites.py`). Nothing is
+   redrawn, so "science", "scientist" and "scientists" share every outline they
+   have in common. Each word glyph is parked at a Private Use Area codepoint;
+   at full vocabulary that is ~51k of them, overflowing the BMP PUA into plane
+   15 via a format-12 cmap. The advance widens to fit whichever row is wider,
+   so a four-hanzi gloss over a short word never bleeds into its neighbours.
 3. **Wire up GSUB.** `scripts/inject-gloss-gsub.py` generates `calt` ligature
    rules that substitute each typed word with its composite, guarded on both
    sides so `love` never fires inside `clove` or `lovely`, and `sunday` is not
@@ -83,23 +84,26 @@ checkout is missing them (sparse clone), run `bash ./test/fetch-fonts.bash`.
 ## Usage
 
 ```bash
-# 1. Compose the composites and compile the TTF
-#    (also emits gloss-map.json + preview.html into build/)
+# 1. Draw the components, plan the words
+#    (emits the TTF, composite-plan.json, gloss-map.json + preview.html)
 npm run build:font
 
-# 2. Generate and inject the GSUB calt rules
+# 2. Assemble the word glyphs out of shared components
+npm run build:composites
+
+# 3. Generate and inject the GSUB calt rules, emit TTF + WOFF2
 npm run build:gsub
 
-# 3. Shape sample text with HarfBuzz and assert the rules behave
+# 4. Shape sample text with HarfBuzz and assert the rules behave
 npm run verify:shaping
 ```
 
 Then open `build/preview.html` in a browser to see the substitutions live.
 
-The full vocabulary is ~51k composite outlines and takes several minutes and
-a lot of RAM. While iterating on layout or rules, build the curated subset
-instead — it is a few seconds and covers every case the shaping check
-exercises:
+The whole thing takes about two minutes for the full 25,490-word vocabulary,
+almost all of it in the GSUB stage. To iterate faster on layout or rules,
+build the curated subset — a few seconds, and it covers every case the shaping
+check exercises:
 
 ```bash
 npm run build:font -- --vocabulary curated
@@ -121,9 +125,7 @@ Glyph proportions — gloss size, the gap above the word, side padding — live 
 
 `--limit` takes a _prefix_ of the vocabulary, which is ordered
 most-useful-first, so a capped build keeps the words you are most likely to
-type. It exists mainly for web builds: browsers refuse to decompress a WOFF2
-larger than 30 MB expanded, and the full vocabulary is 54 MB. The builder
-warns when a build crosses that line; the TTF is unaffected.
+type.
 
 ---
 
@@ -174,11 +176,11 @@ npm run test:site     # playwright smoke tests against the production build
 fonts, the pre-generated web font, and a `vocabulary.json` into
 `site/public/`, which is generated and gitignored.
 
-The creator composes and compiles with the same `src/` modules as the CLI, and
-injects GSUB by running `scripts/inject-gloss-gsub.py` itself under Pyodide, so
-a font built in the browser matches one built on the command line. Pyodide and
-its wheels load from jsDelivr by default; set `VITE_PYODIDE_INDEX` at build
-time to self-host them instead.
+The creator plans and compiles with the same `src/` modules as the CLI, and
+runs `scripts/build-composites.py` and `scripts/inject-gloss-gsub.py`
+themselves under Pyodide, so a font built in the browser matches one built on
+the command line. Pyodide and its wheels load from jsDelivr by default; set
+`VITE_PYODIDE_INDEX` at build time to self-host them instead.
 
 Browser builds are bounded by what a tab can hold — a few thousand words is
 comfortable, the full vocabulary is not.

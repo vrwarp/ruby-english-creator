@@ -202,19 +202,23 @@
       </p>
       <table class="facts">
         <tr>
-          <td>Compose</td>
+          <td>Draw once</td>
           <td>
-            Each vocabulary word is drawn once — the word on the Latin baseline,
-            its Chinese gloss centred above — and parked at a Private Use Area
-            codepoint. The advance widens to fit whichever row is wider.
+            One glyph per ASCII character and one per distinct hanzi — 2,917
+            components for the entire dictionary — packaged as an SVG font and
+            run through <code>svg2ttf</code>.
           </td>
         </tr>
         <tr>
-          <td>Compile</td>
+          <td>Assemble</td>
           <td>
-            The composites plus plain ASCII are packaged as an SVG font and run
-            through <code>svg2ttf</code>. The full 25,490-word build is 51,083
-            glyphs and spills out of the BMP PUA into plane 15.
+            Each vocabulary word becomes a TrueType composite: a list of
+            references to those components, the word on the Latin baseline and
+            its gloss centred above, parked at a Private Use Area codepoint.
+            Nothing is redrawn, so
+            <code>science</code>/<code>scientist</code>/<code>scientists</code>
+            share every outline. The full build is 51,083 word glyphs in 7.8 MB
+            — as independent outlines it was 54 MB.
           </td>
         </tr>
         <tr>
