@@ -26,6 +26,15 @@ export default defineConfig({
     port: 3000,
     open: false,
   },
+  // Bind the preview server to the IPv4 loopback explicitly. Vite's default
+  // host is "localhost", which Node resolves verbatim — on CI runners that is
+  // ::1 first, so the server ends up IPv6-only while the e2e suite polls
+  // 127.0.0.1 and waits forever.
+  preview: {
+    host: '127.0.0.1',
+    port: 4173,
+    strictPort: true,
+  },
   build: {
     outDir: '../dist-site',
     emptyOutDir: true,

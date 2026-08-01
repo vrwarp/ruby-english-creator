@@ -39,6 +39,28 @@ describe('gloss dataset', () => {
     }
   })
 
+  test('closed-class function words stay unglossed', () => {
+    // The font glosses vocabulary, not grammar: a preposition's Chinese
+    // equivalent depends on the construction, and a copula's is nothing at
+    // all. Both layers of the dictionary have to honour that — the generator
+    // reads the same list, so this catches a regeneration that lets them
+    // back in as much as it catches a hand-added entry.
+    const classes = JSON.parse(
+      readFileSync(path.join(projectRoot, 'src/function-words.json'), 'utf-8'),
+    ) as Record<string, string[]>
+    const functionWords = new Set(
+      Object.entries(classes)
+        .filter(([name]) => !name.startsWith('_'))
+        .flatMap(([, words]) => words),
+    )
+    expect(functionWords.size).toBeGreaterThan(50)
+
+    const glossed = GLOSS_ENTRIES.filter((entry) =>
+      functionWords.has(entry.word),
+    )
+    expect(glossed.map((entry) => `${entry.word}→${entry.gloss}`)).toEqual([])
+  })
+
   test('curated vocabulary covers every word the shaping check needs', () => {
     // CI shapes a curated-only build (`--vocabulary curated`), so every word
     // verify-gloss-shaping.py looks up in the gloss map must be curated —

@@ -1,7 +1,7 @@
 # Pre-generated fonts
 
 Example output, committed so the fonts can be used (and the demo page served)
-without building anything. Both are the full 25,490-word vocabulary with the
+without building anything. Both are the full 25,414-word vocabulary with the
 complete GSUB machinery: word ligation, boundary guards, and context senses.
 
 | File                  | Size    | For                                             |
