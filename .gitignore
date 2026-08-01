@@ -1,43 +1,20 @@
 .directory
-.favicon.png
-resources/unihan/ucd.*.xml
-resources/unihan/ucd.*.zip
-resources/unihan/Unihan_*.txt
-resources/svg/*.svg
-resources/svg-font/*.svg
-resources/svg-text/*.svg
-resources/saxon/*
-resources/fonts/README.md
-*.tar.gz
-*.xbel
 *.log
+*.tar.gz
 *.zip
-# python_stdlib.zip is required for the vendored Pyodide runtime to boot
-!frontend/public/pyodide/python_stdlib.zip
-build/
-test/*.svg
 
 ###Node###
 logs
-node_modules
+node_modules/
 
-# all MX-Font model variants in frontend/public/models are committed: int8
-# (static QDQ) for the WASM path, fp32 for WebGPU
-.venv-mxfont/
-# pretrained MX-Font checkpoint (91 MB): curl -L -o vendor/mxfont/generator.pth \
-#   https://raw.githubusercontent.com/clovaai/mxfont/main/generator.pth
-vendor/mxfont/generator.pth
-# zi2zi-JiT checkpoint (2.3 GB) + content font, fetched by the style-faithful
-# pipeline (see scripts/style-faithful-fill.py)
-vendor/weights/
-
+build/
 dist/
-dist-web/
 coverage/
 .env
 .DS_Store
 *.tsbuildinfo
-src/config/web-temp.ts
 scratch/
 __pycache__/
+
+# ECDICT source corpus (~66 MB), fetched by scripts/generate-gloss-data.py
 data/english/ecdict.csv

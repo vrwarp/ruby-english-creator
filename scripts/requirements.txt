@@ -1,1 +1,4 @@
+# scripts/inject-gloss-gsub.py
 fonttools>=4.0.0
+# scripts/verify-gloss-shaping.py
+uharfbuzz>=0.39.0
