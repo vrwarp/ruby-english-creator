@@ -23,6 +23,12 @@ browsers, most editors and DTP tools, HarfBuzz-based subtitle rendering. In an
 application that has contextual alternates switched off, the same text simply
 renders as plain English.
 
+**Try it without installing anything:** the
+[project site](https://vrwarp.github.io/ruby-english-creator/) has a typing
+playground running the pre-built font, and a creator that composes and compiles
+a font for your own text in the browser. Pre-generated fonts are committed in
+[`examples/`](examples/).
+
 ---
 
 ## How it works
@@ -108,9 +114,16 @@ npm run build:font -- --vocabulary curated
 | `--glossFont`  | Droid Sans Fallback    | Font the Chinese gloss is drawn from       |
 | `--out`        | `build/`               | Output directory                           |
 | `--vocabulary` | `full`                 | `full` or `curated` (fast iteration build) |
+| `--limit`      | —                      | Cap the vocabulary at N words              |
 
 Glyph proportions — gloss size, the gap above the word, side padding — live in
 `DEFAULT_GLOSS_LAYOUT` in `src/gloss.ts`.
+
+`--limit` takes a _prefix_ of the vocabulary, which is ordered
+most-useful-first, so a capped build keeps the words you are most likely to
+type. It exists mainly for web builds: browsers refuse to decompress a WOFF2
+larger than 30 MB expanded, and the full vocabulary is 54 MB. The builder
+warns when a build crosses that line; the TTF is unaffected.
 
 ---
 
@@ -128,6 +141,9 @@ Glyph proportions — gloss size, the gap above the word, side padding — live 
   common derivations like "substitution"), expanded with their inflected
   forms. GSUB cannot stem, so every surface form needs its own entry.
 
+Both layers are ordered most-useful-first — curated entries, then generated
+ones by corpus frequency — because a size-capped build takes a prefix of them.
+
 Regenerate the bulk layer with:
 
 ```bash
@@ -142,19 +158,52 @@ plain English.
 
 ---
 
+## The site
+
+`site/` is the published project page: a browser creator and a typing demo,
+deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to
+`main`.
+
+```bash
+npm run dev:site      # vite dev server on :3000
+npm run build:site    # production build into dist-site/
+npm run test:site     # playwright smoke tests against the production build
+```
+
+`prepare:site` (run automatically by both build commands) stages the source
+fonts, the pre-generated web font, and a `vocabulary.json` into
+`site/public/`, which is generated and gitignored.
+
+The creator composes and compiles with the same `src/` modules as the CLI, and
+injects GSUB by running `scripts/inject-gloss-gsub.py` itself under Pyodide, so
+a font built in the browser matches one built on the command line. Pyodide and
+its wheels load from jsDelivr by default; set `VITE_PYODIDE_INDEX` at build
+time to self-host them instead.
+
+Browser builds are bounded by what a tab can hold — a few thousand words is
+comfortable, the full vocabulary is not.
+
+---
+
 ## Development & Testing
 
 ```bash
 npm test              # vitest: dataset validation + glyph composition
+npm run test:site     # playwright: the built site in a real browser
 npm run lint
 npm run format
-npx tsc --noEmit
+npx tsc --noEmit && npm run typecheck:site
 ```
 
 `npm test` covers the TypeScript half (vocabulary invariants, PUA allocation,
 composition geometry). The GSUB half is covered by `npm run verify:shaping`,
-which needs a built font. CI runs both, using the curated-vocabulary build for
-the shaping job.
+which needs a built font. `npm run test:site` covers the published site,
+including a full in-browser compile. CI runs all three, using the
+curated-vocabulary build for the shaping job.
+
+Playwright picks up a Chromium already on the machine if you point
+`CHROMIUM_PATH` at it, and routes through `PLAYWRIGHT_PROXY` if the browser
+needs a proxy to reach the network.
 
 ---
 

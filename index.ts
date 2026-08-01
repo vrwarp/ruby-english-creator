@@ -1,5 +1,5 @@
 /**
- * English gloss font builder.
+ * English gloss font builder (CLI).
  *
  * Composes every vocabulary word into a single outline — the English word
  * with its Chinese translation drawn above it, ruby-style — parks each
@@ -7,28 +7,18 @@
  * a TTF. The composites are unreachable by typing; scripts/inject-gloss-gsub.py
  * then wires them up with GSUB `calt` ligature rules so typing plain English
  * shapes into the glossed forms.
+ *
+ * The composition and compilation steps live in src/compile.ts, shared with
+ * the in-browser creator.
  */
 import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
-import svg2ttf from 'svg2ttf'
-import svgpath from 'svgpath'
 import yargs from 'yargs'
 import { hideBin } from 'yargs/helpers'
 
+import { compileFont } from './src/compile.js'
 import { loadFont } from './src/font.js'
 import { CURATED_GLOSS_ENTRIES, GLOSS_ENTRIES } from './src/gloss-data.js'
-import {
-  DEFAULT_GLOSS_LAYOUT,
-  buildGlossPlan,
-  composeAsciiGlyph,
-  composeWordGlyph,
-} from './src/gloss.js'
-
-// Canvas (80 units tall) → 1000 UPM font units, ascent 800 / descent −200;
-// the y-flip converts SVG's y-down to font y-up.
-const SCALE = 12.5
-const ASCENT = 800
-const DESCENT = -200
 
 const projectRoot = import.meta.dirname
 
@@ -38,22 +28,16 @@ interface CliArguments {
   glossFont?: string
   out?: string
   vocabulary?: 'full' | 'curated'
+  limit?: number
 }
 
-function xmlGlyph(
-  name: string,
-  codepoint: number,
-  dCanvas: string,
-  advanceCanvas: number,
-): string {
-  const scaled = dCanvas
-    ? svgpath(dCanvas).scale(SCALE, -SCALE).translate(0, ASCENT).toString()
-    : ''
-  const advance = Math.round(advanceCanvas * SCALE)
-  // svg2ttf requires a d attribute on every <glyph>; blank glyphs (space) get
-  // an empty path.
-  return `\n  <glyph unicode="&#x${codepoint.toString(16)};" glyph-name="${name}" horiz-adv-x="${advance}" d="${scaled}" />`
-}
+/**
+ * Browsers refuse a WOFF2 whose decompressed font exceeds 30 MB (the woff2
+ * decoder's hard ceiling), which the full vocabulary blows past — the TTF
+ * still loads, but the WOFF2 is dead on arrival. Roughly 2.1 KB of font per
+ * word, so this is the vocabulary size a web-deliverable font can afford.
+ */
+const WEB_SAFE_WORD_LIMIT = 12000
 
 async function start(args: CliArguments): Promise<void> {
   const fontName = args.fontName ?? 'english-gloss'
@@ -67,59 +51,32 @@ async function start(args: CliArguments): Promise<void> {
 
   const baseEngine = loadFont(baseFontPath)
   const glossEngine = loadFont(glossFontPath)
-  const layout = DEFAULT_GLOSS_LAYOUT
-
-  const entries =
+  const vocabulary =
     args.vocabulary === 'curated' ? CURATED_GLOSS_ENTRIES : GLOSS_ENTRIES
-  const plan = buildGlossPlan(entries)
-  let glyphsXml = ''
+  // The vocabulary is ordered most-useful-first (curated entries, then
+  // generated ones by corpus frequency), so a prefix is the best font of that
+  // size rather than an arbitrary slice.
+  const entries = args.limit ? vocabulary.slice(0, args.limit) : vocabulary
 
-  // Plain ASCII glyphs on the reduced baseline, so unglossed text lines up
-  // with the composites.
-  let asciiCount = 0
-  for (let cp = 0x20; cp <= 0x7e; cp++) {
-    const char = String.fromCodePoint(cp)
-    const { d, advance } = composeAsciiGlyph(baseEngine, char, layout)
-    glyphsXml += xmlGlyph(
-      `u${cp.toString(16).padStart(4, '0')}`,
-      cp,
-      cp === 0x20 ? '' : d,
-      advance,
+  if (entries.length > WEB_SAFE_WORD_LIMIT) {
+    console.warn(
+      `note: ${entries.length} words exceeds ~${WEB_SAFE_WORD_LIMIT}, so the ` +
+        `WOFF2 will be past the 30 MB decompressed limit browsers enforce. ` +
+        `The TTF is unaffected; pass --limit ${WEB_SAFE_WORD_LIMIT} for a web build.`,
     )
-    asciiCount++
   }
 
-  // Word composites at PUA codepoints, reachable only via GSUB.
-  for (const job of plan.jobs) {
-    const { d, advance } = composeWordGlyph(
-      baseEngine,
-      glossEngine,
-      job.text,
-      job.gloss,
-      layout,
-    )
-    const cp = parseInt(job.codepoint.replace('U+', ''), 16)
-    glyphsXml += xmlGlyph(`u${cp.toString(16).toUpperCase()}`, cp, d, advance)
-  }
-
-  const svgFontString = `<?xml version="1.0" standalone="no"?>
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd" >
-<svg xmlns="http://www.w3.org/2000/svg">
-<defs>
-<font id="${fontName}" horiz-adv-x="500">
-  <font-face font-family="${fontName}" units-per-em="1000" ascent="${ASCENT}" descent="${DESCENT}" />
-  <missing-glyph horiz-adv-x="500" />${glyphsXml}
-</font>
-</defs>
-</svg>`
+  console.log(`composing ${entries.length} words; running svg2ttf...`)
+  const { ttf, plan, asciiCount } = compileFont(
+    entries,
+    baseEngine,
+    glossEngine,
+    { fontName },
+  )
 
   await mkdir(outDir, { recursive: true })
-  console.log(
-    `composed ${plan.jobs.length + asciiCount} glyphs (${Math.round(svgFontString.length / 1e6)} MB SVG font); running svg2ttf...`,
-  )
-  const ttf = svg2ttf(svgFontString, {})
   const ttfPath = path.join(outDir, `${fontName}.ttf`)
-  await writeFile(ttfPath, Buffer.from(ttf.buffer))
+  await writeFile(ttfPath, Buffer.from(ttf))
   console.log(
     `wrote: ${ttfPath} (${asciiCount} ASCII + ${plan.jobs.length} composite glyphs)`,
   )

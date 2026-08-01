@@ -29,7 +29,9 @@ jobs:
         run: bash ./test/fetch-fonts.bash
 
       - name: Type check
-        run: npx tsc --noEmit
+        run: |
+          npx tsc --noEmit
+          npm run typecheck:site
 
       - name: Lint
         run: npm run lint
@@ -73,3 +75,25 @@ jobs:
 
       - name: Verify shaping
         run: npm run verify:shaping
+
+  site:
+    # Smoke-tests the production site build in a real browser: the demo page
+    # must load the committed font and shape text with it, and the creator
+    # must compile a font end to end (Pyodide + fontTools from jsDelivr).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run site tests
+        run: npm run test:site

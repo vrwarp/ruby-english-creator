@@ -1,7 +1,13 @@
 node_modules/
 build/
 dist/
+dist-site/
 package-lock.json
 resources/fonts/
+examples/
 # generated vocabulary (npm run generate-data)
 src/gloss-generated.json
+# generated + vendored site assets (npm run prepare:site)
+site/public/
+test-results/
+playwright-report/
