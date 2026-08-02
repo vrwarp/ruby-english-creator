@@ -1,7 +1,7 @@
 # Pre-generated fonts
 
 Example output, committed so the fonts can be used (and the demo page served)
-without building anything. Both are the full 24,646-word vocabulary with the
+without building anything. Both are the full 24,647-word vocabulary with the
 complete GSUB machinery: word ligation, boundary guards, and context senses.
 
 | File                  | Size    | For                                             |
@@ -9,7 +9,7 @@ complete GSUB machinery: word ligation, boundary guards, and context senses.
 | `english-gloss.ttf`   | 8.0 MB  | Desktop install, print, video, subtitle burn-in  |
 | `english-gloss.woff2` | 1.4 MB  | Web pages — this is what the demo page loads     |
 
-A font carrying 52,342 glyphs in 8.0 MB is only possible because word glyphs
+A font carrying 52,344 glyphs in 8.0 MB is only possible because word glyphs
 are TrueType composites: each one references shared component glyphs rather
 than carrying its own copy of every letter and hanzi it draws. Built as
 independent outlines the same vocabulary came to 54 MB, which also put the

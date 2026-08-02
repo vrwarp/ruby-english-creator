@@ -338,6 +338,7 @@ export const CURATED_GLOSS_ENTRIES: GlossEntry[] = [
   { word: 'behaviour', gloss: '行为' },
 
   { word: 'extra', gloss: '额外的' },
+  { word: 'uniform', gloss: '制服' },
   { word: 'batter', gloss: '面糊' },
   { word: 'replacement', gloss: '替换' },
   { word: 'agenda', gloss: '议程' },

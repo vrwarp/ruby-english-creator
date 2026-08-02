@@ -100,7 +100,7 @@ npm run verify:shaping
 
 Then open `build/preview.html` in a browser to see the substitutions live.
 
-The whole thing takes about two minutes for the full 24,646-word vocabulary,
+The whole thing takes about two minutes for the full 24,647-word vocabulary,
 almost all of it in the GSUB stage. To iterate faster on layout or rules,
 build the curated subset — a few seconds, and it covers every case the shaping
 check exercises:

@@ -7340,10 +7340,6 @@
     "gloss": "门廊"
   },
   {
-    "word": "uniform",
-    "gloss": "制服"
-  },
-  {
     "word": "scholarship",
     "gloss": "学问"
   },
@@ -14741,7 +14737,7 @@
   },
   {
     "word": "desirable",
-    "gloss": "令人想望的"
+    "gloss": "可取的"
   },
   {
     "word": "apologise",
@@ -20169,7 +20165,7 @@
   },
   {
     "word": "marvelous",
-    "gloss": "令人惊异的"
+    "gloss": "了不起的"
   },
   {
     "word": "mercury",
@@ -26045,7 +26041,7 @@
   },
   {
     "word": "amazingly",
-    "gloss": "令人惊讶地"
+    "gloss": "惊奇地"
   },
   {
     "word": "reunite",
@@ -26161,7 +26157,7 @@
   },
   {
     "word": "delightful",
-    "gloss": "令人愉快的"
+    "gloss": "可爱的"
   },
   {
     "word": "conditioner",
@@ -26993,7 +26989,7 @@
   },
   {
     "word": "enjoyable",
-    "gloss": "令人愉快的"
+    "gloss": "愉快的"
   },
   {
     "word": "intruder",
@@ -35385,7 +35381,7 @@
   },
   {
     "word": "reunification",
-    "gloss": "使重新统一"
+    "gloss": "重新统一"
   },
   {
     "word": "lemonade",
@@ -35613,7 +35609,7 @@
   },
   {
     "word": "worrisome",
-    "gloss": "令人烦恼的"
+    "gloss": "麻烦的"
   },
   {
     "word": "solidly",
@@ -54781,6 +54777,14 @@
   },
   {
     "word": "uniforms",
+    "gloss": "制服"
+  },
+  {
+    "word": "uniforming",
+    "gloss": "制服"
+  },
+  {
+    "word": "uniformed",
     "gloss": "制服"
   },
   {
@@ -93945,7 +93949,7 @@
   },
   {
     "word": "daunting",
-    "gloss": "使人畏缩的"
+    "gloss": "畏缩的"
   },
   {
     "word": "polished",
@@ -94038,10 +94042,6 @@
   {
     "word": "centralized",
     "gloss": "集中的"
-  },
-  {
-    "word": "uniformed",
-    "gloss": "使成一样"
   },
   {
     "word": "assorted",

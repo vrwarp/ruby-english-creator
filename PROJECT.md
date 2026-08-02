@@ -75,7 +75,7 @@ therefore gets extra sidebearing instead of an overlapping neighbour.
 
 ## Why word glyphs are composites
 
-The naive build draws each word as its own outline: 52,342 glyphs, every one
+The naive build draws each word as its own outline: 52,344 glyphs, every one
 carrying full copies of the letters and hanzi it shows. That is enormously
 redundant, because the vocabulary is mostly variations on itself — 13,951 of
 the 23,536 generated entries are inflected forms, so "science", "scientist",

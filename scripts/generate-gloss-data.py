@@ -209,7 +209,11 @@ def candidate(token: str, pos: str):
     whose *only* listed sense is a causative frame.
     """
     tier = 0
-    if pos == 'v':
+    # A causative frame is a verb's, but ECDICT tags the line by whatever the
+    # headword is, so "reunification" arrives as a noun reading 使重新统一.
+    # Four characters or more is a frame whatever the part of speech; three
+    # or fewer is a word in its own right — 使用者, 使命, 使馆.
+    if pos == 'v' or len(token) >= 4:
         for prefix in CAUSATIVE_PREFIXES:
             if token.startswith(prefix) and len(token) - len(prefix) >= 2:
                 token, tier = token[len(prefix) :], 1
