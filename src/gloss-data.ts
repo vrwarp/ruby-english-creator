@@ -337,6 +337,20 @@ export const CURATED_GLOSS_ENTRIES: GlossEntry[] = [
   { word: 'behaved', gloss: '表现' },
   { word: 'behaviour', gloss: '行为' },
 
+  { word: 'extra', gloss: '额外的' },
+  { word: 'batter', gloss: '面糊' },
+  { word: 'replacement', gloss: '替换' },
+  { word: 'agenda', gloss: '议程' },
+  { word: 'icing', gloss: '糖霜' },
+  { word: 'guilty', gloss: '有罪的' },
+  { word: 'residual', gloss: '剩余的' },
+  { word: 'previously', gloss: '以前' },
+  { word: 'exposed', gloss: '暴露' },
+  { word: 'curtain', gloss: '窗帘' },
+  { word: 'curtains', gloss: '窗帘' },
+  { word: 'numbers', gloss: '数字' },
+  { word: 'number', gloss: '数字' },
+
   // Verbs whose noun sense ECDICT lists first — "grow" as 种植 (to plant),
   // "drop" as 滴 (a droplet), "score" as 刻划 (to scratch a mark).
   { word: 'grow', gloss: '生长' },
@@ -367,6 +381,8 @@ export const CURATED_GLOSS_ENTRIES: GlossEntry[] = [
   { word: 'elevate', gloss: '提高' },
   { word: 'satisfy', gloss: '满足' },
   { word: 'facilitate', gloss: '促进' },
+  { word: 'fold', gloss: '折叠' },
+  { word: 'expose', gloss: '暴露' },
   { word: 'mix', gloss: '混合' },
   { word: 'commence', gloss: '开始' },
   { word: 'submit', gloss: '提交' },
@@ -1063,27 +1079,31 @@ export const CURATED_GLOSS_ENTRIES: GlossEntry[] = [
   { word: 'twice', gloss: '两次' },
 
   // --- days of the week ---
-  { word: 'sunday', gloss: '星期日' },
-  { word: 'monday', gloss: '星期一' },
-  { word: 'tuesday', gloss: '星期二' },
-  { word: 'wednesday', gloss: '星期三' },
-  { word: 'thursday', gloss: '星期四' },
-  { word: 'friday', gloss: '星期五' },
-  { word: 'saturday', gloss: '星期六' },
+  // `capitalised` exempts these from the mid-sentence-capital guard: the font
+  // reads a capital mid-sentence as a name and leaves it plain, which would
+  // silence exactly the words a reader wants most — "on Sunday", "in
+  // September".
+  { word: 'sunday', capitalised: true, gloss: '星期日' },
+  { word: 'monday', capitalised: true, gloss: '星期一' },
+  { word: 'tuesday', capitalised: true, gloss: '星期二' },
+  { word: 'wednesday', capitalised: true, gloss: '星期三' },
+  { word: 'thursday', capitalised: true, gloss: '星期四' },
+  { word: 'friday', capitalised: true, gloss: '星期五' },
+  { word: 'saturday', capitalised: true, gloss: '星期六' },
 
   // --- months ---
   // "march" and "may" are omitted: their lowercase forms are almost always
   // the verb / auxiliary, and a wrong gloss is worse than none.
-  { word: 'january', gloss: '一月' },
-  { word: 'february', gloss: '二月' },
-  { word: 'april', gloss: '四月' },
-  { word: 'june', gloss: '六月' },
-  { word: 'july', gloss: '七月' },
-  { word: 'august', gloss: '八月' },
-  { word: 'september', gloss: '九月' },
-  { word: 'october', gloss: '十月' },
-  { word: 'november', gloss: '十一月' },
-  { word: 'december', gloss: '十二月' },
+  { word: 'january', capitalised: true, gloss: '一月' },
+  { word: 'february', capitalised: true, gloss: '二月' },
+  { word: 'april', capitalised: true, gloss: '四月' },
+  { word: 'june', capitalised: true, gloss: '六月' },
+  { word: 'july', capitalised: true, gloss: '七月' },
+  { word: 'august', capitalised: true, gloss: '八月' },
+  { word: 'september', capitalised: true, gloss: '九月' },
+  { word: 'october', capitalised: true, gloss: '十月' },
+  { word: 'november', capitalised: true, gloss: '十一月' },
+  { word: 'december', capitalised: true, gloss: '十二月' },
 ]
 
 /**

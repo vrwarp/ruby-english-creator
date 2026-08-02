@@ -13,4 +13,12 @@ export interface GlossEntry {
   word: string // lowercase ASCII word, e.g. "bank"
   gloss: string // default Chinese gloss, e.g. "银行"
   alternates?: GlossAlternate[]
+  /**
+   * Written with a capital wherever it appears — months, weekdays,
+   * nationalities. The font reads a mid-sentence capital as a proper name and
+   * leaves it plain (see scripts/inject-gloss-gsub.py), which would silence
+   * exactly the words a reader most wants glossed: "on Sunday", "in
+   * September". These keep their gloss anywhere.
+   */
+  capitalised?: boolean
 }

@@ -149,7 +149,8 @@ def curated_glosses():
     with open(CURATED_PATH, encoding='utf-8') as f:
         source = f.read()
     source = source[: source.index('const GENERATED_GLOSS_ENTRIES')]
-    return dict(re.findall(r"word: '([a-z]+)',\s*gloss: '([^']+)'", source))
+    return dict(
+        re.findall(r"word: '([a-z]+)',[^}]*?gloss: '([^']+)'", source))
 
 
 def sense_lines(translation: str):

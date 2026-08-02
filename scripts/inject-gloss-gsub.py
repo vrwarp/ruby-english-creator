@@ -179,7 +179,10 @@ def build_chunk_lookups(
             target = res.get(parse_codepoint(entry[key]), f"{word}.{key}")
             if seq and target:
                 ligatures[tuple(seq)] = target
-                if key == "lower":
+                # The mid-sentence guard dispatches into lower_ligatures, so
+                # a title-case form only survives there if the word is
+                # capitalised wherever it appears — Sunday, September.
+                if key == "lower" or entry.get("capitalised"):
                     lower_ligatures[tuple(seq)] = target
                 added = True
         if not added:

@@ -107,8 +107,11 @@ def main() -> None:
          [gid_for(december["title"])], [gid_for(december["lower"])]),
         ("title-case still ligates after a full stop", "It came. December",
          [gid_for(december["title"])], []),
-        ("mid-sentence capital is a name, not a word", "in December",
-         [], [gid_for(december["title"]), gid_for(december["lower"])]),
+        # A month is capitalised wherever it appears, so the guard exempts it.
+        ("mid-sentence month keeps its gloss", "in December",
+         [gid_for(december["title"])], []),
+        ("mid-sentence capital is a name, not a word", "the Love",
+         [], [gid_for(love["title"]), gid_for(love["lower"])]),
         ("lowercase is unaffected mid-sentence", "in love",
          [gid_for(love["lower"])], []),
         ("contraction stem stays plain", "the sun's",

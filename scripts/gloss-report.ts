@@ -72,7 +72,12 @@ export function report(
       const alternate = entry.alternates?.find(
         (candidate) => candidate.before === previousWord,
       )
-      if (options.sentenceCase && isCapitalised && !atSentenceStart) {
+      if (
+        options.sentenceCase &&
+        isCapitalised &&
+        !atSentenceStart &&
+        !entry.capitalised
+      ) {
         token.suppressed = 'mid-sentence capital'
       } else if (lower.endsWith('n') && beforeApostrophe) {
         token.suppressed = 'contraction stem'

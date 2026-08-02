@@ -3112,10 +3112,6 @@
     "gloss": "地图"
   },
   {
-    "word": "extra",
-    "gloss": "额外的事物"
-  },
-  {
     "word": "session",
     "gloss": "期间"
   },
@@ -4460,10 +4456,6 @@
     "gloss": "电缆"
   },
   {
-    "word": "expose",
-    "gloss": "揭穿"
-  },
-  {
     "word": "rural",
     "gloss": "乡下的"
   },
@@ -4626,10 +4618,6 @@
   {
     "word": "anne",
     "gloss": "安妮"
-  },
-  {
-    "word": "guilty",
-    "gloss": "犯罪的"
   },
   {
     "word": "acquire",
@@ -4862,10 +4850,6 @@
   {
     "word": "library",
     "gloss": "图书馆"
-  },
-  {
-    "word": "agenda",
-    "gloss": "日常工作事项"
   },
   {
     "word": "recover",
@@ -5418,10 +5402,6 @@
   {
     "word": "dominate",
     "gloss": "支配"
-  },
-  {
-    "word": "previously",
-    "gloss": "先"
   },
   {
     "word": "whenever",
@@ -9292,10 +9272,6 @@
     "gloss": "失业"
   },
   {
-    "word": "fold",
-    "gloss": "折层"
-  },
-  {
     "word": "rumour",
     "gloss": "谣言"
   },
@@ -9712,10 +9688,6 @@
     "gloss": "跳跃"
   },
   {
-    "word": "curtain",
-    "gloss": "帐"
-  },
-  {
     "word": "wrist",
     "gloss": "手腕"
   },
@@ -9814,10 +9786,6 @@
   {
     "word": "peaceful",
     "gloss": "平静的"
-  },
-  {
-    "word": "replacement",
-    "gloss": "归还"
   },
   {
     "word": "innovation",
@@ -21784,10 +21752,6 @@
     "gloss": "激发感情的"
   },
   {
-    "word": "batter",
-    "gloss": "连续猛打"
-  },
-  {
     "word": "dart",
     "gloss": "飞镖"
   },
@@ -23670,10 +23634,6 @@
   {
     "word": "psyche",
     "gloss": "灵魂"
-  },
-  {
-    "word": "residual",
-    "gloss": "残渣的"
   },
   {
     "word": "rolls",
@@ -39728,20 +39688,16 @@
     "gloss": "小"
   },
   {
-    "word": "numbers",
-    "gloss": "数"
-  },
-  {
     "word": "numbered",
-    "gloss": "数"
+    "gloss": "数字"
   },
   {
     "word": "numbering",
-    "gloss": "数"
+    "gloss": "数字"
   },
   {
     "word": "numbs",
-    "gloss": "数"
+    "gloss": "数字"
   },
   {
     "word": "offing",
@@ -45964,10 +45920,6 @@
     "gloss": "缺乏"
   },
   {
-    "word": "icing",
-    "gloss": "冰"
-  },
-  {
     "word": "ices",
     "gloss": "冰"
   },
@@ -50664,16 +50616,12 @@
     "gloss": "缚住"
   },
   {
-    "word": "exposed",
-    "gloss": "揭穿"
-  },
-  {
     "word": "exposing",
-    "gloss": "揭穿"
+    "gloss": "暴露"
   },
   {
     "word": "exposes",
-    "gloss": "揭穿"
+    "gloss": "暴露"
   },
   {
     "word": "narrower",
@@ -51286,6 +51234,10 @@
   {
     "word": "libraries",
     "gloss": "图书馆"
+  },
+  {
+    "word": "agendas",
+    "gloss": "议程"
   },
   {
     "word": "recovered",
@@ -58441,7 +58393,7 @@
   },
   {
     "word": "folds",
-    "gloss": "折层"
+    "gloss": "折叠"
   },
   {
     "word": "folding",
@@ -59144,16 +59096,12 @@
     "gloss": "跳跃"
   },
   {
-    "word": "curtains",
-    "gloss": "帐"
-  },
-  {
     "word": "curtained",
-    "gloss": "装帘子于"
+    "gloss": "窗帘"
   },
   {
     "word": "curtaining",
-    "gloss": "装帘子于"
+    "gloss": "窗帘"
   },
   {
     "word": "wrists",
@@ -59293,7 +59241,7 @@
   },
   {
     "word": "replacements",
-    "gloss": "归还"
+    "gloss": "替换"
   },
   {
     "word": "innovations",
@@ -75461,15 +75409,15 @@
   },
   {
     "word": "battered",
-    "gloss": "连续猛打"
+    "gloss": "面糊"
   },
   {
     "word": "battering",
-    "gloss": "连续猛打"
+    "gloss": "面糊"
   },
   {
     "word": "batters",
-    "gloss": "连续猛打"
+    "gloss": "面糊"
   },
   {
     "word": "darted",
@@ -84462,10 +84410,6 @@
   {
     "word": "numbing",
     "gloss": "麻木"
-  },
-  {
-    "word": "number",
-    "gloss": "麻木的"
   },
   {
     "word": "fridges",

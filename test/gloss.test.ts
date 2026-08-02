@@ -149,6 +149,28 @@ describe('gloss dataset', () => {
     expect(glosses.get('fix')).toBe('修理')
   })
 
+  test('always-capitalised words are marked as such', () => {
+    // The font reads a mid-sentence capital as a proper name and leaves it
+    // plain. Months and weekdays are capitals everywhere, so without the flag
+    // "on Sunday" and "in September" would silently lose their gloss.
+    const flagged = new Set(
+      CURATED_GLOSS_ENTRIES.filter((entry) => entry.capitalised).map(
+        (entry) => entry.word,
+      ),
+    )
+    for (const word of [
+      'sunday',
+      'saturday',
+      'january',
+      'september',
+      'december',
+    ]) {
+      expect(flagged.has(word)).toBe(true)
+    }
+    // And nothing that is an ordinary lowercase word carries it.
+    expect(flagged.has('bank')).toBe(false)
+  })
+
   test('alternate contexts reference vocabulary words', () => {
     // Context words must be entries themselves so the trigger still matches
     // after the context word has been ligated by its own lookup.
