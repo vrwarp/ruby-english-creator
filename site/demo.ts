@@ -12,7 +12,9 @@ const SAMPLES = [
   'I love music and the mountains',
   'river bank / bank / hot spring / spring',
   'lovely clove sunday someone',
-  'Praise God with joy and singing',
+  // The guards, visible: a name mid-sentence stays plain, a month does not,
+  // and "don" is not a word here.
+  "We don't open the Blue Door on Sunday",
   'The ancient scientists discovered that knowledge requires patience',
 ]
 

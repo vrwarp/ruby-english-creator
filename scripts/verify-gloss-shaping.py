@@ -2,8 +2,9 @@
 """
 Shape real text with HarfBuzz against the built English gloss font and assert
 that the GSUB calt rules behave: vocabulary words ligate into their composite
-glyphs, boundary guards stop substring matches, and context rules pick the
-right sense (river bank → 河岸, hot spring → 温泉).
+glyphs, boundary guards stop substring matches, mid-sentence capitals and
+contraction stems stay plain, and context rules pick the right sense
+(river bank → 河岸, hot spring → 温泉).
 
 Usage:
     python3 scripts/verify-gloss-shaping.py <font.ttf> <gloss-map.json>
@@ -102,8 +103,25 @@ def main() -> None:
         ("compound beats its parts", "someone",
          [gid_for(someone["lower"])],
          [gid_for(some["lower"]), gid_for(one["lower"])]),
-        ("title-case month", "December",
+        ("title-case month at a sentence start", "December",
          [gid_for(december["title"])], [gid_for(december["lower"])]),
+        ("title-case still ligates after a full stop", "It came. December",
+         [gid_for(december["title"])], []),
+        # A month is capitalised wherever it appears, so the guard exempts it.
+        ("mid-sentence month keeps its gloss", "in December",
+         [gid_for(december["title"])], []),
+        ("mid-sentence capital is a name, not a word", "the Love",
+         [], [gid_for(love["title"]), gid_for(love["lower"])]),
+        # The guard's backtrack has to recognise an already-ligated word:
+        # "music" is a composite by the time "Love" is considered.
+        ("still a name after a glossed word", "music Love",
+         [gid_for(music["lower"])], [gid_for(love["title"])]),
+        ("lowercase is unaffected mid-sentence", "in love",
+         [gid_for(love["lower"])], []),
+        ("contraction stem stays plain", "the sun's",
+         [], [gid_for(sun["lower"]), gid_for(sun["title"])]),
+        ("the same word still ligates unquoted", "the sun rose",
+         [gid_for(sun["lower"])], []),
         ("parts still ligate alone", "some day",
          [gid_for(some["lower"]), gid_for(day["lower"])], []),
     ]

@@ -23,9 +23,7 @@
     "heuristic. Both scripts/generate-gloss-data.py and test/gloss.test.ts read",
     "it, so the vocabulary cannot reacquire these words on a regeneration."
   ],
-
   "articles": ["a", "an", "the"],
-
   "prepositions": [
     "of",
     "in",
@@ -80,7 +78,6 @@
     "atop",
     "versus"
   ],
-
   "auxiliaries and copulas": [
     "be",
     "am",
@@ -100,7 +97,6 @@
     "had",
     "having"
   ],
-
   "modals": [
     "will",
     "would",
@@ -113,7 +109,6 @@
     "must",
     "ought"
   ],
-
   "coordinators and complementizers": [
     "and",
     "or",
@@ -126,9 +121,12 @@
     "which",
     "whereas",
     "whom",
-    "whose"
+    "whose",
+    "either",
+    "neither",
+    "while",
+    "whilst"
   ],
-
   "verb particles and discourse markers": [
     "up",
     "down",
@@ -140,5 +138,31 @@
     "such",
     "there",
     "then"
+  ],
+  "interjections and fillers": [
+    "oh",
+    "ah",
+    "eh",
+    "um",
+    "uh",
+    "huh",
+    "hey",
+    "ho",
+    "hm",
+    "hmm",
+    "yea",
+    "aye",
+    "er",
+    "yeah",
+    "yep",
+    "nah",
+    "wow",
+    "ooh",
+    "mhm",
+    "ha",
+    "aha",
+    "ugh",
+    "ouch",
+    "yay"
   ]
 }

@@ -12,8 +12,8 @@ the font draws:        爱   音乐
 
 Ruby annotation normally runs the other way — a phonetic reading above a
 Chinese character. This inverts it: the _base_ text is English and the
-_annotation_ is Chinese, so a Chinese reader can follow English text (worship
-slides, subtitles, classroom handouts) with the meaning riding above the line.
+_annotation_ is Chinese, so a Chinese reader can follow English text (news,
+subtitles, classroom handouts) with the meaning riding above the line.
 No markup, no per-word `<ruby>` tags, no runtime — the annotation lives inside
 the font file, so it survives anywhere a font does.
 
@@ -100,7 +100,7 @@ npm run verify:shaping
 
 Then open `build/preview.html` in a browser to see the substitutions live.
 
-The whole thing takes about two minutes for the full 25,414-word vocabulary,
+The whole thing takes about two minutes for the full 24,647-word vocabulary,
 almost all of it in the GSUB stage. To iterate faster on layout or rules,
 build the curated subset — a few seconds, and it covers every case the shaping
 check exercises:
@@ -118,6 +118,7 @@ npm run build:font -- --vocabulary curated
 | `--glossFont`  | Droid Sans Fallback    | Font the Chinese gloss is drawn from       |
 | `--out`        | `build/`               | Output directory                           |
 | `--vocabulary` | `full`                 | `full` or `curated` (fast iteration build) |
+| `--overlay`    | `none`                 | `worship` re-glosses the register's words  |
 | `--limit`      | —                      | Cap the vocabulary at N words              |
 
 Glyph proportions — gloss size, the gap above the word, side padding — live in
@@ -131,11 +132,14 @@ type.
 
 ## Vocabulary
 
-~25.4k surface forms in two layers:
+~24.6k surface forms in two layers:
 
-- **Curated** (`src/gloss-data.ts`, 793 entries): hand-checked glosses for the
-  highest-frequency words plus worship vocabulary, and all polysemy
-  alternates. Always wins on conflicts.
+- **Curated** (`src/gloss-data.ts`, ~1,100 entries): hand-checked glosses for
+  the highest-frequency words, and all polysemy alternates. Always wins on
+  conflicts. ECDICT's first sense is a dictionary's first sense, not the
+  reading a page of English wants — it leads "natural" with 白痴, "medical"
+  with 医生, "current" with 涌流 — and those mistakes cluster in the commonest
+  words, so the frequency head is checked by hand.
 - **Generated** (`src/gloss-generated.json`, committed): a 9th-grade reading
   vocabulary distilled from [ECDICT](https://github.com/skywind3000/ECDICT)
   (MIT) — all `zk`/`gk`/`cet4` graded lemmas with a usable pure-Han gloss,
@@ -154,7 +158,39 @@ npm run generate-data   # auto-downloads the ~66 MB ecdict.csv into data/english
 
 Adding a word by hand means adding an entry to `CURATED_GLOSS_ENTRIES` in
 `src/gloss-data.ts`; the authoring rules are documented there and enforced by
-`test/gloss.test.ts`.
+`test/gloss.test.ts`. Inflections inherit a curated correction, because
+Chinese does not inflect — fixing `grow` fixes grew, grown and growing.
+
+To see what the font would do to a passage without building one:
+
+```bash
+npm run report -- --file some-article.txt
+```
+
+It prints the shaped result — which words ligate, which sense each one gets,
+which fall through as plain English, and which characters have no glyph at
+all. This is how the glosses above were found to be wrong in the first place.
+
+### Registers
+
+Church English is a register, not a vocabulary: its words are ordinary English
+words carrying senses a general dictionary does not lead with. "Rest" is 安息,
+not 休息; "the Word" is 话语, not 词语; "grace" is 恩典, not 优雅. Glossing a
+hymn sheet from the general dictionary produces fluent nonsense, and glossing a
+news article from the church one is worse — a story about a judge becomes a
+story about judgement day.
+
+So the register is a layer. The default dictionary holds the everyday sense of
+each of these words and
+[`src/gloss-overlay-worship.ts`](src/gloss-overlay-worship.ts) replaces them:
+
+```bash
+npm run build:font -- --overlay worship
+```
+
+The creator page has the same switch as a checkbox. Words with no everyday
+competitor (jesus, hallelujah, apostle, psalm) are in the main dictionary,
+where they do no harm.
 
 ### What is deliberately not glossed
 
@@ -172,6 +208,19 @@ Words that carry meaning stay glossed even when they are short and frequent:
 pronouns (他/我们), question words, negation (`not` → 不), demonstratives,
 quantifiers, time and frequency adverbs, and subordinators with a stable
 equivalent (`because` → 因为).
+
+Two more things stay plain, decided by the shaping rules rather than the
+dictionary:
+
+- **A capital in the middle of a sentence**, which in English is a name.
+  "In one of Twin Falls busiest commercial areas" glossed the place as
+  双胞胎中一人 倒下 — a twin, and a fall. A capital after a full stop still
+  glosses, and months and weekdays are exempt (they are capitals everywhere,
+  and "on Sunday" is exactly what a reader wants glossed). Build with
+  `--no-sentence-case` on the GSUB step for a document set in Title Case.
+- **The stem of an n't contraction**: "don't" was glossing its first three
+  letters as 西班牙贵族, a Spanish nobleman. The cost is that words ending in
+  n lose their possessive gloss — "the man's hat" leaves "man" plain.
 
 ### How good are the generated glosses?
 

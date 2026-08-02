@@ -13,6 +13,7 @@
     "build:gsub": "python3 scripts/inject-gloss-gsub.py build/english-gloss.ttf build/gloss-map.json",
     "verify:shaping": "python3 scripts/verify-gloss-shaping.py build/english-gloss.ttf build/gloss-map.json",
     "generate-data": "python3 scripts/generate-gloss-data.py",
+    "report": "tsx scripts/gloss-report.ts",
     "prepare:site": "tsx scripts/prepare-site.js",
     "dev:site": "npm run prepare:site && vite site",
     "build:site": "npm run prepare:site && vite build site",

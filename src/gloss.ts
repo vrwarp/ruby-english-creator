@@ -217,6 +217,8 @@ export interface GlossMapEntry {
   lower: string
   title: string
   alternates: GlossMapAlternate[]
+  /** Exempt from the mid-sentence-capital guard — see GlossEntry. */
+  capitalised?: boolean
 }
 
 export interface GlossPlan {
@@ -265,7 +267,14 @@ export function buildGlossPlan(entries: GlossEntry[]): GlossPlan {
         title: claim(titleCase(entry.word), alt.gloss),
       }),
     )
-    map.push({ word: entry.word, gloss: entry.gloss, lower, title, alternates })
+    map.push({
+      word: entry.word,
+      gloss: entry.gloss,
+      lower,
+      title,
+      alternates,
+      ...(entry.capitalised ? { capitalised: true } : {}),
+    })
   }
 
   return { jobs, map }

@@ -75,17 +75,17 @@ therefore gets extra sidebearing instead of an overlapping neighbour.
 
 ## Why word glyphs are composites
 
-The naive build draws each word as its own outline: 51,083 glyphs, every one
+The naive build draws each word as its own outline: 52,344 glyphs, every one
 carrying full copies of the letters and hanzi it shows. That is enormously
-redundant, because the vocabulary is mostly variations on itself — 14,557 of
-the 24,621 generated entries are inflected forms, so "science", "scientist",
+redundant, because the vocabulary is mostly variations on itself — 13,951 of
+the 23,536 generated entries are inflected forms, so "science", "scientist",
 "scientists" and "scientific" each redraw the same shapes, and every word
 exists twice over for its title-case variant.
 
 So the font is built in two layers:
 
 - **Components**: one glyph per ASCII character and one per distinct hanzi.
-  The full dictionary needs 2,917 of them. Hanzi components are drawn at gloss
+  The full dictionary needs 2,922 of them. Hanzi components are drawn at gloss
   size on the shared baseline and parked in supplementary PUA-B while the
   build runs; `build-composites.py` unmaps them once the words reference them.
 - **Word glyphs**: TrueType composites, i.e. lists of `(component, dx, dy)`
@@ -95,7 +95,7 @@ The effect on the full vocabulary:
 
 |               |      Outlines per word | Composites |
 | :------------ | ---------------------: | ---------: |
-| TTF           |                  54 MB |     7.8 MB |
+| TTF           |                  54 MB |     8.0 MB |
 | WOFF2         |    3.0 MB (unloadable) |     1.4 MB |
 | Compose stage | ~15 min, 360 MB of SVG |        4 s |
 
@@ -105,7 +105,7 @@ carry every surface form separately (GSUB cannot stem, so it has to).
 
 The size collapse also retired a real constraint: the 54 MB build could not
 ship as WOFF2 at all, because browsers refuse to decompress one larger than
-30 MB expanded (`Failed to convert WOFF 2.0 font to SFNT`). At 7.8 MB the
+30 MB expanded (`Failed to convert WOFF 2.0 font to SFNT`). At 8.0 MB the
 whole vocabulary fits comfortably, so there is one font rather than a desktop
 build and a cut-down web build.
 
@@ -163,6 +163,13 @@ gates it:
   positions are ever considered;
 - a **post-guard** per word rejects a match followed by a letter, so `sunday`
   is not read as `sun` + `day`;
+- a **mid-sentence guard** per word dispatches into a second, lowercase-only
+  ligature lookup when the backtrack reads [space, letter], so a capital in
+  the middle of a sentence — which in English is a name — finds no ligature
+  and stays plain. Its backtrack counts an already-ligated composite as a
+  letter, because by the time `Twin` is considered, `called` is a composite;
+- an **apostrophe guard** on words ending in n, because every English 't
+  contraction is an n't and `don't` was glossing `don` as 西班牙贵族;
 - rules are emitted longest-word-first, and within a class set the first
   matching rule wins, so compounds beat their parts.
 
@@ -186,8 +193,9 @@ Two halves, because the artifact is half data and half OpenType table:
   covers both rows, gloss ink clears the Latin baseline), and the font engine.
 - **`npm run verify:shaping`** covers what only a shaper can answer: does
   HarfBuzz actually produce the composite glyph for this sentence? It asserts
-  ligation, both guard directions, compound-beats-parts, title-case, and each
-  context sense.
+  ligation, both guard directions, compound-beats-parts, title-case, the
+  mid-sentence and apostrophe guards (and the month exemption from the
+  former), and each context sense.
 
 The shaping check runs against a curated-vocabulary build in CI (the full
 build is too slow for a per-PR job); `test/gloss.test.ts` asserts that every
