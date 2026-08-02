@@ -57,9 +57,13 @@ ECDICT_URL = (
 )
 
 GRADE_TAGS = {'zk', 'gk', 'cet4'}
-# Untagged words at or above this corpus-frequency rank are included too;
-# they must have 3+ letters (two-letter corpus noise like "el"/"da" ranks
-# deceptively high).
+# Untagged words at or above this corpus-frequency rank are included too.
+# The length floor is 4: corpus frequency ranks three-letter noise
+# deceptively high, and at three letters it is almost all first names (tom,
+# amy, jed), acronyms (ceo, gop, dos) and clipped senses (los → 视线, mes →
+# 我). Anything genuinely useful at that length — sun, day, car — is on a
+# graded word list and comes in that way instead.
+FREQ_FALLBACK_MIN_LETTERS = 4
 FREQ_FALLBACK_RANK = 12000
 MAX_GLOSS_LEN = 6
 WORD_RE = re.compile(r'^[a-z]{2,20}$')
@@ -79,6 +83,11 @@ FUNCTION_WORDS_PATH = os.path.join(ROOT, 'src', 'function-words.json')
 # Forms whose competing senses are both too common for a fixed gloss to be
 # safe. ("may"/"march": lowercase is the auxiliary/verb, not the month.)
 AMBIGUOUS = {'march', 'may', 'lives', 'left', 'wont'}
+
+# ECDICT's exchange field invents plurals for the pronouns — s:mes for "me",
+# s:hims for "him" — and the curated pronoun glosses then propagate onto
+# them. They are not English words.
+AMBIGUOUS |= {'mes', 'hims', 'thems', 'yous', 'wes', 'shes', 'hes'}
 
 
 def function_words():
@@ -330,7 +339,10 @@ def main():
             if not WORD_RE.fullmatch(word):
                 continue
             graded = bool(tags & GRADE_TAGS)
-            frequent = len(word) >= 3 and frequency(row) <= FREQ_FALLBACK_RANK
+            frequent = (
+                len(word) >= FREQ_FALLBACK_MIN_LETTERS
+                and frequency(row) <= FREQ_FALLBACK_RANK
+            )
             if not graded and not frequent:
                 continue
             translation = row.get('translation') or ''
@@ -355,7 +367,12 @@ def main():
             # (Only where the shape agrees: a curated 好的 for "fine" must not
             # become the gloss of the verb "fined".)
             override = curated.get(word)
+            # A function word's inflections are grammar too: ECDICT lists
+            # s:mes for "me", and 我 over "mes" is nobody's idea of English.
             forms = []
+            if word in excluded:
+                lemmas.append((frequency(row), word, gloss, [], weak))
+                continue
             for form, form_part in inflected_forms(row.get('exchange') or ''):
                 inherited = (
                     override
