@@ -360,10 +360,6 @@
     "gloss": "经历"
   },
   {
-    "word": "local",
-    "gloss": "地方性的"
-  },
-  {
     "word": "kill",
     "gloss": "杀"
   },
@@ -1400,10 +1396,6 @@
     "gloss": "传统的"
   },
   {
-    "word": "reveal",
-    "gloss": "露出"
-  },
-  {
     "word": "direction",
     "gloss": "方向"
   },
@@ -1428,20 +1420,12 @@
     "gloss": "痛苦"
   },
   {
-    "word": "apply",
-    "gloss": "涂"
-  },
-  {
     "word": "measure",
     "gloss": "尺寸"
   },
   {
     "word": "shake",
     "gloss": "摇动"
-  },
-  {
-    "word": "fly",
-    "gloss": "苍蝇"
   },
   {
     "word": "interview",
@@ -1470,10 +1454,6 @@
   {
     "word": "perform",
     "gloss": "进行"
-  },
-  {
-    "word": "weight",
-    "gloss": "重"
   },
   {
     "word": "discover",
@@ -1528,16 +1508,8 @@
     "gloss": "提到"
   },
   {
-    "word": "range",
-    "gloss": "排"
-  },
-  {
     "word": "edge",
     "gloss": "边缘"
-  },
-  {
-    "word": "specific",
-    "gloss": "特效药"
   },
   {
     "word": "writer",
@@ -1716,10 +1688,6 @@
     "gloss": "实在"
   },
   {
-    "word": "coach",
-    "gloss": "四轮大马车"
-  },
-  {
     "word": "yard",
     "gloss": "码"
   },
@@ -1846,10 +1814,6 @@
   {
     "word": "vote",
     "gloss": "投票"
-  },
-  {
-    "word": "relate",
-    "gloss": "讲"
   },
   {
     "word": "travel",
@@ -2036,20 +2000,12 @@
     "gloss": "伤害"
   },
   {
-    "word": "species",
-    "gloss": "种"
-  },
-  {
     "word": "immediately",
     "gloss": "直接地"
   },
   {
     "word": "track",
     "gloss": "轨迹"
-  },
-  {
-    "word": "basic",
-    "gloss": "基本原理"
   },
   {
     "word": "strike",
@@ -2148,10 +2104,6 @@
     "gloss": "研究人员"
   },
   {
-    "word": "press",
-    "gloss": "压"
-  },
-  {
     "word": "conflict",
     "gloss": "战斗"
   },
@@ -2186,10 +2138,6 @@
   {
     "word": "weekend",
     "gloss": "周末"
-  },
-  {
-    "word": "dozen",
-    "gloss": "打"
   },
   {
     "word": "possibility",
@@ -2244,20 +2192,12 @@
     "gloss": "孔"
   },
   {
-    "word": "element",
-    "gloss": "元件"
-  },
-  {
     "word": "status",
     "gloss": "状态"
   },
   {
     "word": "vision",
     "gloss": "视觉"
-  },
-  {
-    "word": "normal",
-    "gloss": "常态"
   },
   {
     "word": "solution",
@@ -2298,10 +2238,6 @@
   {
     "word": "truck",
     "gloss": "卡车"
-  },
-  {
-    "word": "handle",
-    "gloss": "柄"
   },
   {
     "word": "survey",
@@ -2348,16 +2284,8 @@
     "gloss": "农场"
   },
   {
-    "word": "potential",
-    "gloss": "潜在性"
-  },
-  {
     "word": "presence",
     "gloss": "出席"
-  },
-  {
-    "word": "independent",
-    "gloss": "独立自主者"
   },
   {
     "word": "district",
@@ -2378,10 +2306,6 @@
   {
     "word": "express",
     "gloss": "快车"
-  },
-  {
-    "word": "apartment",
-    "gloss": "房间"
   },
   {
     "word": "previous",
@@ -2536,10 +2460,6 @@
     "gloss": "头衔"
   },
   {
-    "word": "mostly",
-    "gloss": "大概"
-  },
-  {
     "word": "lesson",
     "gloss": "课"
   },
@@ -2634,10 +2554,6 @@
   {
     "word": "failure",
     "gloss": "失败"
-  },
-  {
-    "word": "comment",
-    "gloss": "注解"
   },
   {
     "word": "affair",
@@ -2760,10 +2676,6 @@
     "gloss": "否认"
   },
   {
-    "word": "apparently",
-    "gloss": "表面上"
-  },
-  {
     "word": "slightly",
     "gloss": "些微地"
   },
@@ -2774,10 +2686,6 @@
   {
     "word": "suit",
     "gloss": "套装"
-  },
-  {
-    "word": "perspective",
-    "gloss": "远景"
   },
   {
     "word": "blow",
@@ -2896,10 +2804,6 @@
     "gloss": "学院的"
   },
   {
-    "word": "negative",
-    "gloss": "否定"
-  },
-  {
     "word": "historical",
     "gloss": "历史的"
   },
@@ -2910,10 +2814,6 @@
   {
     "word": "tour",
     "gloss": "旅游"
-  },
-  {
-    "word": "depend",
-    "gloss": "靠"
   },
   {
     "word": "grab",
@@ -2972,10 +2872,6 @@
     "gloss": "适当的"
   },
   {
-    "word": "supply",
-    "gloss": "补给"
-  },
-  {
     "word": "fully",
     "gloss": "十分地"
   },
@@ -2998,10 +2894,6 @@
   {
     "word": "democracy",
     "gloss": "民主政治"
-  },
-  {
-    "word": "primary",
-    "gloss": "最主要者"
   },
   {
     "word": "circle",
@@ -3044,10 +2936,6 @@
     "gloss": "同事"
   },
   {
-    "word": "application",
-    "gloss": "应用"
-  },
-  {
     "word": "lean",
     "gloss": "瘦肉"
   },
@@ -3066,10 +2954,6 @@
   {
     "word": "tall",
     "gloss": "高的"
-  },
-  {
-    "word": "plate",
-    "gloss": "碟"
   },
   {
     "word": "hate",
@@ -3296,10 +3180,6 @@
     "gloss": "不可能的"
   },
   {
-    "word": "panel",
-    "gloss": "嵌板"
-  },
-  {
     "word": "mom",
     "gloss": "妈妈"
   },
@@ -3318,10 +3198,6 @@
   {
     "word": "presidential",
     "gloss": "总统制的"
-  },
-  {
-    "word": "commitment",
-    "gloss": "委托"
   },
   {
     "word": "emotional",
@@ -3636,10 +3512,6 @@
     "gloss": "紧急状况"
   },
   {
-    "word": "unique",
-    "gloss": "独一无二的"
-  },
-  {
     "word": "internal",
     "gloss": "内在的"
   },
@@ -3660,10 +3532,6 @@
     "gloss": "内容"
   },
   {
-    "word": "select",
-    "gloss": "挑选出来的"
-  },
-  {
     "word": "nose",
     "gloss": "鼻子"
   },
@@ -3682,10 +3550,6 @@
   {
     "word": "bottle",
     "gloss": "瓶子"
-  },
-  {
-    "word": "hardly",
-    "gloss": "刚刚"
   },
   {
     "word": "launch",
@@ -3800,10 +3664,6 @@
     "gloss": "政客"
   },
   {
-    "word": "steal",
-    "gloss": "剽窃"
-  },
-  {
     "word": "pursue",
     "gloss": "追赶"
   },
@@ -3868,20 +3728,12 @@
     "gloss": "发狂的"
   },
   {
-    "word": "significantly",
-    "gloss": "值得注目地"
-  },
-  {
     "word": "chain",
     "gloss": "链"
   },
   {
     "word": "combination",
     "gloss": "组合"
-  },
-  {
-    "word": "frequently",
-    "gloss": "频繁"
   },
   {
     "word": "governor",
@@ -3920,10 +3772,6 @@
     "gloss": "移动"
   },
   {
-    "word": "gender",
-    "gloss": "性"
-  },
-  {
     "word": "solve",
     "gloss": "解决"
   },
@@ -3940,10 +3788,6 @@
     "gloss": "碗"
   },
   {
-    "word": "equal",
-    "gloss": "对手"
-  },
-  {
     "word": "frame",
     "gloss": "框"
   },
@@ -3954,10 +3798,6 @@
   {
     "word": "typical",
     "gloss": "典型的"
-  },
-  {
-    "word": "except",
-    "gloss": "除"
   },
   {
     "word": "eliminate",
@@ -3998,10 +3838,6 @@
   {
     "word": "regime",
     "gloss": "政权"
-  },
-  {
-    "word": "division",
-    "gloss": "分"
   },
   {
     "word": "fix",
@@ -4046,10 +3882,6 @@
   {
     "word": "topic",
     "gloss": "主题"
-  },
-  {
-    "word": "variable",
-    "gloss": "变数"
   },
   {
     "word": "telephone",
@@ -4200,10 +4032,6 @@
     "gloss": "胜利者"
   },
   {
-    "word": "volume",
-    "gloss": "册"
-  },
-  {
     "word": "fashion",
     "gloss": "流行"
   },
@@ -4272,10 +4100,6 @@
     "gloss": "分开"
   },
   {
-    "word": "initial",
-    "gloss": "字首"
-  },
-  {
     "word": "terrible",
     "gloss": "可怕的"
   },
@@ -4288,16 +4112,8 @@
     "gloss": "路径"
   },
   {
-    "word": "contemporary",
-    "gloss": "同时代的人"
-  },
-  {
     "word": "multiple",
     "gloss": "倍数"
-  },
-  {
-    "word": "essential",
-    "gloss": "要素"
   },
   {
     "word": "league",
@@ -4412,16 +4228,8 @@
     "gloss": "实验"
   },
   {
-    "word": "definitely",
-    "gloss": "明确无疑地"
-  },
-  {
     "word": "bomb",
     "gloss": "炸弹"
-  },
-  {
-    "word": "liberal",
-    "gloss": "自由主义者"
   },
   {
     "word": "enormous",
@@ -4484,10 +4292,6 @@
     "gloss": "帽子"
   },
   {
-    "word": "unfortunately",
-    "gloss": "恐怕"
-  },
-  {
     "word": "legislation",
     "gloss": "立法"
   },
@@ -4498,10 +4302,6 @@
   {
     "word": "celebrate",
     "gloss": "庆祝"
-  },
-  {
-    "word": "achievement",
-    "gloss": "完成"
   },
   {
     "word": "brian",
@@ -4588,10 +4388,6 @@
     "gloss": "半升音调"
   },
   {
-    "word": "creative",
-    "gloss": "有创造力的"
-  },
-  {
     "word": "lower",
     "gloss": "低的"
   },
@@ -4650,10 +4446,6 @@
   {
     "word": "hi",
     "gloss": "喂"
-  },
-  {
-    "word": "alternative",
-    "gloss": "两者择一"
   },
   {
     "word": "column",
@@ -4726,10 +4518,6 @@
   {
     "word": "jim",
     "gloss": "吉姆"
-  },
-  {
-    "word": "musical",
-    "gloss": "音乐片"
   },
   {
     "word": "journalist",
@@ -4880,10 +4668,6 @@
     "gloss": "费用"
   },
   {
-    "word": "initiative",
-    "gloss": "主动行动"
-  },
-  {
     "word": "diet",
     "gloss": "日常饮食"
   },
@@ -4956,16 +4740,8 @@
     "gloss": "自行车"
   },
   {
-    "word": "perceive",
-    "gloss": "感觉"
-  },
-  {
     "word": "comparison",
     "gloss": "比较"
-  },
-  {
-    "word": "settlement",
-    "gloss": "安顿"
   },
   {
     "word": "layer",
@@ -5308,10 +5084,6 @@
     "gloss": "志愿者"
   },
   {
-    "word": "implement",
-    "gloss": "工具"
-  },
-  {
     "word": "essentially",
     "gloss": "本质上"
   },
@@ -5396,10 +5168,6 @@
     "gloss": "汁"
   },
   {
-    "word": "involvement",
-    "gloss": "卷入"
-  },
-  {
     "word": "dominate",
     "gloss": "支配"
   },
@@ -5438,10 +5206,6 @@
   {
     "word": "championship",
     "gloss": "冠军身份"
-  },
-  {
-    "word": "fundamental",
-    "gloss": "基本原理"
   },
   {
     "word": "severe",
@@ -5520,24 +5284,12 @@
     "gloss": "豆子"
   },
   {
-    "word": "creature",
-    "gloss": "人"
-  },
-  {
     "word": "evaluation",
     "gloss": "评估"
   },
   {
     "word": "commander",
     "gloss": "司令官"
-  },
-  {
-    "word": "digital",
-    "gloss": "数字显示的"
-  },
-  {
-    "word": "arrangement",
-    "gloss": "排列"
   },
   {
     "word": "concentrate",
@@ -5604,10 +5356,6 @@
     "gloss": "运输"
   },
   {
-    "word": "twin",
-    "gloss": "双胞胎中一人"
-  },
-  {
     "word": "command",
     "gloss": "命令"
   },
@@ -5636,10 +5384,6 @@
     "gloss": "运气"
   },
   {
-    "word": "constant",
-    "gloss": "常数"
-  },
-  {
     "word": "clinic",
     "gloss": "诊所"
   },
@@ -5658,10 +5402,6 @@
   {
     "word": "capable",
     "gloss": "有能力的"
-  },
-  {
-    "word": "nervous",
-    "gloss": "神经紧张的"
   },
   {
     "word": "tourist",
@@ -5956,10 +5696,6 @@
     "gloss": "无虑的"
   },
   {
-    "word": "historic",
-    "gloss": "历史上著名的"
-  },
-  {
     "word": "buck",
     "gloss": "元"
   },
@@ -5990,10 +5726,6 @@
   {
     "word": "favor",
     "gloss": "好意"
-  },
-  {
-    "word": "apparent",
-    "gloss": "清晰可见的"
   },
   {
     "word": "stomach",
@@ -6292,10 +6024,6 @@
     "gloss": "纤维"
   },
   {
-    "word": "activist",
-    "gloss": "激进主义分子"
-  },
-  {
     "word": "snap",
     "gloss": "猛咬"
   },
@@ -6368,20 +6096,12 @@
     "gloss": "约翰逊"
   },
   {
-    "word": "classic",
-    "gloss": "古典作品"
-  },
-  {
     "word": "scott",
     "gloss": "斯科特"
   },
   {
     "word": "ben",
     "gloss": "内室"
-  },
-  {
-    "word": "chemical",
-    "gloss": "化学药品"
   },
   {
     "word": "label",
@@ -6476,10 +6196,6 @@
     "gloss": "等级"
   },
   {
-    "word": "super",
-    "gloss": "跑龙套角色"
-  },
-  {
     "word": "yield",
     "gloss": "生产量"
   },
@@ -6494,10 +6210,6 @@
   {
     "word": "survival",
     "gloss": "生存"
-  },
-  {
-    "word": "roughly",
-    "gloss": "概略地"
   },
   {
     "word": "bunch",
@@ -6658,10 +6370,6 @@
   {
     "word": "patrick",
     "gloss": "帕特里克"
-  },
-  {
-    "word": "cousin",
-    "gloss": "堂兄弟姊妹"
   },
   {
     "word": "initially",
@@ -6864,10 +6572,6 @@
     "gloss": "满足"
   },
   {
-    "word": "journal",
-    "gloss": "日记"
-  },
-  {
     "word": "lover",
     "gloss": "爱人"
   },
@@ -6894,10 +6598,6 @@
   {
     "word": "testify",
     "gloss": "证明"
-  },
-  {
-    "word": "newly",
-    "gloss": "重新"
   },
   {
     "word": "similarly",
@@ -7100,10 +6800,6 @@
     "gloss": "不久"
   },
   {
-    "word": "originally",
-    "gloss": "本来"
-  },
-  {
     "word": "considerable",
     "gloss": "相当的"
   },
@@ -7114,10 +6810,6 @@
   {
     "word": "prior",
     "gloss": "更重要的"
-  },
-  {
-    "word": "intellectual",
-    "gloss": "有知识者"
   },
   {
     "word": "anna",
@@ -7276,10 +6968,6 @@
     "gloss": "霍华德"
   },
   {
-    "word": "stable",
-    "gloss": "马房"
-  },
-  {
     "word": "introduction",
     "gloss": "介绍"
   },
@@ -7290,10 +6978,6 @@
   {
     "word": "dave",
     "gloss": "戴夫"
-  },
-  {
-    "word": "elderly",
-    "gloss": "过了中年的"
   },
   {
     "word": "representation",
@@ -7376,10 +7060,6 @@
     "gloss": "舒适"
   },
   {
-    "word": "radical",
-    "gloss": "激进分子"
-  },
-  {
     "word": "adapt",
     "gloss": "改编"
   },
@@ -7450,10 +7130,6 @@
   {
     "word": "buyer",
     "gloss": "买主"
-  },
-  {
-    "word": "vulnerable",
-    "gloss": "易受伤害的"
   },
   {
     "word": "garlic",
@@ -7780,10 +7456,6 @@
     "gloss": "林荫路"
   },
   {
-    "word": "derive",
-    "gloss": "得自"
-  },
-  {
     "word": "scandal",
     "gloss": "丑闻"
   },
@@ -7914,10 +7586,6 @@
   {
     "word": "controversial",
     "gloss": "争论的"
-  },
-  {
-    "word": "desperate",
-    "gloss": "不顾一切的"
   },
   {
     "word": "lifestyle",
@@ -8180,10 +7848,6 @@
     "gloss": "差别"
   },
   {
-    "word": "offensive",
-    "gloss": "令人不快的"
-  },
-  {
     "word": "boom",
     "gloss": "繁荣"
   },
@@ -8270,10 +7934,6 @@
   {
     "word": "cluster",
     "gloss": "串"
-  },
-  {
-    "word": "dependent",
-    "gloss": "依赖他人者"
   },
   {
     "word": "wound",
@@ -8428,10 +8088,6 @@
     "gloss": "挫折"
   },
   {
-    "word": "physically",
-    "gloss": "按自然规律"
-  },
-  {
     "word": "shore",
     "gloss": "海岸"
   },
@@ -8516,10 +8172,6 @@
     "gloss": "运送者"
   },
   {
-    "word": "frequent",
-    "gloss": "时常发生的"
-  },
-  {
     "word": "ban",
     "gloss": "禁令"
   },
@@ -8542,10 +8194,6 @@
   {
     "word": "exceed",
     "gloss": "超过"
-  },
-  {
-    "word": "widespread",
-    "gloss": "充分伸展的"
   },
   {
     "word": "lovely",
@@ -8610,10 +8258,6 @@
   {
     "word": "intensity",
     "gloss": "强烈"
-  },
-  {
-    "word": "grocery",
-    "gloss": "食品杂货店"
   },
   {
     "word": "quarterback",
@@ -9382,10 +9026,6 @@
   {
     "word": "implementation",
     "gloss": "安装启用"
-  },
-  {
-    "word": "suburb",
-    "gloss": "市郊住宅区"
   },
   {
     "word": "trunk",
@@ -10490,10 +10130,6 @@
   {
     "word": "pursuit",
     "gloss": "追踪"
-  },
-  {
-    "word": "repair",
-    "gloss": "修理"
   },
   {
     "word": "oral",
@@ -25444,10 +25080,6 @@
     "gloss": "臼"
   },
   {
-    "word": "subscription",
-    "gloss": "捐献"
-  },
-  {
     "word": "liable",
     "gloss": "有义务的"
   },
@@ -39232,10 +38864,6 @@
     "gloss": "男人"
   },
   {
-    "word": "finding",
-    "gloss": "找到"
-  },
-  {
     "word": "finds",
     "gloss": "找到"
   },
@@ -43848,10 +43476,6 @@
     "gloss": "坐下"
   },
   {
-    "word": "cells",
-    "gloss": "单元"
-  },
-  {
     "word": "established",
     "gloss": "建立"
   },
@@ -44037,15 +43661,15 @@
   },
   {
     "word": "revealed",
-    "gloss": "露出"
+    "gloss": "揭露"
   },
   {
     "word": "reveals",
-    "gloss": "露出"
+    "gloss": "揭露"
   },
   {
     "word": "revealing",
-    "gloss": "露出"
+    "gloss": "揭露"
   },
   {
     "word": "directions",
@@ -44085,15 +43709,15 @@
   },
   {
     "word": "applied",
-    "gloss": "涂"
+    "gloss": "应用"
   },
   {
     "word": "applies",
-    "gloss": "涂"
+    "gloss": "应用"
   },
   {
     "word": "applying",
-    "gloss": "涂"
+    "gloss": "应用"
   },
   {
     "word": "wider",
@@ -44145,7 +43769,7 @@
   },
   {
     "word": "flies",
-    "gloss": "苍蝇"
+    "gloss": "飞"
   },
   {
     "word": "interviews",
@@ -44229,15 +43853,15 @@
   },
   {
     "word": "weights",
-    "gloss": "重"
+    "gloss": "重量"
   },
   {
     "word": "weighted",
-    "gloss": "加重量于"
+    "gloss": "重量"
   },
   {
     "word": "weighting",
-    "gloss": "加重量于"
+    "gloss": "重量"
   },
   {
     "word": "discovered",
@@ -44353,15 +43977,15 @@
   },
   {
     "word": "ranging",
-    "gloss": "排列"
+    "gloss": "范围"
   },
   {
     "word": "ranges",
-    "gloss": "排"
+    "gloss": "范围"
   },
   {
     "word": "ranged",
-    "gloss": "排列"
+    "gloss": "范围"
   },
   {
     "word": "deeps",
@@ -44717,15 +44341,15 @@
   },
   {
     "word": "coaches",
-    "gloss": "四轮大马车"
+    "gloss": "教练"
   },
   {
     "word": "coaching",
-    "gloss": "训练"
+    "gloss": "教练"
   },
   {
     "word": "coached",
-    "gloss": "训练"
+    "gloss": "教练"
   },
   {
     "word": "yards",
@@ -45013,15 +44637,15 @@
   },
   {
     "word": "relating",
-    "gloss": "讲"
+    "gloss": "关联"
   },
   {
     "word": "related",
-    "gloss": "讲"
+    "gloss": "关联"
   },
   {
     "word": "relates",
-    "gloss": "讲"
+    "gloss": "关联"
   },
   {
     "word": "travelling",
@@ -45605,15 +45229,15 @@
   },
   {
     "word": "pressed",
-    "gloss": "压"
+    "gloss": "按"
   },
   {
     "word": "pressing",
-    "gloss": "压"
+    "gloss": "按"
   },
   {
     "word": "presses",
-    "gloss": "压"
+    "gloss": "按"
   },
   {
     "word": "conflicts",
@@ -45821,7 +45445,7 @@
   },
   {
     "word": "elements",
-    "gloss": "元件"
+    "gloss": "元素"
   },
   {
     "word": "visions",
@@ -45981,15 +45605,15 @@
   },
   {
     "word": "handled",
-    "gloss": "触摸"
+    "gloss": "处理"
   },
   {
     "word": "handling",
-    "gloss": "触摸"
+    "gloss": "处理"
   },
   {
     "word": "handles",
-    "gloss": "柄"
+    "gloss": "处理"
   },
   {
     "word": "surveys",
@@ -46193,7 +45817,7 @@
   },
   {
     "word": "apartments",
-    "gloss": "房间"
+    "gloss": "公寓"
   },
   {
     "word": "strengths",
@@ -46813,7 +46437,7 @@
   },
   {
     "word": "comments",
-    "gloss": "注解"
+    "gloss": "评论"
   },
   {
     "word": "commented",
@@ -47109,7 +46733,7 @@
   },
   {
     "word": "perspectives",
-    "gloss": "远景"
+    "gloss": "观点"
   },
   {
     "word": "blew",
@@ -47433,19 +47057,15 @@
   },
   {
     "word": "depends",
-    "gloss": "靠"
+    "gloss": "依靠"
   },
   {
     "word": "depending",
-    "gloss": "靠"
+    "gloss": "依靠"
   },
   {
     "word": "depended",
-    "gloss": "靠"
-  },
-  {
-    "word": "findings",
-    "gloss": "发现"
+    "gloss": "依靠"
   },
   {
     "word": "grabbed",
@@ -47605,15 +47225,15 @@
   },
   {
     "word": "supplied",
-    "gloss": "补给"
+    "gloss": "供应"
   },
   {
     "word": "supplies",
-    "gloss": "补给"
+    "gloss": "供应"
   },
   {
     "word": "supplying",
-    "gloss": "补给"
+    "gloss": "供应"
   },
   {
     "word": "actors",
@@ -47760,10 +47380,6 @@
     "gloss": "同事"
   },
   {
-    "word": "applications",
-    "gloss": "应用"
-  },
-  {
     "word": "leaned",
     "gloss": "倚靠"
   },
@@ -47817,15 +47433,15 @@
   },
   {
     "word": "plates",
-    "gloss": "碟"
+    "gloss": "盘子"
   },
   {
     "word": "plated",
-    "gloss": "镀金"
+    "gloss": "盘子"
   },
   {
     "word": "plating",
-    "gloss": "镀金"
+    "gloss": "盘子"
   },
   {
     "word": "hated",
@@ -48289,15 +47905,15 @@
   },
   {
     "word": "panels",
-    "gloss": "嵌板"
+    "gloss": "小组"
   },
   {
     "word": "panelled",
-    "gloss": "嵌镶板"
+    "gloss": "小组"
   },
   {
     "word": "panelling",
-    "gloss": "嵌镶板"
+    "gloss": "小组"
   },
   {
     "word": "meanings",
@@ -48337,7 +47953,7 @@
   },
   {
     "word": "commitments",
-    "gloss": "委托"
+    "gloss": "承诺"
   },
   {
     "word": "born",
@@ -49365,19 +48981,19 @@
   },
   {
     "word": "stolen",
-    "gloss": "剽窃"
+    "gloss": "偷"
   },
   {
     "word": "stole",
-    "gloss": "剽窃"
+    "gloss": "偷"
   },
   {
     "word": "stealing",
-    "gloss": "剽窃"
+    "gloss": "偷"
   },
   {
     "word": "steals",
-    "gloss": "剽窃"
+    "gloss": "偷"
   },
   {
     "word": "pursued",
@@ -49609,11 +49225,11 @@
   },
   {
     "word": "genders",
-    "gloss": "性"
+    "gloss": "性别"
   },
   {
     "word": "gendered",
-    "gloss": "产生"
+    "gloss": "性别"
   },
   {
     "word": "solved",
@@ -49669,15 +49285,15 @@
   },
   {
     "word": "excepting",
-    "gloss": "除"
+    "gloss": "除了"
   },
   {
     "word": "excepted",
-    "gloss": "除"
+    "gloss": "除了"
   },
   {
     "word": "excepts",
-    "gloss": "除"
+    "gloss": "除了"
   },
   {
     "word": "eliminated",
@@ -49761,7 +49377,7 @@
   },
   {
     "word": "divisions",
-    "gloss": "分"
+    "gloss": "分割"
   },
   {
     "word": "fixed",
@@ -49873,7 +49489,7 @@
   },
   {
     "word": "variables",
-    "gloss": "变数"
+    "gloss": "变量"
   },
   {
     "word": "telephoned",
@@ -50149,7 +49765,7 @@
   },
   {
     "word": "volumes",
-    "gloss": "册"
+    "gloss": "体积"
   },
   {
     "word": "seeds",
@@ -50725,7 +50341,7 @@
   },
   {
     "word": "achievements",
-    "gloss": "完成"
+    "gloss": "成就"
   },
   {
     "word": "fishings",
@@ -51277,7 +50893,7 @@
   },
   {
     "word": "initiatives",
-    "gloss": "主动行动"
+    "gloss": "倡议"
   },
   {
     "word": "diets",
@@ -51445,11 +51061,11 @@
   },
   {
     "word": "perceives",
-    "gloss": "感觉"
+    "gloss": "感知"
   },
   {
     "word": "perceiving",
-    "gloss": "感觉"
+    "gloss": "感知"
   },
   {
     "word": "comparisons",
@@ -51457,7 +51073,7 @@
   },
   {
     "word": "settlements",
-    "gloss": "安顿"
+    "gloss": "定居"
   },
   {
     "word": "layers",
@@ -52105,15 +51721,15 @@
   },
   {
     "word": "implemented",
-    "gloss": "实现"
+    "gloss": "实施"
   },
   {
     "word": "implementing",
-    "gloss": "实现"
+    "gloss": "实施"
   },
   {
     "word": "implements",
-    "gloss": "工具"
+    "gloss": "实施"
   },
   {
     "word": "genes",
@@ -52249,7 +51865,7 @@
   },
   {
     "word": "involvements",
-    "gloss": "卷入"
+    "gloss": "参与"
   },
   {
     "word": "dominated",
@@ -52465,7 +52081,7 @@
   },
   {
     "word": "creatures",
-    "gloss": "人"
+    "gloss": "生物"
   },
   {
     "word": "evaluations",
@@ -52477,7 +52093,7 @@
   },
   {
     "word": "arrangements",
-    "gloss": "排列"
+    "gloss": "安排"
   },
   {
     "word": "concentrated",
@@ -52593,15 +52209,15 @@
   },
   {
     "word": "twins",
-    "gloss": "双胞胎中一人"
+    "gloss": "双胞胎"
   },
   {
     "word": "twinned",
-    "gloss": "生双胞胎"
+    "gloss": "双胞胎"
   },
   {
     "word": "twinning",
-    "gloss": "生双胞胎"
+    "gloss": "双胞胎"
   },
   {
     "word": "commands",
@@ -53689,7 +53305,7 @@
   },
   {
     "word": "activists",
-    "gloss": "激进主义分子"
+    "gloss": "活动家"
   },
   {
     "word": "snapped",
@@ -54013,7 +53629,7 @@
   },
   {
     "word": "supers",
-    "gloss": "跑龙套角色"
+    "gloss": "超级"
   },
   {
     "word": "yields",
@@ -54333,7 +53949,7 @@
   },
   {
     "word": "cousins",
-    "gloss": "堂兄弟姊妹"
+    "gloss": "表亲"
   },
   {
     "word": "blinds",
@@ -54629,7 +54245,7 @@
   },
   {
     "word": "journals",
-    "gloss": "日记"
+    "gloss": "期刊"
   },
   {
     "word": "lovers",
@@ -55993,15 +55609,15 @@
   },
   {
     "word": "derived",
-    "gloss": "得自"
+    "gloss": "源于"
   },
   {
     "word": "derives",
-    "gloss": "得自"
+    "gloss": "源于"
   },
   {
     "word": "deriving",
-    "gloss": "得自"
+    "gloss": "源于"
   },
   {
     "word": "scandals",
@@ -57309,7 +56925,7 @@
   },
   {
     "word": "groceries",
-    "gloss": "食品杂货店"
+    "gloss": "杂货"
   },
   {
     "word": "quarterbacks",
@@ -58601,7 +58217,7 @@
   },
   {
     "word": "suburbs",
-    "gloss": "市郊住宅区"
+    "gloss": "郊区"
   },
   {
     "word": "trunks",
@@ -80009,7 +79625,7 @@
   },
   {
     "word": "subscriptions",
-    "gloss": "捐献"
+    "gloss": "订阅"
   },
   {
     "word": "savoring",
