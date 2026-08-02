@@ -78,9 +78,12 @@ except ImportError:
     sys.exit(1)
 
 # Words per merged lookup pair; sized so a format-2 subtable's internal
-# 16-bit offsets (class-set offsets + ~50 bytes of rule data per word) stay
-# far below the 64 KB limit.
-MAX_WORDS_PER_LOOKUP = 600
+# 16-bit offsets (class-set offsets + the rule data for each word) stay far
+# below the 64 KB limit. Each word costs three or four rules — post-guard,
+# mid-sentence guard, dispatch, and an apostrophe guard if it ends in n — so
+# this shrank when those guards were added; at 600 the vocabulary overflowed
+# with OTLOffsetOverflowError on ChainSubClassSet.
+MAX_WORDS_PER_LOOKUP = 300
 
 LETTER_CLASS = 1  # class of every letter in backtrack/lookahead ClassDefs
 APOSTROPHE_CLASS = 2  # lookahead class of ' and ’, to stop "don't" → "don"
@@ -161,7 +164,12 @@ def class_rule(backtrack, input_rest, lookahead, records):
 
 
 def build_chunk_lookups(
-    res: GlyphResolver, letters, chunk, lig_lookup_index, sentence_case=True
+    res: GlyphResolver,
+    letters,
+    chunk,
+    lig_lookup_index,
+    sentence_case=True,
+    composites=(),
 ):
     """Lookups for one vocabulary chunk: (both-cases lig, lowercase-only lig,
     format-2 chain). The lowercase-only lookup is what the mid-sentence guard
@@ -232,6 +240,12 @@ def build_chunk_lookups(
     )
     any_letter = make_class_def((g, LETTER_CLASS) for g in all_letter_glyphs)
     backtrack_classes = dict(any_letter.classDefs)
+    # A word already ligated by an earlier lookup is no longer a run of
+    # letters, and the mid-sentence guard has to see it as one: in "a town
+    # called Twin Falls", "called" has become a composite by the time "Twin"
+    # is considered, so without this its backtrack reads [space, nothing] and
+    # the capital glosses as if it opened the sentence.
+    backtrack_classes.update((g, LETTER_CLASS) for g in composites)
     space = res.cmap.get(0x20)
     if space:
         backtrack_classes[space] = SPACE_CLASS
@@ -386,11 +400,18 @@ def build_gsub(font: TTFont, gloss_map: list, sentence_case=True):
         n_context += 1
 
     # 2. Default ligatures in fixed-size chunks, longest word first.
+    composites = set()
+    for entry in gloss_map:
+        for alt in [entry] + list(entry.get("alternates") or []):
+            for key in ("lower", "title"):
+                name = res.cmap.get(parse_codepoint(alt[key]))
+                if name:
+                    composites.add(name)
     sorted_entries = sorted(gloss_map, key=lambda e: (-len(e["word"]), e["word"]))
     for start in range(0, len(sorted_entries), MAX_WORDS_PER_LOOKUP):
         chunk = sorted_entries[start : start + MAX_WORDS_PER_LOOKUP]
         lig, lower_lig, chain = build_chunk_lookups(
-            res, letters, chunk, len(lookups), sentence_case
+            res, letters, chunk, len(lookups), sentence_case, composites
         )
         # The chain's rules address the lig lookups by index, so both go in
         # first and in this order: lig, then the lowercase-only one.

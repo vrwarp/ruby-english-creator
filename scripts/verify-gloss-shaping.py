@@ -112,6 +112,10 @@ def main() -> None:
          [gid_for(december["title"])], []),
         ("mid-sentence capital is a name, not a word", "the Love",
          [], [gid_for(love["title"]), gid_for(love["lower"])]),
+        # The guard's backtrack has to recognise an already-ligated word:
+        # "music" is a composite by the time "Love" is considered.
+        ("still a name after a glossed word", "music Love",
+         [gid_for(music["lower"])], [gid_for(love["title"])]),
         ("lowercase is unaffected mid-sentence", "in love",
          [gid_for(love["lower"])], []),
         ("contraction stem stays plain", "the sun's",

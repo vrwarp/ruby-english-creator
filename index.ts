@@ -104,9 +104,8 @@ function buildPreviewHtml(fontName: string): string {
 </head>
 <body>
 <h1>${fontName} — every glossed word below is a single substituted glyph</h1>
-<p>Praise God with joy and singing</p>
-<p>Amazing grace, how sweet the sound</p>
 <p>The ancient scientists discovered that knowledge requires patience</p>
+<p>We don&#39;t open the Blue Door on Sunday</p>
 <p>Although the environment continues changing, communities develop practical solutions</p>
 <p>river bank / bank / hot spring / spring / traffic light / movie star</p>
 <p>Sunday morning we sing a new song together</p>

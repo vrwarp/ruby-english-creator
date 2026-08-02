@@ -192,10 +192,6 @@
     "gloss": "几个的"
   },
   {
-    "word": "information",
-    "gloss": "消息"
-  },
-  {
     "word": "ago",
     "gloss": "以前"
   },
@@ -1800,10 +1796,6 @@
     "gloss": "代理人"
   },
   {
-    "word": "account",
-    "gloss": "报告"
-  },
-  {
     "word": "audience",
     "gloss": "听众"
   },
@@ -3256,10 +3248,6 @@
     "gloss": "少数"
   },
   {
-    "word": "straight",
-    "gloss": "直线"
-  },
-  {
     "word": "connect",
     "gloss": "连接"
   },
@@ -3382,10 +3370,6 @@
   {
     "word": "locate",
     "gloss": "找出"
-  },
-  {
-    "word": "mark",
-    "gloss": "标志"
   },
   {
     "word": "appearance",
@@ -4152,10 +4136,6 @@
     "gloss": "较少的"
   },
   {
-    "word": "household",
-    "gloss": "一家人"
-  },
-  {
     "word": "resolution",
     "gloss": "解析"
   },
@@ -4258,10 +4238,6 @@
   {
     "word": "rural",
     "gloss": "乡下的"
-  },
-  {
-    "word": "cream",
-    "gloss": "乳酪"
   },
   {
     "word": "secretary",
@@ -4374,10 +4350,6 @@
   {
     "word": "addition",
     "gloss": "加法"
-  },
-  {
-    "word": "sharp",
-    "gloss": "半升音调"
   },
   {
     "word": "lower",
@@ -4834,10 +4806,6 @@
   {
     "word": "participation",
     "gloss": "参与"
-  },
-  {
-    "word": "album",
-    "gloss": "粘贴簿"
   },
   {
     "word": "arrange",
@@ -6744,10 +6712,6 @@
     "gloss": "轮胎"
   },
   {
-    "word": "loose",
-    "gloss": "发射"
-  },
-  {
     "word": "hong",
     "gloss": "行"
   },
@@ -7038,10 +7002,6 @@
   {
     "word": "vessel",
     "gloss": "船"
-  },
-  {
-    "word": "storage",
-    "gloss": "存储器"
   },
   {
     "word": "flee",
@@ -9628,10 +9588,6 @@
     "gloss": "道歉"
   },
   {
-    "word": "reserve",
-    "gloss": "储备品"
-  },
-  {
     "word": "beam",
     "gloss": "横梁"
   },
@@ -9682,10 +9638,6 @@
   {
     "word": "exclusive",
     "gloss": "排外的"
-  },
-  {
-    "word": "scatter",
-    "gloss": "消散"
   },
   {
     "word": "commonly",
@@ -9910,10 +9862,6 @@
   {
     "word": "historically",
     "gloss": "历史上地"
-  },
-  {
-    "word": "firmly",
-    "gloss": "坚固"
   },
   {
     "word": "mild",
@@ -16828,10 +16776,6 @@
     "gloss": "消遣的"
   },
   {
-    "word": "flush",
-    "gloss": "流溢"
-  },
-  {
     "word": "lick",
     "gloss": "舔"
   },
@@ -18150,10 +18094,6 @@
   {
     "word": "exaggerate",
     "gloss": "夸大"
-  },
-  {
-    "word": "whisk",
-    "gloss": "掸"
   },
   {
     "word": "miranda",
@@ -26764,10 +26704,6 @@
     "gloss": "喇叭"
   },
   {
-    "word": "rash",
-    "gloss": "轻率的"
-  },
-  {
     "word": "universally",
     "gloss": "宇宙"
   },
@@ -30022,10 +29958,6 @@
   {
     "word": "logistics",
     "gloss": "后勤学"
-  },
-  {
-    "word": "tart",
-    "gloss": "酸的"
   },
   {
     "word": "witty",
@@ -37280,10 +37212,6 @@
     "gloss": "违反"
   },
   {
-    "word": "queue",
-    "gloss": "辫子"
-  },
-  {
     "word": "rugby",
     "gloss": "橄榄球"
   },
@@ -38336,18 +38264,6 @@
     "gloss": "尝试"
   },
   {
-    "word": "lasted",
-    "gloss": "最后"
-  },
-  {
-    "word": "lasts",
-    "gloss": "最后"
-  },
-  {
-    "word": "lasting",
-    "gloss": "最后"
-  },
-  {
     "word": "asking",
     "gloss": "问"
   },
@@ -38566,14 +38482,6 @@
   {
     "word": "starting",
     "gloss": "开始"
-  },
-  {
-    "word": "handed",
-    "gloss": "手"
-  },
-  {
-    "word": "handing",
-    "gloss": "手"
   },
   {
     "word": "shows",
@@ -42048,14 +41956,6 @@
     "gloss": "标志"
   },
   {
-    "word": "signed",
-    "gloss": "标志"
-  },
-  {
-    "word": "signing",
-    "gloss": "标志"
-  },
-  {
     "word": "thoughts",
     "gloss": "想"
   },
@@ -43932,16 +43832,12 @@
     "gloss": "得分"
   },
   {
-    "word": "accounts",
-    "gloss": "报告"
-  },
-  {
     "word": "accounted",
-    "gloss": "报帐"
+    "gloss": "账户"
   },
   {
     "word": "accounting",
-    "gloss": "报帐"
+    "gloss": "账户"
   },
   {
     "word": "audiences",
@@ -46024,10 +45920,6 @@
     "gloss": "波动"
   },
   {
-    "word": "quarters",
-    "gloss": "一刻钟"
-  },
-  {
     "word": "quartered",
     "gloss": "四等分"
   },
@@ -47740,12 +47632,8 @@
     "gloss": "找出"
   },
   {
-    "word": "marked",
-    "gloss": "做标记于"
-  },
-  {
     "word": "marking",
-    "gloss": "做标记于"
+    "gloss": "标记"
   },
   {
     "word": "appearances",
@@ -49369,7 +49257,7 @@
   },
   {
     "word": "households",
-    "gloss": "一家人"
+    "gloss": "家庭"
   },
   {
     "word": "resolutions",
@@ -49605,7 +49493,15 @@
   },
   {
     "word": "creams",
-    "gloss": "乳酪"
+    "gloss": "奶油"
+  },
+  {
+    "word": "creaming",
+    "gloss": "奶油"
+  },
+  {
+    "word": "creamed",
+    "gloss": "奶油"
   },
   {
     "word": "secretaries",
@@ -50653,7 +50549,7 @@
   },
   {
     "word": "albums",
-    "gloss": "粘贴簿"
+    "gloss": "专辑"
   },
   {
     "word": "arranged",
@@ -54389,7 +54285,7 @@
   },
   {
     "word": "storages",
-    "gloss": "存储器"
+    "gloss": "储存"
   },
   {
     "word": "fled",
@@ -58545,15 +58441,15 @@
   },
   {
     "word": "reserves",
-    "gloss": "储备品"
+    "gloss": "储备"
   },
   {
     "word": "reserved",
-    "gloss": "保留"
+    "gloss": "储备"
   },
   {
     "word": "reserving",
-    "gloss": "保留"
+    "gloss": "储备"
   },
   {
     "word": "beams",
@@ -58617,15 +58513,15 @@
   },
   {
     "word": "scattered",
-    "gloss": "散布"
+    "gloss": "撒"
   },
   {
     "word": "scattering",
-    "gloss": "散布"
+    "gloss": "撒"
   },
   {
     "word": "scatters",
-    "gloss": "散布"
+    "gloss": "撒"
   },
   {
     "word": "conveyed",
@@ -68517,15 +68413,15 @@
   },
   {
     "word": "flushed",
-    "gloss": "脸发红"
+    "gloss": "冲洗"
   },
   {
     "word": "flushing",
-    "gloss": "脸发红"
+    "gloss": "冲洗"
   },
   {
     "word": "flushes",
-    "gloss": "流溢"
+    "gloss": "冲洗"
   },
   {
     "word": "licked",
@@ -70221,15 +70117,15 @@
   },
   {
     "word": "whisked",
-    "gloss": "扫"
+    "gloss": "搅打"
   },
   {
     "word": "whisking",
-    "gloss": "扫"
+    "gloss": "搅打"
   },
   {
     "word": "whisks",
-    "gloss": "扫"
+    "gloss": "搅打"
   },
   {
     "word": "pastries",
@@ -71690,10 +71586,6 @@
   {
     "word": "rags",
     "gloss": "碎布"
-  },
-  {
-    "word": "ragged",
-    "gloss": "责骂"
   },
   {
     "word": "ragging",
@@ -85165,15 +85057,15 @@
   },
   {
     "word": "tarts",
-    "gloss": "果馅饼"
+    "gloss": "馅饼"
   },
   {
     "word": "tarting",
-    "gloss": "妖艳打扮"
+    "gloss": "馅饼"
   },
   {
     "word": "tarted",
-    "gloss": "妖艳打扮"
+    "gloss": "馅饼"
   },
   {
     "word": "wittiest",
@@ -93101,15 +92993,15 @@
   },
   {
     "word": "queues",
-    "gloss": "辫子"
+    "gloss": "队列"
   },
   {
     "word": "queuing",
-    "gloss": "排队"
+    "gloss": "队列"
   },
   {
     "word": "queued",
-    "gloss": "排队"
+    "gloss": "队列"
   },
   {
     "word": "canteens",

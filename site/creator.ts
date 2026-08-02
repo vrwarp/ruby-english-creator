@@ -23,9 +23,10 @@ const ASSETS = import.meta.env.BASE_URL
 const BASE_FONT_URL = `${ASSETS}fonts/base.ttf`
 const GLOSS_FONT_URL = `${ASSETS}fonts/gloss.ttf`
 const VOCABULARY_URL = `${ASSETS}vocabulary.json`
+const WORSHIP_OVERLAY_URL = `${ASSETS}overlay-worship.json`
 
 const DEFAULT_TEXT =
-  'Praise God with joy and singing. The ancient scientists discovered that knowledge requires patience, and every river bank tells a story.'
+  'The ancient scientists discovered that knowledge requires patience, and every river bank tells a story.'
 
 /** Layout sliders, in the order they appear in the markup. */
 const SLIDERS = [
@@ -42,6 +43,9 @@ const $ = <T extends HTMLElement>(id: string): T =>
 
 const state = {
   vocabulary: [] as GlossEntry[],
+  /** Everyday senses, before any register overlay is applied. */
+  plainVocabulary: [] as GlossEntry[],
+  worshipOverlay: [] as GlossEntry[],
   byWord: new Map<string, GlossEntry>(),
   baseEngine: null as FontEngine | null,
   glossEngine: null as FontEngine | null,
@@ -95,9 +99,28 @@ async function loadEngines(): Promise<void> {
 }
 
 async function loadVocabulary(): Promise<void> {
-  const response = await fetch(VOCABULARY_URL)
-  if (!response.ok) throw new Error(`${VOCABULARY_URL}: ${response.status}`)
-  state.vocabulary = (await response.json()) as GlossEntry[]
+  const [vocabulary, overlay] = await Promise.all(
+    [VOCABULARY_URL, WORSHIP_OVERLAY_URL].map(async (url) => {
+      const response = await fetch(url)
+      if (!response.ok) throw new Error(`${url}: ${response.status}`)
+      return (await response.json()) as GlossEntry[]
+    }),
+  )
+  state.plainVocabulary = vocabulary
+  state.worshipOverlay = overlay
+  applyRegister(false)
+}
+
+/**
+ * Swaps the vocabulary between the everyday senses and the worship register.
+ * Words keep their position, because the vocabulary is ordered
+ * most-useful-first and the creator takes prefixes of it.
+ */
+function applyRegister(worship: boolean): void {
+  const byWord = new Map(state.worshipOverlay.map((e) => [e.word, e]))
+  state.vocabulary = worship
+    ? state.plainVocabulary.map((entry) => byWord.get(entry.word) ?? entry)
+    : state.plainVocabulary
   state.byWord = new Map(state.vocabulary.map((entry) => [entry.word, entry]))
 }
 
@@ -330,6 +353,12 @@ async function main(): Promise<void> {
     button.textContent = state.curatedOnly
       ? 'Back to just my text'
       : 'Use the whole curated list instead'
+    refreshSelection()
+    refreshPreview()
+  })
+
+  $<HTMLInputElement>('use-worship').addEventListener('change', (event) => {
+    applyRegister((event.currentTarget as HTMLInputElement).checked)
     refreshSelection()
     refreshPreview()
   })

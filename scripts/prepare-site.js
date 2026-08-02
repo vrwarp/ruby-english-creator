@@ -5,6 +5,7 @@
  * - the two source fonts the creator composes from
  * - the pre-generated example font the demo page types in
  * - vocabulary.json, the merged word → gloss dictionary the creator looks up
+ * - overlay-worship.json, the register overlay the creator can apply on top
  *
  * Run before `vite build site` / `vite site` (wired up as prebuild:site).
  */
@@ -23,6 +24,7 @@ const COPIES = [
 
 async function main() {
   const { GLOSS_ENTRIES } = await import('../src/gloss-data.ts')
+  const { WORSHIP_OVERLAY } = await import('../src/gloss-overlay-worship.ts')
 
   await mkdir(path.join(publicDir, 'fonts'), { recursive: true })
   for (const [from, to] of COPIES) {
@@ -45,10 +47,15 @@ async function main() {
   const vocabPath = path.join(publicDir, 'vocabulary.json')
   await writeFile(vocabPath, JSON.stringify(GLOSS_ENTRIES))
   const { size } = await stat(vocabPath)
+  await writeFile(
+    path.join(publicDir, 'overlay-worship.json'),
+    JSON.stringify(WORSHIP_OVERLAY),
+  )
 
   console.log(
     `site assets ready: ${COPIES.length} fonts + vocabulary.json ` +
-      `(${GLOSS_ENTRIES.length} words, ${Math.round(size / 1024)} KB)`,
+      `(${GLOSS_ENTRIES.length} words, ${Math.round(size / 1024)} KB) ` +
+      `+ overlay-worship.json (${WORSHIP_OVERLAY.length} words)`,
   )
 }
 
