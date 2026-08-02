@@ -40,18 +40,21 @@ export class FontEngine {
     const kerning = options.kerning ?? true
     const fontScale = (1 / this.font.unitsPerEm) * fontSize
 
+    // One glyph per character, deliberately not `stringToGlyphs`: that applies
+    // the source font's ligatures, so "flock" comes back as fl-o-c-k — four
+    // glyphs for five characters. The composites place one component per
+    // character, and the font's own ASCII glyphs are per-character too, so
+    // pairing them positionally with a ligated glyph run mis-places every
+    // letter after the ligature and loses the last one entirely.
     const chars = [...text]
-    const glyphs = this.font.stringToGlyphs(text)
+    const glyphs = chars.map((char) => this.font.charToGlyph(char))
     const positions: CharPosition[] = []
     let x = 0
-    for (let i = 0; i < glyphs.length; i++) {
-      const glyph = glyphs[i]
-      positions.push({ char: chars[i] ?? '', x })
-      if (glyph.advanceWidth) {
-        x += glyph.advanceWidth * fontScale
-      }
-      if (kerning && i < glyphs.length - 1) {
-        x += this.font.getKerningValue(glyph, glyphs[i + 1]) * fontScale
+    for (let i = 0; i < chars.length; i++) {
+      positions.push({ char: chars[i], x })
+      x += (glyphs[i].advanceWidth ?? 0) * fontScale
+      if (kerning && i < chars.length - 1) {
+        x += this.font.getKerningValue(glyphs[i], glyphs[i + 1]) * fontScale
       }
     }
     return { positions, width: x }

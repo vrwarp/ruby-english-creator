@@ -39,6 +39,28 @@ describe('gloss dataset', () => {
     }
   })
 
+  test('inflected forms take the sense of their own part of speech', () => {
+    // ECDICT lists senses noun-first, so taking the first line gave verb
+    // forms their noun's meaning: "looms" was 织布机, a weaving machine, and
+    // "bred" was 种类, a breed. The generator now re-extracts each inflection
+    // against the part of speech the inflection necessarily is.
+    const glosses = new Map(
+      GLOSS_ENTRIES.map((entry) => [entry.word, entry.gloss]),
+    )
+    const nounSenses: [string, string][] = [
+      ['looms', '织布机'],
+      ['bred', '种类'],
+      ['pastured', '牧场'],
+      ['pitched', '程度'],
+      ['carries', '进位'],
+      ['funding', '基金'],
+    ]
+    for (const [word, nounSense] of nounSenses) {
+      expect(glosses.get(word)).toBeDefined()
+      expect(glosses.get(word)).not.toBe(nounSense)
+    }
+  })
+
   test('closed-class function words stay unglossed', () => {
     // The font glosses vocabulary, not grammar: a preposition's Chinese
     // equivalent depends on the construction, and a copula's is nothing at
@@ -213,19 +235,53 @@ describe('glyph composition', () => {
     )
   })
 
-  test('components reproduce the composed outline exactly', () => {
-    // The font places one shared glyph per character instead of redrawing
-    // them, which is only safe while the planned positions agree with what
-    // composeWordGlyph would have drawn. Rebuild the outline from the parts
-    // and require an identical path.
-    const layout = DEFAULT_GLOSS_LAYOUT
+  test('every character of the word gets a component', () => {
+    // PT Sans Narrow ligates fi and fl, so opentype's stringToGlyphs returns
+    // four glyphs for the five characters of "flock". Pairing that run with
+    // the characters by index shifted every letter after the ligature and
+    // dropped the last one — "flock" rendered as "floc" — across the 1,218
+    // composites containing one of those pairs.
     for (const [word, gloss] of [
+      ['flock', '羊群'],
+      ['find', '找到'],
+      ['first', '第一'],
+      ['fly', '飞'],
+      ['sacrifice', '牺牲'],
+      ['Flock', '羊群'],
       ['love', '爱'],
       ['hallelujah', '哈利路亚'],
-      ['go', '去'],
-      ['worship', '敬拜'],
     ] as const) {
-      const reference = composeWordGlyph(
+      const { parts, advance } = planWordComponents(
+        baseEngine,
+        glossEngine,
+        word,
+        gloss,
+        DEFAULT_GLOSS_LAYOUT,
+      )
+      const base = parts.filter((part) => part.row === 'base')
+      const above = parts.filter((part) => part.row === 'gloss')
+      expect(base.map((part) => part.char).join('')).toBe(word)
+      expect(above.map((part) => part.char).join('')).toBe(gloss)
+
+      // Positions advance monotonically, and the glyph is wide enough to hold
+      // both rows.
+      const xs = base.map((part) => part.x)
+      expect([...xs].sort((a, b) => a - b)).toEqual(xs)
+      expect(advance).toBeGreaterThan(xs[xs.length - 1])
+    }
+  })
+
+  test('the preview draws what the font is built from', () => {
+    // composeWordGlyph feeds the browser preview and planWordComponents feeds
+    // the compiled glyph; both must place characters identically or the two
+    // disagree about what a word looks like.
+    const layout = DEFAULT_GLOSS_LAYOUT
+    for (const [word, gloss] of [
+      ['flock', '羊群'],
+      ['worship', '敬拜'],
+      ['go', '去'],
+    ] as const) {
+      const composed = composeWordGlyph(
         baseEngine,
         glossEngine,
         word,
@@ -239,32 +295,24 @@ describe('glyph composition', () => {
         gloss,
         layout,
       )
-      expect(planned.advance).toBe(reference.advance)
-      expect(planned.parts).toHaveLength(word.length + [...gloss].length)
+      expect(composed.advance).toBe(planned.advance)
 
-      // Drawing the word in one call runs contours together ("…36ZM12.8"),
-      // drawing it character by character separates them; the coordinates are
-      // what must match.
-      const normalize = (d: string) =>
-        d.replace(/\s+/g, ' ').replace(/Z /g, 'Z')
-
-      const rebuilt = planned.parts
+      // One drawn contour set per component, in the same order.
+      const expected = planned.parts
         .map((part) => {
-          const engine = part.row === 'base' ? baseEngine : glossEngine
-          const size =
-            part.row === 'base' ? layout.baseFontSize : layout.glossFontSize
-          const baseline =
-            part.row === 'base'
-              ? layout.baselineY
-              : glossBaseline(glossEngine, layout)
+          const isBase = part.row === 'base'
+          const engine = isBase ? baseEngine : glossEngine
+          const size = isBase ? layout.baseFontSize : layout.glossFontSize
+          const baseline = isBase
+            ? layout.baselineY
+            : glossBaseline(glossEngine, layout)
           return engine.font
             .getPath(part.char, part.x, baseline, size)
             .toPathData(2)
         })
         .join(' ')
         .trim()
-
-      expect(normalize(rebuilt)).toBe(normalize(reference.d))
+      expect(composed.d).toBe(expected)
     }
   })
 

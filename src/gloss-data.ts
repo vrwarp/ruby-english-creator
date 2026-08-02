@@ -112,6 +112,20 @@ export const CURATED_GLOSS_ENTRIES: GlossEntry[] = [
   { word: 'angel', gloss: '天使' },
   { word: 'angels', gloss: '天使' },
   { word: 'shepherd', gloss: '牧人' },
+  // ECDICT's first noun sense for "flock" is 兽群, a herd of beasts; a
+  // shepherd's flock is 羊群. Likewise "arise" leads with 站立 (to stand)
+  // rather than the call to rise, "destruction" with 破坏 (damage) rather
+  // than 毁灭, and "looming" is its own headword glossed 上现蜃景, a
+  // superior mirage. Part of speech alone cannot pick between senses — see
+  // scripts/generate-gloss-data.py — so these are pinned by hand.
+  { word: 'flock', gloss: '羊群' },
+  { word: 'flocks', gloss: '羊群' },
+  { word: 'arise', gloss: '起来' },
+  { word: 'arises', gloss: '起来' },
+  { word: 'arose', gloss: '起来' },
+  { word: 'arisen', gloss: '起来' },
+  { word: 'destruction', gloss: '毁灭' },
+  { word: 'looming', gloss: '逼近' },
   { word: 'lamb', gloss: '羔羊' },
   { word: 'altar', gloss: '祭坛' },
   { word: 'apostle', gloss: '使徒' },
