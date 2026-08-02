@@ -69,6 +69,10 @@ POS_RE = re.compile(
     r')\.\s*'
 )
 SEP_RE = re.compile(r'[,;，；、]')
+# ECDICT parenthesises the optional half of a sense: "(使)开始", "一年(生)".
+# The parenthesis is what stops the token being pure Han, and dropping it
+# leaves the word — without it "commence" glossed as 得学位, to graduate.
+PAREN_RE = re.compile(r'[(（][^)）]*[)）]|[(（)）]')
 
 FUNCTION_WORDS_PATH = os.path.join(ROOT, 'src', 'function-words.json')
 
@@ -112,7 +116,32 @@ POS_FAMILY = {
     'vi': 'v',
     'a': 'a',
     'adj': 'a',
+    'ad': 'ad',
+    'adv': 'ad',
 }
+
+# A suffix that all but settles a word's class, for the words inflection says
+# nothing about. ECDICT orders senses noun-first, which reads "monthly" as
+# 月刊 — the magazine. Preferring the class the suffix implies costs nothing
+# when the entry has no such line. -ive is absent on purpose: English uses it
+# for nouns as freely as adjectives (relative, objective, detective).
+SUFFIX_PREFERENCE = (
+    ('ly', ('a', 'ad')),
+    ('ous', ('a',)),
+    ('ful', ('a',)),
+    ('less', ('a',)),
+    ('ness', ('n',)),
+    ('tion', ('n',)),
+    ('ment', ('n',)),
+    ('ity', ('n',)),
+)
+
+
+def preferred_families(word: str):
+    for suffix, families in SUFFIX_PREFERENCE:
+        if word.endswith(suffix) and len(word) > len(suffix) + 2:
+            return families
+    return ()
 
 
 def curated_glosses():
@@ -139,7 +168,10 @@ def sense_lines(translation: str):
 
 
 def usable_tokens(line: str):
-    for token in SEP_RE.split(line):
+    # Parentheses come off the whole line first: a separator *inside* one
+    # ("五官(嘴、鼻、口等)") would otherwise split it into fragments that look
+    # like words once the brackets are gone.
+    for token in SEP_RE.split(PAREN_RE.sub('', line)):
         token = token.strip()
         if HAN_RE.fullmatch(token) and len(token) <= MAX_GLOSS_LEN:
             yield token
@@ -179,6 +211,13 @@ def candidate(token: str, pos: str):
         tier = 1  # 使用者, 使命 — here 使 is the word, not a frame
     if pos in ('v', 'n') and len(token) > 1 and token.endswith('的'):
         return None  # adjectival form standing in for a verb or noun
+    if '的' in token[:-1] or '或' in token:
+        # A 的 inside the token, or an "or", means a definition rather than a
+        # word: 面孔的一部分 ("a part of the face") is how ECDICT opens
+        # "feature", and 同等的人 how it opens "coordinate". Demoted rather
+        # than dropped, because for some words the definition is all there
+        # is — a toddler is 学步的小孩 and nothing shorter.
+        tier = 1
     for connective in ('而', '之'):
         # A classical connective marks a definition, not a word — but the
         # word is usually sitting in front of it: 感激之情 is "gratitude".
@@ -205,7 +244,7 @@ def first_usable(line: str, pos: str):
     return fallback
 
 
-def extract_gloss(translation: str, pos: str = None):
+def extract_gloss(translation: str, pos: str = None, prefer=()):
     """Short pure-Han sense from an ECDICT translation field.
 
     ECDICT lists senses part of speech by part of speech, conventionally nouns
@@ -225,6 +264,12 @@ def extract_gloss(translation: str, pos: str = None):
                 if gloss:
                     return gloss
         return None
+    for wanted in prefer:
+        for family, line in lines:
+            if family == wanted:
+                gloss = first_usable(line, family)
+                if gloss:
+                    return gloss
     for family, line in lines:
         gloss = first_usable(line, family)
         if gloss:
@@ -289,7 +334,8 @@ def main():
                 continue
             translation = row.get('translation') or ''
             pos = form_pos.get(word)
-            gloss = extract_gloss(translation, pos)
+            prefer = preferred_families(word)
+            gloss = extract_gloss(translation, pos, prefer)
             # An entry that lists no sense for what the form actually is —
             # "reported" as an adjective, "climbing" as an adjective — is a
             # worse source than the base verb it inflects, so it waits and
@@ -298,7 +344,7 @@ def main():
             # because its verb "interest" offers only the causative 使感兴趣.
             weak = gloss is None
             if weak:
-                gloss = extract_gloss(translation)
+                gloss = extract_gloss(translation, prefer=prefer)
             if gloss is None:
                 continue
             # Each inflection is re-extracted against its own part of speech
