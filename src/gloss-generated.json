@@ -1656,10 +1656,6 @@
     "gloss": "意向"
   },
   {
-    "word": "surface",
-    "gloss": "面"
-  },
-  {
     "word": "exist",
     "gloss": "存在"
   },
@@ -1796,10 +1792,6 @@
     "gloss": "消费者"
   },
   {
-    "word": "shot",
-    "gloss": "装弹"
-  },
-  {
     "word": "budget",
     "gloss": "预算"
   },
@@ -1854,10 +1846,6 @@
   {
     "word": "vote",
     "gloss": "投票"
-  },
-  {
-    "word": "western",
-    "gloss": "西方人"
   },
   {
     "word": "relate",
@@ -1938,10 +1926,6 @@
   {
     "word": "participant",
     "gloss": "参加者"
-  },
-  {
-    "word": "southern",
-    "gloss": "南方人"
   },
   {
     "word": "eventually",
@@ -2342,10 +2326,6 @@
   {
     "word": "communication",
     "gloss": "交流"
-  },
-  {
-    "word": "screen",
-    "gloss": "幕"
   },
   {
     "word": "gain",
@@ -3020,10 +3000,6 @@
     "gloss": "民主政治"
   },
   {
-    "word": "eastern",
-    "gloss": "东方人"
-  },
-  {
     "word": "primary",
     "gloss": "最主要者"
   },
@@ -3178,10 +3154,6 @@
   {
     "word": "paint",
     "gloss": "油漆"
-  },
-  {
-    "word": "northern",
-    "gloss": "北方人"
   },
   {
     "word": "nod",
@@ -3722,10 +3694,6 @@
   {
     "word": "launch",
     "gloss": "下水"
-  },
-  {
-    "word": "file",
-    "gloss": "档案"
   },
   {
     "word": "outcome",
@@ -4406,10 +4374,6 @@
   {
     "word": "barely",
     "gloss": "几乎不"
-  },
-  {
-    "word": "sector",
-    "gloss": "扇形"
   },
   {
     "word": "emphasize",
@@ -5970,10 +5934,6 @@
   {
     "word": "assist",
     "gloss": "帮助"
-  },
-  {
-    "word": "exhibition",
-    "gloss": "表现"
   },
   {
     "word": "construct",
@@ -8324,10 +8284,6 @@
     "gloss": "定方位"
   },
   {
-    "word": "inflation",
-    "gloss": "胀大"
-  },
-  {
     "word": "cope",
     "gloss": "竞争"
   },
@@ -9874,10 +9830,6 @@
   {
     "word": "strain",
     "gloss": "紧张"
-  },
-  {
-    "word": "behave",
-    "gloss": "举止端正"
   },
   {
     "word": "administer",
@@ -18168,10 +18120,6 @@
     "gloss": "模仿"
   },
   {
-    "word": "configuration",
-    "gloss": "结构"
-  },
-  {
     "word": "velvet",
     "gloss": "天鹅绒"
   },
@@ -23860,10 +23808,6 @@
     "gloss": "温斯顿"
   },
   {
-    "word": "dependency",
-    "gloss": "属国"
-  },
-  {
     "word": "walnut",
     "gloss": "胡桃"
   },
@@ -27494,10 +27438,6 @@
   {
     "word": "sequel",
     "gloss": "继续"
-  },
-  {
-    "word": "cache",
-    "gloss": "隐藏所"
   },
   {
     "word": "centimetre",
@@ -32354,10 +32294,6 @@
   {
     "word": "audible",
     "gloss": "听得见的"
-  },
-  {
-    "word": "behaviour",
-    "gloss": "行为"
   },
   {
     "word": "disgrace",
@@ -38840,10 +38776,6 @@
     "gloss": "实践"
   },
   {
-    "word": "rose",
-    "gloss": "成玫瑰色"
-  },
-  {
     "word": "hooray",
     "gloss": "万岁"
   },
@@ -44721,15 +44653,15 @@
   },
   {
     "word": "surfaces",
-    "gloss": "面"
+    "gloss": "表面"
   },
   {
     "word": "surfaced",
-    "gloss": "成平面"
+    "gloss": "表面"
   },
   {
     "word": "surfacing",
-    "gloss": "成平面"
+    "gloss": "表面"
   },
   {
     "word": "exists",
@@ -44965,7 +44897,7 @@
   },
   {
     "word": "shots",
-    "gloss": "发射"
+    "gloss": "射击"
   },
   {
     "word": "budgets",
@@ -45944,16 +45876,12 @@
     "gloss": "常态"
   },
   {
-    "word": "ships",
-    "gloss": "大船"
-  },
-  {
     "word": "shipped",
-    "gloss": "大船"
+    "gloss": "船"
   },
   {
     "word": "shipping",
-    "gloss": "大船"
+    "gloss": "船"
   },
   {
     "word": "stones",
@@ -46169,15 +46097,15 @@
   },
   {
     "word": "screens",
-    "gloss": "幕"
+    "gloss": "屏幕"
   },
   {
     "word": "screened",
-    "gloss": "掩蔽"
+    "gloss": "屏幕"
   },
   {
     "word": "screening",
-    "gloss": "掩蔽"
+    "gloss": "屏幕"
   },
   {
     "word": "gained",
@@ -49236,16 +49164,12 @@
     "gloss": "发射"
   },
   {
-    "word": "files",
-    "gloss": "档案"
-  },
-  {
     "word": "filed",
-    "gloss": "列队行进"
+    "gloss": "文件"
   },
   {
     "word": "filing",
-    "gloss": "列队行进"
+    "gloss": "文件"
   },
   {
     "word": "sicker",
@@ -50569,7 +50493,7 @@
   },
   {
     "word": "sectors",
-    "gloss": "扇形"
+    "gloss": "部门"
   },
   {
     "word": "emphasized",
@@ -53269,7 +53193,7 @@
   },
   {
     "word": "exhibitions",
-    "gloss": "表现"
+    "gloss": "展览"
   },
   {
     "word": "constructed",
@@ -56869,7 +56793,7 @@
   },
   {
     "word": "inflations",
-    "gloss": "胀大"
+    "gloss": "通货膨胀"
   },
   {
     "word": "coping",
@@ -59393,15 +59317,7 @@
   },
   {
     "word": "behaving",
-    "gloss": "举止端正"
-  },
-  {
-    "word": "behaved",
-    "gloss": "举止端正"
-  },
-  {
-    "word": "behaves",
-    "gloss": "举止端正"
+    "gloss": "表现"
   },
   {
     "word": "administered",
@@ -71005,7 +70921,7 @@
   },
   {
     "word": "configurations",
-    "gloss": "结构"
+    "gloss": "配置"
   },
   {
     "word": "velvets",
@@ -78172,10 +78088,6 @@
     "gloss": "阿斯匹林"
   },
   {
-    "word": "dependencies",
-    "gloss": "属国"
-  },
-  {
     "word": "walnuts",
     "gloss": "胡桃"
   },
@@ -82761,15 +82673,15 @@
   },
   {
     "word": "cacheing",
-    "gloss": "隐藏"
+    "gloss": "缓存"
   },
   {
     "word": "cached",
-    "gloss": "隐藏"
+    "gloss": "缓存"
   },
   {
     "word": "caches",
-    "gloss": "隐藏"
+    "gloss": "缓存"
   },
   {
     "word": "centimetres",
@@ -95725,7 +95637,7 @@
   },
   {
     "word": "roses",
-    "gloss": "玫瑰"
+    "gloss": "上升"
   },
   {
     "word": "hoorays",

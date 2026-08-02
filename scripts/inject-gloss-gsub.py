@@ -42,6 +42,14 @@ internal 16-bit offsets comfortable):
   independently and every word carries its own post-guard, so a prefix is
   suppressed in its own lookup regardless of which chunk holds a compound.
 
+* A capital mid-sentence is a name, not a word, so a second (lowercase-only)
+  ligature lookup exists per chunk and one extra rule per word dispatches
+  into it when the backtrack reads [space, letter]. A title-case sequence
+  then finds no ligature and stays plain English — "In one of Twin Falls"
+  keeps its place name instead of reading 双胞胎中一人 倒下. Pass
+  --no-sentence-case to gloss title-case anywhere, which is what a document
+  set in Title Case wants.
+
 * Words with context-triggered senses ("river bank" → 河岸) additionally
   get a small format-3 (coverage-based) lookup that runs BEFORE all the
   default lookups, with its own pre/post guards and one backtrack rule per
@@ -49,7 +57,8 @@ internal 16-bit offsets comfortable):
   robustness), dispatching into a per-word sense LigatureSubst.
 
 Usage:
-    python3 scripts/inject-gloss-gsub.py <font.ttf> <gloss-map.json> [output.ttf]
+    python3 scripts/inject-gloss-gsub.py [--no-sentence-case] \
+        <font.ttf> <gloss-map.json> [output.ttf]
 
 If output.ttf is omitted the input font is overwritten.
 
@@ -74,6 +83,9 @@ except ImportError:
 MAX_WORDS_PER_LOOKUP = 600
 
 LETTER_CLASS = 1  # class of every letter in backtrack/lookahead ClassDefs
+APOSTROPHE_CLASS = 2  # lookahead class of ' and ’, to stop "don't" → "don"
+APOSTROPHES = ("'", "\u2019")
+SPACE_CLASS = 3  # backtrack class of the space, for the mid-sentence guard
 
 # Browsers refuse to decompress a WOFF2 larger than this once expanded.
 WOFF2_DECOMPRESSED_LIMIT = 30 * 1024 * 1024
@@ -148,11 +160,16 @@ def class_rule(backtrack, input_rest, lookahead, records):
     return rule
 
 
-def build_chunk_lookups(res: GlyphResolver, letters, chunk, lig_lookup_index):
-    """(LigatureSubst lookup, format-2 chain lookup) for one vocabulary chunk."""
+def build_chunk_lookups(
+    res: GlyphResolver, letters, chunk, lig_lookup_index, sentence_case=True
+):
+    """Lookups for one vocabulary chunk: (both-cases lig, lowercase-only lig,
+    format-2 chain). The lowercase-only lookup is what the mid-sentence guard
+    dispatches into; it is None when sentence-case gating is off."""
     letter_class = {letter: i + 1 for i, letter in enumerate(sorted(letters))}
 
     ligatures = {}
+    lower_ligatures = {}
     class_sets = {}  # first-letter class -> [ChainSubClassRule]
     for entry in chunk:  # already sorted longest-first
         word = entry["word"]
@@ -162,6 +179,8 @@ def build_chunk_lookups(res: GlyphResolver, letters, chunk, lig_lookup_index):
             target = res.get(parse_codepoint(entry[key]), f"{word}.{key}")
             if seq and target:
                 ligatures[tuple(seq)] = target
+                if key == "lower":
+                    lower_ligatures[tuple(seq)] = target
                 added = True
         if not added:
             print(f"Warning: skipping '{word}': glyphs missing", file=sys.stderr)
@@ -170,6 +189,31 @@ def build_chunk_lookups(res: GlyphResolver, letters, chunk, lig_lookup_index):
         rules = class_sets.setdefault(classes[0], [])
         # Post-guard: word followed by another letter never ligates.
         rules.append(class_rule([], classes[1:], [LETTER_CLASS], []))
+        if word.endswith("n"):
+            # Every English 't contraction is an n't — don't, won't, haven't,
+            # shan't — and the letters before the apostrophe are a word the
+            # font would happily gloss, so "don't" came out as 西班牙贵族
+            # over "don". Guarding the whole apostrophe rather than the
+            # two-glyph sequence 't keeps this to one extra rule for the ~8%
+            # of words ending in n; the cost is that their possessive goes
+            # unglossed ("the man's hat" leaves "man" plain).
+            rules.append(class_rule([], classes[1:], [APOSTROPHE_CLASS], []))
+        if sentence_case:
+            # A capital in the middle of a sentence is a name, not a word:
+            # "In one of Twin Falls" is a place, and glossing it read
+            # 双胞胎中一人 倒下. Backtrack is closest-first, so [space, letter]
+            # means "preceded by a space that is itself preceded by a letter"
+            # — mid-sentence. Such a position dispatches into the lowercase-
+            # only ligatures, where a title-case sequence simply finds no
+            # match and stays plain English.
+            rules.append(
+                class_rule(
+                    [SPACE_CLASS, LETTER_CLASS],
+                    classes[1:],
+                    [],
+                    [subst_record(0, lig_lookup_index + 1)],
+                )
+            )
         rules.append(
             class_rule([], classes[1:], [], [subst_record(0, lig_lookup_index)])
         )
@@ -184,8 +228,17 @@ def build_chunk_lookups(res: GlyphResolver, letters, chunk, lig_lookup_index):
         for g in pair
     )
     any_letter = make_class_def((g, LETTER_CLASS) for g in all_letter_glyphs)
-    subtable.BacktrackClassDef = any_letter
-    subtable.LookAheadClassDef = make_class_def(any_letter.classDefs)
+    backtrack_classes = dict(any_letter.classDefs)
+    space = res.cmap.get(0x20)
+    if space:
+        backtrack_classes[space] = SPACE_CLASS
+    subtable.BacktrackClassDef = make_class_def(backtrack_classes)
+    lookahead_classes = dict(any_letter.classDefs)
+    for char in APOSTROPHES:
+        glyph = res.cmap.get(ord(char))
+        if glyph:
+            lookahead_classes[glyph] = APOSTROPHE_CLASS
+    subtable.LookAheadClassDef = make_class_def(lookahead_classes)
 
     n_classes = len(letter_class) + 1
     sets = []
@@ -204,8 +257,13 @@ def build_chunk_lookups(res: GlyphResolver, letters, chunk, lig_lookup_index):
     subtable.ChainSubClassSetCount = len(sets)
 
     lig = buildLookup([buildLigatureSubstSubtable(ligatures)])
+    lower_lig = (
+        buildLookup([buildLigatureSubstSubtable(lower_ligatures)])
+        if sentence_case
+        else None
+    )
     chain = buildLookup([subtable])
-    return lig, chain
+    return lig, lower_lig, chain
 
 
 def context_rule(res, backtrack_covs, input_covs, lookahead_covs, records):
@@ -301,7 +359,7 @@ def build_context_lookups(res, letters, entry, by_word, lig_lookup_index):
     return lig, chain
 
 
-def build_gsub(font: TTFont, gloss_map: list):
+def build_gsub(font: TTFont, gloss_map: list, sentence_case=True):
     res = GlyphResolver(font)
     letters = letter_glyphs(res)
     by_word = {entry["word"]: entry for entry in gloss_map}
@@ -328,8 +386,14 @@ def build_gsub(font: TTFont, gloss_map: list):
     sorted_entries = sorted(gloss_map, key=lambda e: (-len(e["word"]), e["word"]))
     for start in range(0, len(sorted_entries), MAX_WORDS_PER_LOOKUP):
         chunk = sorted_entries[start : start + MAX_WORDS_PER_LOOKUP]
-        lig, chain = build_chunk_lookups(res, letters, chunk, len(lookups))
+        lig, lower_lig, chain = build_chunk_lookups(
+            res, letters, chunk, len(lookups), sentence_case
+        )
+        # The chain's rules address the lig lookups by index, so both go in
+        # first and in this order: lig, then the lowercase-only one.
         lookups.append(lig)
+        if lower_lig is not None:
+            lookups.append(lower_lig)
         lookups.append(chain)
         calt_lookup_indices.append(len(lookups) - 1)
 
@@ -383,16 +447,19 @@ def build_gsub(font: TTFont, gloss_map: list):
 
 
 def main() -> None:
-    if len(sys.argv) < 3:
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    sentence_case = "--no-sentence-case" not in sys.argv
+    if len(args) < 2:
         print(
-            f"Usage: {sys.argv[0]} <font.ttf> <gloss-map.json> [output.ttf]",
+            f"Usage: {sys.argv[0]} [--no-sentence-case] <font.ttf> "
+            "<gloss-map.json> [output.ttf]",
             file=sys.stderr,
         )
         sys.exit(1)
 
-    font_path = sys.argv[1]
-    map_path = sys.argv[2]
-    output_path = sys.argv[3] if len(sys.argv) > 3 else font_path
+    font_path = args[0]
+    map_path = args[1]
+    output_path = args[2] if len(args) > 2 else font_path
 
     with open(map_path, encoding="utf-8") as f:
         gloss_map = json.load(f)
@@ -402,7 +469,7 @@ def main() -> None:
         print("Error: no cmap found in font", file=sys.stderr)
         sys.exit(1)
 
-    gsub, n_context, n_lookups = build_gsub(font, gloss_map)
+    gsub, n_context, n_lookups = build_gsub(font, gloss_map, sentence_case)
     if gsub is None:
         print("No GSUB rules generated — nothing to inject.", file=sys.stderr)
         sys.exit(0)

@@ -35,7 +35,7 @@ export interface Token {
   /** Present when the font substitutes a composite for this word. */
   gloss?: string
   /** Why a word the dictionary knows was still left plain. */
-  suppressed?: 'mid-sentence capital'
+  suppressed?: 'mid-sentence capital' | 'contraction stem'
   known: boolean
 }
 
@@ -49,7 +49,7 @@ export function report(
   // A capital starts a sentence if nothing but space follows the last . ! ?
   let atSentenceStart = true
 
-  for (const piece of pieces) {
+  for (const [index, piece] of pieces.entries()) {
     if (!/^[A-Za-z]+$/.test(piece)) {
       if (/[.!?]/.test(piece)) atSentenceStart = true
       else if (/\S/.test(piece) && !/^[)"'\]’”]+$/.test(piece)) {
@@ -63,14 +63,19 @@ export function report(
     const entry = byWord.get(lower)
     const isCapitalised = piece[0] === piece[0].toUpperCase()
     const token: Token = { text: piece, known: Boolean(entry) }
+    // An n before an apostrophe is the stem of an n't contraction, and the
+    // font guards the whole apostrophe rather than the two-glyph 't — see
+    // scripts/inject-gloss-gsub.py.
+    const beforeApostrophe = /^['\u2019]/.test(pieces[index + 1] ?? '')
 
     if (entry) {
       const alternate = entry.alternates?.find(
         (candidate) => candidate.before === previousWord,
       )
-      const suppress = options.sentenceCase && isCapitalised && !atSentenceStart
-      if (suppress) {
+      if (options.sentenceCase && isCapitalised && !atSentenceStart) {
         token.suppressed = 'mid-sentence capital'
+      } else if (lower.endsWith('n') && beforeApostrophe) {
+        token.suppressed = 'contraction stem'
       } else {
         token.gloss = alternate?.gloss ?? entry.gloss
       }
@@ -123,7 +128,7 @@ function main(): void {
     console.log(
       `\n  ${glossed.length}/${words.length} words glossed` +
         (suppressed.length
-          ? `, ${suppressed.length} suppressed as mid-sentence capitals (${suppressed.map((t) => t.text).join(', ')})`
+          ? `, ${suppressed.length} suppressed (${suppressed.map((t) => `${t.text}: ${t.suppressed}`).join(', ')})`
           : '') +
         (missing.length
           ? `\n  NO GLYPH for: ${[...new Set(missing)].map((c) => `${c} (U+${c.codePointAt(0)!.toString(16).toUpperCase().padStart(4, '0')})`).join(', ')}`
