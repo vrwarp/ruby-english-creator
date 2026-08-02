@@ -109,12 +109,19 @@ ship as WOFF2 at all, because browsers refuse to decompress one larger than
 whole vocabulary fits comfortably, so there is one font rather than a desktop
 build and a cut-down web build.
 
-Two things make this safe rather than clever:
+Three things make this safe rather than clever:
 
-- `planWordComponents` and `composeWordGlyph` must place characters
-  identically, since the first drives the font and the second drives the
-  preview. `test/gloss.test.ts` rebuilds a word from its components and
-  requires the exact same path data.
+- **One component per character, always.** Text layout in a font is not a
+  character-by-character operation: opentype's `stringToGlyphs` applies the
+  source font's ligatures, so PT Sans Narrow returns four glyphs for the five
+  characters of "flock". Pairing that run with the characters by index shifted
+  every letter after the ligature and dropped the last one, silently breaking
+  1,218 composites — every word containing `fi` or `fl`. Placement now walks
+  characters and looks each one up individually, and `test/gloss.test.ts`
+  requires the components of a word to spell it back.
+- `planWordComponents` drives both the font and the browser preview —
+  `composeWordGlyph` is defined in terms of it — so the two cannot disagree
+  about where a letter goes.
 - Component offsets are integers in font units, so a component can land up to
   half a unit from where a redrawn outline would have — 0.05% of an em, and
   measured bounding boxes match the reference to within 1 unit.
@@ -237,6 +244,15 @@ build at a self-hosted copy instead; the e2e tests use it to run hermetically.
 - **Multi-word phrases are not glossed as units.** Only single words ligate;
   the context mechanism changes which _sense_ a word gets, not the span.
 - **Uppercase and hyphenated forms** fall through to plain English.
+- **No word-sense disambiguation.** One glyph per surface form means one fixed
+  sense, chosen at build time with no view of the sentence. `pitch` is 程度
+  whether you meant the degree or the tent. The `alternates` mechanism is the
+  only lever, and it is manual, one collocation at a time. Inflections at
+  least get the right part of speech (a past tense is a verb), which is worth
+  ~3,900 entries; bare lemmas have no such signal.
+- **Register is not modelled.** Generated glosses are everyday Mandarin from a
+  general dictionary — `woe` is 悲哀, not the 祸哉 of a Bible translation.
+  Curation is the remedy, and it is per-register.
 - **Grammar is not glossed, and cannot be.** Closed-class words are excluded
   by policy (`src/function-words.json`) because their Chinese equivalent is a
   property of the construction, not the word. The same limit bites any word

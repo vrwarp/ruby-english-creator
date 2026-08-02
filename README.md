@@ -173,6 +173,33 @@ pronouns (他/我们), question words, negation (`not` → 不), demonstratives,
 quantifiers, time and frequency adverbs, and subordinators with a stable
 equivalent (`because` → 因为).
 
+### How good are the generated glosses?
+
+The curated layer is hand-checked. The generated layer is dictionary data, and
+it is worth being clear about what that can and cannot give you.
+
+**One gloss per surface form, chosen without context.** A word gets a single
+picture in the font, so a word with several senses gets whichever one the
+dictionary offers — `pitch` is glossed 程度 (degree), not 搭 (to erect), and
+nothing about "they shall pitch their tents" can change that. Context
+alternates (`river bank` → 河岸) are the escape hatch, and they are curated one
+collocation at a time.
+
+**Part of speech is inferred where it can be.** ECDICT lists senses noun-first,
+so taking the first one gave every verb form its noun's meaning: `looms` was
+织布机, a weaving machine. Inflections now take the sense matching the part of
+speech the inflection necessarily is — a past tense is a verb — which corrects
+about 3,900 entries. A bare lemma has no such signal, so `pitch` and `pasture`
+still lead with their noun.
+
+**Register is not modelled.** The glosses are everyday Mandarin: `trumpet` is
+喇叭, not the 号角 a Bible translation would use. For a specific register, curate
+the vocabulary that matters to it — that is what `CURATED_GLOSS_ENTRIES` is for,
+and curated entries always win.
+
+The honest summary: this is a reading aid that is right about common words and
+approximate about rare or polysemous ones. It is not a translation.
+
 ---
 
 ## The site

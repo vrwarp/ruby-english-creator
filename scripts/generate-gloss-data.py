@@ -65,7 +65,7 @@ MAX_GLOSS_LEN = 6
 WORD_RE = re.compile(r'^[a-z]{2,20}$')
 HAN_RE = re.compile(r'^[㐀-䶿一-鿿]+$')
 POS_RE = re.compile(
-    r'^(?:n|v|vt|vi|a|ad|adj|adv|prep|conj|pron|art|num|int|interj|aux|na|s|u|c'
+    r'^(n|v|vt|vi|a|ad|adj|adv|prep|conj|pron|art|num|int|interj|aux|na|s|u|c'
     r')\.\s*'
 )
 SEP_RE = re.compile(r'[,;，；、]')
@@ -90,8 +90,29 @@ def function_words():
         for word in words
     }
 
-# exchange-field codes that are real surface forms of the same lexeme
-EXCHANGE_CODES = {'p', 'd', 'i', '3', 's', 'r', 't'}
+# exchange-field codes that are real surface forms of the same lexeme, mapped
+# to the part of speech that form necessarily is. A past tense is a verb no
+# matter which sense ECDICT happens to list first, and a plural is a noun.
+EXCHANGE_CODES = {
+    'p': 'v',  # past tense
+    'd': 'v',  # past participle
+    'i': 'v',  # -ing form
+    '3': 'v',  # third person singular
+    's': 'n',  # plural
+    'r': 'a',  # comparative
+    't': 'a',  # superlative
+}
+
+# ECDICT tags each sense line with its part of speech; these collapse to the
+# three that inflection tells us about.
+POS_FAMILY = {
+    'n': 'n',
+    'v': 'v',
+    'vt': 'v',
+    'vi': 'v',
+    'a': 'a',
+    'adj': 'a',
+}
 
 
 def curated_words():
@@ -100,30 +121,61 @@ def curated_words():
         return set(re.findall(r"word: '([a-z]+)'", f.read()))
 
 
-def extract_gloss(translation: str):
-    """First short pure-Han sense from an ECDICT translation field."""
-    if not translation:
-        return None
-    # The field stores newlines as literal \r\n / \n escape sequences.
-    for line in re.split(r'\\r\\n|\\n|\r|\n', translation):
+def sense_lines(translation: str):
+    """(part-of-speech family, senses) for each usable line of a translation.
+
+    The field stores newlines as literal \\r\\n / \\n escape sequences, and
+    marks domain-specific senses with a bracket ([医], [计]) that we skip.
+    """
+    for line in re.split(r'\\r\\n|\\n|\r|\n', translation or ''):
         line = line.strip()
         if not line or line.startswith('['):
             continue
-        line = POS_RE.sub('', line)
-        for token in SEP_RE.split(line):
-            token = token.strip()
-            if HAN_RE.fullmatch(token) and len(token) <= MAX_GLOSS_LEN:
-                return token
+        tag = POS_RE.match(line)
+        family = POS_FAMILY.get(tag.group(1)) if tag else None
+        yield family, POS_RE.sub('', line)
+
+
+def first_usable(line: str):
+    for token in SEP_RE.split(line):
+        token = token.strip()
+        if HAN_RE.fullmatch(token) and len(token) <= MAX_GLOSS_LEN:
+            return token
+    return None
+
+
+def extract_gloss(translation: str, pos: str = None):
+    """Short pure-Han sense from an ECDICT translation field.
+
+    ECDICT lists senses part of speech by part of speech, conventionally nouns
+    first, and taking the first line regardless is how "looms" ended up as
+    织布机 (a weaving machine) instead of "looms into view", and "bred" as
+    种类 (a breed) instead of "reared". When the caller knows the part of
+    speech — which inflection always does, since a past tense is a verb — the
+    matching line wins and the first line is only a fallback.
+    """
+    lines = list(sense_lines(translation))
+    if pos:
+        for family, line in lines:
+            if family == pos:
+                gloss = first_usable(line)
+                if gloss:
+                    return gloss
+    for _family, line in lines:
+        gloss = first_usable(line)
+        if gloss:
+            return gloss
     return None
 
 
 def inflected_forms(exchange: str):
+    """(surface form, part of speech) for each inflection of a lexeme."""
     for part in (exchange or '').split('/'):
         if ':' not in part:
             continue
         code, form = part.split(':', 1)
         if code in EXCHANGE_CODES and WORD_RE.fullmatch(form):
-            yield form
+            yield form, EXCHANGE_CODES[code]
 
 
 def frequency(row):
@@ -160,11 +212,18 @@ def main():
             frequent = len(word) >= 3 and frequency(row) <= FREQ_FALLBACK_RANK
             if not graded and not frequent:
                 continue
-            gloss = extract_gloss(row.get('translation') or '')
+            translation = row.get('translation') or ''
+            gloss = extract_gloss(translation)
             if gloss is None:
                 continue
+            # Each inflection is re-extracted against its own part of speech
+            # rather than inheriting the lemma's gloss.
+            forms = [
+                (form, extract_gloss(translation, pos))
+                for form, pos in inflected_forms(row.get('exchange') or '')
+            ]
             lemmas.append((frequency(row), word, gloss,
-                           list(inflected_forms(row.get('exchange') or ''))))
+                           [(f, g) for f, g in forms if g]))
 
     # Frequent lemmas claim surface forms first, so e.g. "saw" belongs to
     # "see" (p:saw) or the lemma "saw", whichever is more frequent.
@@ -176,8 +235,8 @@ def main():
             taken[word] = gloss
             n_lemma += 1
     n_inflected = 0
-    for _freq, _word, gloss, forms in lemmas:
-        for form in forms:
+    for _freq, _word, _gloss, forms in lemmas:
+        for form, gloss in forms:
             if form not in taken and form not in skip:
                 taken[form] = gloss
                 n_inflected += 1

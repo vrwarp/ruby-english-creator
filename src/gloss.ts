@@ -52,6 +52,11 @@ function baselineFor(engine: FontEngine, top: number, fontSize: number) {
  * with the Chinese gloss centered above it. The advance grows to fit
  * whichever of the two rows is wider (e.g. a three-hanzi gloss over a short
  * word), so composites never bleed into neighbouring glyphs.
+ *
+ * Drawn character by character from the same placements the font is built
+ * from (`planWordComponents`), so the browser preview and the compiled glyph
+ * cannot disagree. Drawing the string in one call would instead apply the
+ * source font's ligatures and silently render a different word.
  */
 export function composeWordGlyph(
   baseEngine: FontEngine,
@@ -60,37 +65,33 @@ export function composeWordGlyph(
   gloss: string,
   layout: GlossLayout = DEFAULT_GLOSS_LAYOUT,
 ): ComposedGlyph {
-  const wordWidth = baseEngine.getWidth(text, {
-    fontSize: layout.baseFontSize,
-    kerning: true,
-  })
-  const glossWidth = glossEngine.getWidth(gloss, {
-    fontSize: layout.glossFontSize,
-    kerning: true,
-  })
-  const advance = Math.max(wordWidth, glossWidth) + 2 * layout.pad
+  const { parts, advance } = planWordComponents(
+    baseEngine,
+    glossEngine,
+    text,
+    gloss,
+    layout,
+  )
+  const glossRowBaseline = baselineFor(
+    glossEngine,
+    layout.glossTop,
+    layout.glossFontSize,
+  )
 
-  const wordPath = baseEngine.font
-    .getPath(
-      text,
-      (advance - wordWidth) / 2,
-      layout.baselineY,
-      layout.baseFontSize,
-      { kerning: true },
-    )
-    .toPathData(2)
+  const d = parts
+    .map((part) => {
+      const isBase = part.row === 'base'
+      const engine = isBase ? baseEngine : glossEngine
+      const size = isBase ? layout.baseFontSize : layout.glossFontSize
+      const baseline = isBase ? layout.baselineY : glossRowBaseline
+      return engine.font
+        .getPath(part.char, part.x, baseline, size)
+        .toPathData(2)
+    })
+    .join(' ')
+    .trim()
 
-  const glossPath = glossEngine.font
-    .getPath(
-      gloss,
-      (advance - glossWidth) / 2,
-      baselineFor(glossEngine, layout.glossTop, layout.glossFontSize),
-      layout.glossFontSize,
-      { kerning: true },
-    )
-    .toPathData(2)
-
-  return { d: `${wordPath} ${glossPath}`.trim(), advance }
+  return { d, advance }
 }
 
 /** Baseline of the Chinese gloss row, in canvas units. */
@@ -123,9 +124,11 @@ export interface ComposedComponents {
  *
  * This is what makes the vocabulary affordable. "scientist" and "scientists"
  * share every component; a word's marginal cost drops from a full set of
- * outlines to a handful of component records. Positions match
- * `composeWordGlyph` exactly (test/gloss.test.ts asserts it), so the two
- * builds are visually identical.
+ * outlines to a handful of component records.
+ *
+ * Characters are placed one at a time rather than shaped as a run, because
+ * shaping applies the source font's ligatures and would return four glyphs
+ * for the five characters of "flock" — see FontEngine.layout.
  */
 export function planWordComponents(
   baseEngine: FontEngine,
