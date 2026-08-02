@@ -1,7 +1,12 @@
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { beforeAll, describe, expect, test } from 'vitest'
-import { CURATED_GLOSS_ENTRIES, GLOSS_ENTRIES } from '../src/gloss-data.js'
+import {
+  CURATED_GLOSS_ENTRIES,
+  GLOSS_ENTRIES,
+  withOverlay,
+} from '../src/gloss-data.js'
+import { WORSHIP_OVERLAY } from '../src/gloss-overlay-worship.js'
 import {
   DEFAULT_GLOSS_LAYOUT,
   GLOSS_BMP_PUA_END,
@@ -97,6 +102,51 @@ describe('gloss dataset', () => {
     expect(needed.length).toBeGreaterThan(0)
     const curated = new Set(CURATED_GLOSS_ENTRIES.map((entry) => entry.word))
     expect(needed.filter((word) => !curated.has(word))).toEqual([])
+  })
+
+  test('the default vocabulary reads words in their everyday sense', () => {
+    // This project began as a hymn-sheet tool, and its curated dictionary was
+    // a worship register wearing a general dictionary's clothes: rest was
+    // 安息, power 能力, judge 审判. That is right for a psalm and wrong for
+    // every news article, so the register moved to an opt-in overlay.
+    const glosses = new Map(
+      GLOSS_ENTRIES.map((entry) => [entry.word, entry.gloss]),
+    )
+    for (const entry of WORSHIP_OVERLAY) {
+      expect(glosses.get(entry.word)).toBeDefined()
+      expect(glosses.get(entry.word)).not.toBe(entry.gloss)
+    }
+  })
+
+  test('the worship overlay re-glosses in place', () => {
+    // Vocabulary order decides which words a size-capped build keeps, so an
+    // overlay must replace glosses without moving the words.
+    const overlaid = withOverlay(GLOSS_ENTRIES, WORSHIP_OVERLAY)
+    expect(overlaid.map((entry) => entry.word)).toEqual(
+      GLOSS_ENTRIES.map((entry) => entry.word),
+    )
+    const glosses = new Map(overlaid.map((entry) => [entry.word, entry.gloss]))
+    expect(glosses.get('rest')).toBe('安息')
+    expect(glosses.get('word')).toBe('话语')
+    // Words outside the register keep their everyday sense.
+    expect(glosses.get('doctor')).toBe('医生')
+  })
+
+  test('causative frames are unwrapped, not glossed', () => {
+    // ECDICT spells out a causative English says in one word — 使失望 for
+    // "disappoint" — and the frame is noise above the word. Stripping it is
+    // also what keeps these verbs in the font at all: rejecting the frame
+    // outright dropped a few hundred of them.
+    const glosses = new Map(
+      GLOSS_ENTRIES.map((entry) => [entry.word, entry.gloss]),
+    )
+    for (const word of ['disappoint', 'confuse', 'enable', 'frighten']) {
+      expect(glosses.get(word)).toBeDefined()
+      expect(glosses.get(word)!.startsWith('使')).toBe(false)
+    }
+    // But a plainly worded sense on the same line still wins: "fix" leads
+    // with 使固定 and means 修理.
+    expect(glosses.get('fix')).toBe('修理')
   })
 
   test('alternate contexts reference vocabulary words', () => {

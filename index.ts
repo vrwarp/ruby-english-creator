@@ -18,7 +18,12 @@ import { hideBin } from 'yargs/helpers'
 
 import { compileFont } from './src/compile.js'
 import { loadFont } from './src/font.js'
-import { CURATED_GLOSS_ENTRIES, GLOSS_ENTRIES } from './src/gloss-data.js'
+import {
+  CURATED_GLOSS_ENTRIES,
+  GLOSS_ENTRIES,
+  withOverlay,
+} from './src/gloss-data.js'
+import { WORSHIP_OVERLAY } from './src/gloss-overlay-worship.js'
 
 const projectRoot = import.meta.dirname
 
@@ -28,6 +33,7 @@ interface CliArguments {
   glossFont?: string
   out?: string
   vocabulary?: 'full' | 'curated'
+  overlay?: 'none' | 'worship'
   limit?: number
 }
 
@@ -43,8 +49,10 @@ async function start(args: CliArguments): Promise<void> {
 
   const baseEngine = loadFont(baseFontPath)
   const glossEngine = loadFont(glossFontPath)
-  const vocabulary =
+  const base =
     args.vocabulary === 'curated' ? CURATED_GLOSS_ENTRIES : GLOSS_ENTRIES
+  const vocabulary =
+    args.overlay === 'worship' ? withOverlay(base, WORSHIP_OVERLAY) : base
   // The vocabulary is ordered most-useful-first (curated entries, then
   // generated ones by corpus frequency), so a prefix is the best font of that
   // size rather than an arbitrary slice.
@@ -132,6 +140,13 @@ const argv = yargs(hideBin(process.argv))
     default: 'full',
     description:
       'Vocabulary to compile: the full dictionary, or only the curated entries (a fast build for iterating on layout and GSUB rules)',
+  })
+  .option('overlay', {
+    type: 'string',
+    choices: ['none', 'worship'] as const,
+    default: 'none',
+    description:
+      'Re-gloss the ambiguous words of a register: "worship" reads rest as 安息 and the Word as 话语',
   })
   .parseSync()
 

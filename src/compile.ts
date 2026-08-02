@@ -36,6 +36,41 @@ const ASCII_FIRST = 0x20
 const ASCII_LAST = 0x7e
 
 /**
+ * Punctuation beyond ASCII that real prose is full of. Anything a word
+ * processor or CMS produces uses curly quotes and proper dashes, and a
+ * codepoint the font does not cover falls back to another font mid-word — at
+ * a different weight and baseline, which is what made "Saturday’s" look
+ * broken. These are drawn like the ASCII glyphs, on the shared baseline.
+ */
+export const GLOSSABLE_PUNCTUATION = [
+  0x2018, // ‘ left single quote
+  0x2019, // ’ right single quote / apostrophe
+  0x201c, // “ left double quote
+  0x201d, // ” right double quote
+  0x2013, // – en dash
+  0x2014, // — em dash
+  0x2026, // … ellipsis
+  0x00a0, // non-breaking space
+  0x00b7, // · middle dot
+  0x2022, // • bullet
+  0x00a9, // ©
+  0x00ae, // ®
+  0x2122, // ™
+  0x00b0, // ° degree
+  0x00bd, // ½
+  0x00e9, // é — the accented letters that survive in English loanwords
+  0x00e8, // è
+  0x00ea, // ê
+  0x00e0, // à
+  0x00fc, // ü
+  0x00f6, // ö
+  0x00e4, // ä
+  0x00f1, // ñ
+  0x00e7, // ç
+  0x00c9, // É
+]
+
+/**
  * Hanzi components are parked in supplementary PUA-B, clear of the composites
  * in the BMP PUA and plane 15. They are build-time scaffolding — the composite
  * builder drops these cmap entries once the word glyphs reference them.
@@ -154,13 +189,23 @@ export function compileFont(
   // Pass 2: draw the components themselves.
   let glyphsXml = ''
   let asciiCount = 0
-  for (let cp = ASCII_FIRST; cp <= ASCII_LAST; cp++) {
+  const plainCodepoints = [
+    ...Array.from(
+      { length: ASCII_LAST - ASCII_FIRST + 1 },
+      (_, i) => ASCII_FIRST + i,
+    ),
+    ...GLOSSABLE_PUNCTUATION,
+  ]
+  for (const cp of plainCodepoints) {
     const char = String.fromCodePoint(cp)
+    // A codepoint the base font itself lacks would draw .notdef; skip it so
+    // the browser can fall back rather than render a box.
+    if (cp !== 0x20 && !baseEngine.font.charToGlyphIndex(char)) continue
     const { d, advance } = composeAsciiGlyph(baseEngine, char, layout)
     glyphsXml += xmlGlyph(
       `u${cp.toString(16).padStart(4, '0')}`,
       cp,
-      cp === ASCII_FIRST ? '' : d,
+      cp === 0x20 || cp === 0xa0 ? '' : d,
       advance,
     )
     asciiCount++
